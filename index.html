@@ -3,163 +3,98 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="dark">
-<title>johanschnor – Portfolio</title>
-<meta name="description" content="Selected work by johanschnor: Offlist, Offlist for Claude, Flyver, Secondhand Search and Cashfloow.">
+<title>Johan Schnor Jørgensen — Projekter</title>
+<meta name="description" content="Udvalgte projekter af Johan Schnor Jørgensen: Offlist, Flyver, Secondhand Search, Cashfloow og EOPS.">
+<meta property="og:title" content="Johan Schnor Jørgensen — Projekter">
+<meta property="og:description" content="Offlist, Flyver, Secondhand Search, Cashfloow og EOPS.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&display=swap" rel="stylesheet">
 <style>
-  :root { --bg:#000; --giant:#d4d4d4; --text:#f2f2f2; --muted:#8c8c8c; --line:#222; --pad:clamp(20px,3.2vw,48px); }
+  :root { --background:#fff; --foreground:#0a0a0a; --muted-foreground:#737373; --border:#e5e5e5; }
   * { box-sizing:border-box; margin:0; padding:0; }
-  html { background:var(--bg); -webkit-text-size-adjust:100%; }
-  body { background:var(--bg); color:var(--text); font-family:Poppins, Helvetica, Arial, sans-serif; line-height:1.5; }
-  a { color:inherit; }
+  html { -webkit-text-size-adjust:100%; }
+  body { background:var(--background); color:var(--foreground); font:16px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing:antialiased; }
+  a { color:inherit; text-decoration:none; text-underline-offset:4px; }
+  a:hover, a:focus-visible { text-decoration:underline; }
 
-  /* Every section is one full screen, like the reference */
-  .screen { min-height:100vh; min-height:100svh; padding:var(--pad); display:flex; flex-direction:column; position:relative; }
-  .screen + .screen { border-top:1px solid var(--line); }
+  main { max-width:56rem; min-height:100vh; margin:0 auto; padding:4rem 1.5rem; }
+  h1 { font-size:1rem; font-weight:700; text-transform:uppercase; letter-spacing:.1em; }
+  ul { list-style:none; margin-top:2.5rem; }
+  li { display:grid; gap:.25rem; }
+  li + li { margin-top:2.5rem; }
+  .name { min-width:0; }
+  h2 { font-size:1.25rem; line-height:1.75rem; font-weight:700; text-transform:uppercase; }
+  .muted { color:var(--muted-foreground); }
 
-  .giant { font-weight:800; color:var(--giant); letter-spacing:-0.06em; line-height:.82; margin-left:-0.045em; }
-  .giant span { display:block; }
-  .hero .giant { font-size:clamp(92px,22vw,330px); }
-  /* Projects: one-line name turned 90° along the side, picture centred */
-  .project { display:grid; grid-template-columns:auto minmax(0,1fr); gap:clamp(24px,4vw,64px); }
-  .project .giant.vertical { writing-mode:vertical-rl; transform:rotate(180deg); white-space:nowrap; margin:0;
-    line-height:.8; font-size:min(calc((100svh - 2 * var(--pad)) / var(--len)), 300px); align-self:center; }
-  .project.upright { grid-template-columns:minmax(0,1fr); gap:clamp(24px,3vw,48px); }
-  .project .giant.flat { white-space:nowrap; font-size:min(calc((100vw - 2 * var(--pad)) / var(--len)), 240px); }
-  .content { display:flex; flex-direction:column; min-width:0; }
-  .visual { flex:1; display:flex; justify-content:center; align-items:center; min-width:0; }
-  .content .foot { padding-top:24px; }
+  footer { margin-top:7rem; padding-top:1.25rem; border-top:1px solid var(--border); }
+  .hand { font-family:"Caveat", cursive; font-weight:500; }
+  .hand.big { font-size:1.5rem; line-height:2rem; }
+  .hand.small { font-size:1.125rem; line-height:1.75rem; }
+  nav { margin-top:1rem; display:flex; flex-wrap:wrap; gap:.25rem 1.25rem; font-size:.875rem; line-height:1.25rem; }
 
-  .meta { position:absolute; right:var(--pad); top:var(--pad); text-align:right; font-size:13px; line-height:1.6; }
-  .meta strong { display:block; font-weight:600; font-size:14px; }
-  .meta span { color:var(--muted); }
-
-  .foot { margin-top:auto; padding-top:40px; }
-  .foot p { max-width:760px; font-size:clamp(15px,1.35vw,18px); color:#cfcfcf; }
-  .foot s { color:inherit; text-decoration:line-through; text-decoration-thickness:2px; text-decoration-color:currentColor; }
-  .row { margin-top:20px; display:flex; flex-wrap:wrap; gap:8px 32px; font-size:13px; color:var(--muted); }
-  .row a { text-decoration:none; }
-  .row a:hover { color:var(--text); text-decoration:underline; }
-
-  .shot { display:block; max-width:100%; border-radius:14px; overflow:hidden; border:1px solid var(--line); }
-  .shot img { display:block; max-width:100%; max-height:calc(100svh - 2 * var(--pad) - 150px); width:auto; height:auto; }
-  .names { font-weight:800; letter-spacing:-0.04em; line-height:1.05; color:#5a5a5a;
-           font-size:clamp(26px,3.6vw,52px); max-width:1100px; }
-  .names b { color:var(--giant); font-weight:800; }
-
-  @media (max-width: 700px) {
-    .meta { position:static; text-align:left; margin-top:20px; }
-    .hero .giant { font-size:29vw; }
-    .project { grid-template-columns:1fr; gap:24px; }
-    .project .giant.flat { font-size:calc((100vw - 2 * var(--pad)) / var(--len)); }
-    .project .giant.vertical { writing-mode:horizontal-tb; transform:none; font-size:calc((100vw - 2 * var(--pad)) / var(--len)); align-self:start; }
-    .project.screen { min-height:auto; padding-top:56px; padding-bottom:64px; }
-    .shot img { max-height:none; }
+  @media (min-width:640px) {
+    main { padding:6rem 3rem; }
+    li { grid-template-columns:minmax(0,1fr) auto; gap:2rem; }
+    .meta { text-align:right; }
   }
 </style>
 </head>
 <body>
+<main>
+  <section>
+    <h1>Projects</h1>
+    <ul>
+      <li>
+        <div class="name">
+          <h2><a href="https://offlist.dk/" target="_blank" rel="noreferrer">Offlist</a></h2>
+          <p class="muted">See what your energy use really means. Your power use and climate footprint, year after year.</p>
+        </div>
+        <div class="meta"><p>Web app</p><p>2026</p></div>
+      </li>
+      <li>
+        <div class="name">
+          <h2><a href="https://johanschnor.github.io/flyver/" target="_blank" rel="noreferrer">Flyver</a></h2>
+          <p class="muted">All your Gmail accounts in one inbox, right in Chrome.</p>
+        </div>
+        <div class="meta"><p>Chrome extension</p><p>2026</p></div>
+      </li>
+      <li>
+        <div class="name">
+          <h2><a href="https://github.com/johanschnor/secondhand-search" target="_blank" rel="noreferrer">Secondhand Search</a></h2>
+          <p class="muted">One search across twelve secondhand sites. Runs on your own computer.</p>
+        </div>
+        <div class="meta"><p>Open source</p><p>2026</p></div>
+      </li>
+      <li>
+        <div class="name">
+          <h2><a href="https://github.com/johanschnor/cashfloow" target="_blank" rel="noreferrer">Cashfloow</a></h2>
+          <p class="muted">Ask Claude about your company's cash. Forecasts, slow-paying customers and what to reorder, straight from e-conomic.</p>
+        </div>
+        <div class="meta"><p>Open source</p><p>2026</p></div>
+      </li>
+      <li>
+        <div class="name">
+          <h2>EOPS</h2>
+          <p class="muted">Production scheduling that plans around energy prices and CO₂.</p>
+        </div>
+        <div class="meta"><p>Energy-Optimized Production Scheduling</p><p>2026</p></div>
+      </li>
+    </ul>
+  </section>
 
-<section class="screen hero">
-  <h1 class="giant"><span>PORT</span><span>FOLIO.</span></h1>
-  <div class="meta"><span>2026</span><strong>Selected work</strong><span>by johanschnor</span></div>
-  <div class="foot">
-    <p>Small tools that make everyday <s>data</s> easier to understand.</p>
-    <div class="row">
-      <a href="#offlist">Offlist</a>
-      <a href="#flyver">Flyver</a>
-      <a href="#secondhand">Secondhand Search</a>
-      <a href="#cashfloow">Cashfloow</a>
-      <a href="#offlist-for-claude">Offlist for Claude</a>
-      <a href="https://github.com/johanschnor">github.com/johanschnor</a>
-      <a href="https://www.linkedin.com/in/johanschnor/">LinkedIn</a>
-    </div>
-  </div>
-</section>
-
-<section class="screen project" id="offlist">
-  <h2 class="giant vertical" style="--len:3.8">OFFLIST.</h2>
-  <div class="content">
-    <div class="visual">
-      <a class="shot" href="https://offlist.dk"><img src="assets/offlist.jpg" width="1140" height="830" alt="The Offlist dashboard: total CO₂ and power use, monthly chart, today's grid prices and CO₂, charges and power mix."></a>
-    </div>
-    <div class="foot">
-      <p>See what your energy use really means. Your power use and climate footprint, year after year.</p>
-      <div class="row"><a href="https://offlist.dk">offlist.dk →</a></div>
-    </div>
-  </div>
-</section>
-
-<section class="screen project upright" id="flyver">
-  <h2 class="giant flat" style="--len:3.65">FLYVER.</h2>
-  <div class="content">
-    <div class="visual">
-      <a class="shot" href="/flyver/"><img src="assets/flyver.jpg" width="1400" height="560" alt="Flyver: all your Gmail accounts in one inbox."></a>
-    </div>
-    <div class="foot">
-      <p>All your Gmail accounts in one inbox, right in Chrome.</p>
-      <div class="row">
-        <a href="https://chromewebstore.google.com/detail/flyver-unified-gmail-mana/eihnabkolnifnoihmhpccgekaaelmmnd">Chrome Web Store →</a>
-        <a href="/flyver/">Website</a>
-        <a href="https://github.com/johanschnor/flyver">GitHub</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="screen project upright" id="secondhand">
-  <h2 class="giant flat" style="--len:6.9">SECONDHAND.</h2>
-  <div class="content">
-    <div class="visual">
-        <a class="shot" href="https://github.com/johanschnor/secondhand-search"><img src="assets/secondhand.jpg" width="1600" height="1021" alt="Secondhand Search showing results for Stone Island across eBay, DBA, Vinted, Sellpy, Grailed and more, with filters for gender, category, size and price."></a>
-    </div>
-    <div class="foot">
-      <p>One search across twelve secondhand sites. Runs on your own computer.</p>
-      <div class="row">
-        <a href="https://github.com/johanschnor/secondhand-search">GitHub →</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="screen project upright" id="cashfloow">
-  <h2 class="giant flat" style="--len:6.33">CASHFLOOW.</h2>
-  <div class="content">
-    <div class="visual">
-      <a class="shot" href="https://github.com/johanschnor/cashfloow"><img src="assets/cashfloow.jpg" width="1600" height="1093" loading="lazy" alt="Cashfloow's dashboard for a sample company: bank balance today, the lowest expected balance over the next 13 weeks, and what would change if customers paid on time."></a>
-    </div>
-    <div class="foot">
-      <p>Ask Claude about your company's cash. Forecasts, slow-paying customers and what to reorder, straight from e-conomic. Free and open source.</p>
-      <div class="row">
-        <a href="https://github.com/johanschnor/cashfloow">GitHub →</a>
-        <a href="https://github.com/johanschnor/cashfloow/releases/latest">Claude Desktop</a>
-        <a href="https://www.npmjs.com/package/cashfloow">npm</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="screen project upright" id="offlist-for-claude">
-  <h2 class="giant flat" style="--len:9.55">OFFLIST FOR CLAUDE.</h2>
-  <div class="content">
-    <div class="visual">
-      <a class="shot" href="https://johanschnor.github.io/offlist-for-claude/about/"><img src="assets/offlist-for-claude.jpg" width="1600" height="1100" loading="lazy" alt="The Offlist dashboard in Offlist for Claude: power price and CO₂ hour by hour, the best time to use power, and where the power comes from right now."></a>
-    </div>
-    <div class="foot">
-      <p>Offlist in Claude Desktop. Ask about power price and CO₂ hour by hour, plan green charging of your own EV, and build your dashboard just by asking. 50 kr. or €6.60, one-time.</p>
-      <div class="row">
-        <a href="https://johanschnor.github.io/offlist-for-claude/about/">About →</a>
-        <a href="https://offlist.dk/billing">Buy</a>
-        <a href="https://github.com/johanschnor/offlist-for-claude-public">GitHub</a>
-        <a href="https://www.linkedin.com/in/johanschnor/">LinkedIn</a>
-        <span>© 2026 johanschnor</span>
-      </div>
-    </div>
-  </div>
-</section>
-
+  <footer>
+    <p class="hand big">Johan Schnor Jørgensen</p>
+    <p class="hand small muted">Building to understand global business systems.</p>
+    <nav>
+      <a href="mailto:johanschnor@gmail.com">Mail</a>
+      <a href="https://www.linkedin.com/in/johanschnor/" target="_blank" rel="noreferrer">LinkedIn</a>
+      <a href="https://github.com/johanschnor" target="_blank" rel="noreferrer">GitHub</a>
+      <a href="https://mcprush.com/johanschnor" target="_blank" rel="noreferrer">MCP</a>
+    </nav>
+  </footer>
+</main>
 </body>
 </html>
