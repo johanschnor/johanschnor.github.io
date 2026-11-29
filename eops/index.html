@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EOPS</title>
+<meta name="description" content="EOPS (Energy-Optimized Production Scheduling) flytter produktionsordrer i Business Central til de billigste og grønneste timer, uden at en levering glipper. Købes én gang og kører i virksomhedens egen Azure.">
+<style>/* Same design as johanschnor.github.io: white, black text, grey body, bold uppercase headings, thin lines. */
+:root{--background:#fff;--foreground:#0a0a0a;--muted-foreground:#737373;--border:#e5e5e5;--soft:#f5f5f5}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--background);color:var(--foreground);font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:56rem;min-height:100vh;margin:0 auto;padding:4rem 1.5rem}
+@media (min-width:640px){main{padding:6rem 3rem}}
+.content{max-width:44rem}
+a{color:inherit;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--border)}
+a:hover,a:focus-visible{text-decoration-color:currentColor}
+.back{display:inline-block;font-size:.875rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;text-decoration:none;margin-bottom:3rem}
+.back:hover{text-decoration:underline}
+.mark{display:flex;align-items:center;gap:.75rem;margin-bottom:1rem}
+.mark img{width:36px;height:36px;border-radius:8px}
+.logo{display:block;width:110px;height:auto;margin-bottom:1.5rem}
+h1{font-size:1.875rem;line-height:2.25rem;font-weight:700;text-transform:uppercase;letter-spacing:-.01em}
+h1 a{text-decoration:none}
+.content>h1{margin-bottom:.75rem}
+h2{font-size:1rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;margin:3rem 0 .75rem}
+h3{font-size:1rem;font-weight:700;margin:2rem 0 .5rem}
+p,li,td{color:var(--muted-foreground)}
+strong,b,th{color:var(--foreground)}
+p+p{margin-top:.75rem}
+ul,ol{padding-left:1.25rem;margin:.75rem 0}
+li{margin:.35rem 0}
+nav.sub{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;font-size:.875rem;margin:1rem 0 2.5rem;padding-bottom:1.25rem;border-bottom:1px solid var(--border)}
+.button{display:inline-block;margin:1.25rem 0 .5rem;padding:.7rem 1.25rem;background:var(--foreground);color:var(--background);font-size:.875rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;text-decoration:none}
+.button:hover{opacity:.85;text-decoration:none}
+code{font-family:ui-monospace,Menlo,monospace;font-size:.875em;background:var(--soft);padding:.1em .35em;overflow-wrap:anywhere;color:var(--foreground)}
+pre{background:var(--soft);border:1px solid var(--border);padding:.75rem 1rem;overflow-x:auto;margin:.75rem 0}
+pre code{background:none;padding:0}
+img:not(.logo):not(.mark img){max-width:100%;height:auto;border:1px solid var(--border);display:block;margin:1.5rem 0}
+hr{border:0;border-top:1px solid var(--border);margin:3rem 0}
+.table-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.9rem;margin:.75rem 0}
+th,td{text-align:left;padding:.5rem .75rem .5rem 0;border-bottom:1px solid var(--border);vertical-align:top}
+.small,.legal{font-size:.875rem;color:var(--muted-foreground)}
+.legal{margin-top:3rem}
+footer{margin-top:7rem;padding-top:1.25rem;border-top:1px solid var(--border)}
+footer p{color:var(--foreground)}
+.hand{font-weight:600}
+.hand.big{font-size:1.5rem;line-height:2rem}
+.hand.small{font-size:1rem;line-height:1.5rem;font-weight:400;color:var(--muted-foreground)}
+footer nav{margin-top:1rem;display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;font-size:.875rem}
+footer nav a{text-decoration:none}
+footer nav a:hover{text-decoration:underline}.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:1.5rem;margin:1.25rem 0}.nums div{border-top:1px solid var(--border);padding-top:.75rem}.nums b{display:block;font-size:1.5rem;line-height:2rem}.draft{border:1px solid var(--border);padding:.75rem 1rem;margin:0 0 2rem}</style>
+</head>
+<body>
+<main>
+<a class="back" href="https://johanschnor.github.io/">← Projects</a>
+<div class="content">
+<img class="logo" src="../eops/logo.png" alt="EOPS" width="72" height="72" style="width:72px">
+<nav class="sub"><a href="../eops/">Om EOPS</a><a href="../eops/guide/">Guide</a><a href="../eops/hjaelp/">Hjælp</a><a href="../eops/vilkaar/">Vilkår</a><a href="../eops/privatliv/">Privatliv</a></nav>
+
+<h1>EOPS</h1>
+<p><strong>Energy-Optimized Production Scheduling.</strong> Produktionen i de billigste og grønneste timer, uden at en eneste levering glipper.</p>
+<p>EOPS læser planlæggerens egne produktionsordrer i Microsoft Dynamics 365 Business Central, elprisen og CO₂ time for time fra Energinet og fabrikkens elmåler. Hver dag foreslår den få, konkrete ændringer i planen. Planlæggeren accepterer eller afviser dem direkte i Business Central.</p>
+
+<h2>Sådan bruges det</h2>
+<ol>
+<li><strong>Hver hverdag kl. 13.45</strong>, når Energinet har offentliggjort morgendagens priser, henter Business Central nye forslag af sig selv.</li>
+<li><strong>Planlæggeren ser dem</strong> i EOPS-boksen på sit rollecenter og på siden <em>Flytteforslag</em>: hvilken ordre, fra hvornår, til hvornår, og hvad det sparer i kroner og CO₂.</li>
+<li><strong>Accepter</strong> flytter ordren og genberegner den. <strong>Afvis</strong> bliver husket, så samme forslag ikke kommer igen.</li>
+<li><strong>Spørg Claude</strong>, hvis I vil: <em>"Hvad skal vi rykke i morgen?"</em>, <em>"Hvilke processer er tunge?"</em>, <em>"Hvornår er strømmen grøn?"</em>. Claude svarer ud fra jeres egen EOPS-server.</li>
+</ol>
+
+<h2>Tre slags forslag</h2>
+<div class="table-wrap"><table>
+<tr><th>Slags</th><th>Hvad</th><th>Hvornår det hjælper</th></tr>
+<tr><td><strong>Flyt</strong></td><td>Én ordre får en anden start</td><td>Der er ledige timer, der er billigere eller grønnere</td></tr>
+<tr><td><strong>Byt</strong></td><td>To ordrer på samme maskine bytter plads</td><td>Maskinen er fuldt booket, og en tung og en let proces står i den forkerte rækkefølge</td></tr>
+<tr><td><strong>Del</strong></td><td>En lang ordre deles, og resten køres senere</td><td>Maskinen er så tæt booket, at en hel ordre ikke kan flytte</td></tr>
+</table></div>
+<p>Hvert forslag er tjekket på hele fabrikken: leveringer, lager, pallepladser, mandskab, holdbarhed, omstilling og mindste driftstid for ovne og ekstrudere holder. Der kommer intet nyt overarbejde, og frigivne ordrer ændres aldrig automatisk.</p>
+
+<h2>Jeres egen, ikke vores</h2>
+<ul>
+<li><strong>Købes én gang.</strong> Ingen abonnement. Licensen udløber ikke og tjekkes uden at kontakte os.</li>
+<li><strong>Kører hos jer.</strong> EOPS-serveren kører i jeres egen Azure, i det samme Microsoft-miljø som jeres Business Central. Data fra Business Central forlader ikke jeres miljø.</li>
+<li><strong>Lærer jeres fabrik.</strong> Med jeres Eloverblik-nøgle sammenligner serveren elmåleren med det, der faktisk blev kørt, og retter hver linjes forbrug over tid. Et skøn over kW pr. maskine er nok til at starte.</li>
+<li><strong>Spotpris eller fastpris.</strong> Nettariffens spidslast kl. 17–21 og CO₂ gør det værd at flytte, også på fastpris.</li>
+</ul>
+
+<h2>Hvad det kan spare</h2>
+<p>Backtest på sidste års rigtige elpriser (24.11.2025–23.11.2026) på en eksempelfabrik med tre linjer. Forslagene er lavet ud fra prognosen og regnet med de priser, der faktisk kom:</p>
+<div class="nums">
+<div><b>3,8 %</b><span class="small">sparet med flytteforslag i planlæggerens egen plan. Ingen uge blev dyrere.</span></div>
+<div><b>22,8 %</b><span class="small">sparet, hvis motoren lægger hele planen.</span></div>
+<div><b>−19 %</b><span class="small">fragt, når råvarerne planlægges med, fordi planen kan vente på skibet.</span></div>
+</div>
+<p class="small">Tallene er fra en opdigtet eksempelfabrik. En rigtig fabrik får sine egne tal fra sine egne data.</p>
+
+<h2>Status</h2>
+<p>EOPS er klar til de første pilotkunder: danske producenter med Business Central i skyen og gerne spotpris. Udvidelsen til Business Central er bygget og testet mod Microsofts regler for AppSource, men endnu ikke installeret hos en kunde.</p>
+<p><a class="button" href="mailto:contact.offlist@gmail.com?subject=EOPS">Skriv for en demo</a></p>
+
+</div>
+  <footer>
+    <p class="hand big">Johan Schnor</p>
+    <p class="hand small">Building to understand global business systems.</p>
+    <nav>
+      <a href="mailto:contact.offlist@gmail.com">Mail</a>
+      <a href="https://www.linkedin.com/in/johanschnor/" target="_blank" rel="noreferrer">LinkedIn</a>
+      <a href="https://github.com/johanschnor" target="_blank" rel="noreferrer">GitHub</a>
+      <a href="https://mcprush.com/johanschnor" target="_blank" rel="noreferrer">MCP</a>
+    </nav>
+  </footer>
+</main>
+</body>
+</html>
