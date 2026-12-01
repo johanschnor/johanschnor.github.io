@@ -103,6 +103,9 @@
 </noscript>
 
 <script>
+// EOPS: one Stripe Payment Link per currency. client_reference_id tells the download page which ERP was bought.
+// Danish browsers get the link in kroner, everyone else the one in euro.
+const KOEB = erp => (/^da\b/i.test(navigator.language || "") ? "https://buy.stripe.com/bJecN4bh8f3T6sPbQZgjC02" : "https://buy.stripe.com/6oU6oGfxo4pf04rdZ7gjC03") + "?client_reference_id=" + erp;
 const PROJECTS = [
   { id:"offlist", name:"Offlist", meta:"Web app · 2026",
     desc:"See what your energy use really means. Your power use and climate footprint, year after year.",
@@ -120,8 +123,8 @@ const PROJECTS = [
     desc:"Ask Claude about your company's cash. Forecasts, slow-paying customers and what to reorder, straight from e-conomic.",
     files:[["GitHub","https://github.com/johanschnor/cashfloow","GIT"],["npm","https://www.npmjs.com/package/cashfloow","NPM"],["MCP","https://mcprush.com/to/cashfloow-mcp","MCP"]] },
   { id:"eops", name:"EOPS", meta:"Odoo · Business Central · Monitor ERP · 2026",
-    desc:"Energy-Optimized Production Scheduling. Reschedules production orders to the lowest-cost, lowest-carbon hours while enforcing every lead time and due date. For Odoo, Business Central and Monitor ERP. Bought once, runs on your own server. Odoo: 15 kr or €2 incl. VAT.",
-    files:[["EOPS","eops/","PAGE"],["Odoo","eops/odoo/","PAGE"],["Business Central","eops/business-central/","PAGE"],["Monitor ERP","eops/monitor/","PAGE"],["Buy for Odoo · 15 kr","https://buy.stripe.com/bJecN4bh8f3T6sPbQZgjC02","WEB"],["Buy for Odoo · €2","https://buy.stripe.com/6oU6oGfxo4pf04rdZ7gjC03","WEB"],["Terms","eops/vilkaar/","PAGE"],["Privacy","eops/privatliv/","PAGE"],["Contact","mailto:contact.offlist@gmail.com?subject=EOPS","MAIL"]] },
+    desc:"Energy-Optimized Production Scheduling. Reschedules production orders to the lowest-cost, lowest-carbon hours while enforcing every lead time and due date. For Odoo, Business Central and Monitor ERP. Bought once for €2 / 15 kr incl. VAT, runs on your own server.",
+    files:[["EOPS","eops/","PAGE"],["Odoo","eops/odoo/","PAGE"],["Business Central","eops/business-central/","PAGE"],["Monitor ERP","eops/monitor/","PAGE"],["Buy EOPS for Odoo · €2 / 15 kr",KOEB("odoo"),"WEB"],["Buy EOPS for Business Central · €2 / 15 kr",KOEB("bc"),"WEB"],["Buy EOPS for Monitor ERP · €2 / 15 kr",KOEB("monitor"),"WEB"],["Terms","eops/vilkaar/","PAGE"],["Privacy","eops/privatliv/","PAGE"],["Contact","mailto:contact.offlist@gmail.com?subject=EOPS","MAIL"]] },
   { id:"contact", name:"Johan Schnor", meta:"Contact",
     desc:"Building to understand global business systems.",
     files:[["Mail","mailto:contact.offlist@gmail.com","MAIL"],["LinkedIn","https://www.linkedin.com/in/johanschnor/","WEB"],["GitHub","https://github.com/johanschnor","GIT"],["MCP","https://mcprush.com/johanschnor","MCP"]] },
