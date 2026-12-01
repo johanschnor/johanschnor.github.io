@@ -20,9 +20,10 @@
   .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
 
   /* The desktop: folders only */
-  main { max-width:56rem; margin:0 auto; padding:5rem 1rem; }
-  .grid { list-style:none; display:grid; grid-template-columns:repeat(auto-fill, minmax(6.5rem, 1fr)); gap:2rem .25rem; }
-  @media (min-width:640px) { .grid { grid-template-columns:repeat(auto-fill, minmax(7.5rem, 1fr)); gap:2rem .5rem; } }
+  main { max-width:64rem; min-height:100vh; min-height:100dvh; margin:0 auto; padding:3rem 1rem; display:flex; flex-direction:column; justify-content:center; }
+  .grid { list-style:none; display:flex; flex-wrap:wrap; justify-content:center; gap:2rem .25rem; }
+  .grid li { width:6.5rem; }
+  @media (min-width:640px) { .grid { gap:2rem .5rem; } .grid li { width:7.5rem; } }
   .item { display:flex; flex-direction:column; align-items:center; gap:.4rem; width:100%; padding:.5rem .25rem; background:none; border:0; border-radius:10px; font:inherit; color:inherit; cursor:pointer; text-align:center; }
   .item svg { width:84px; height:auto; display:block; transition:transform .15s ease; }
   .item:hover svg { transform:translateY(-2px); }
@@ -56,7 +57,7 @@
   .status { display:flex; justify-content:space-between; gap:1rem; padding:.6rem 1rem; border-top:1px solid var(--border); background:#fafafa; font-size:.75rem; line-height:1.1rem; color:var(--muted-foreground); }
   .status b { font-weight:400; white-space:nowrap; }
 
-  @media (min-width:640px) { main { padding:7rem 3rem; } .item svg { width:96px; } }
+  @media (min-width:640px) { main { padding:4rem 3rem; } .item svg { width:96px; } }
   @media (max-width:480px) { .status { flex-direction:column; gap:.25rem; } }
   @media (prefers-reduced-motion:reduce) { * { transition:none !important; } }
 </style>
