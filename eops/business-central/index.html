@@ -64,7 +64,7 @@ footer nav a:hover{text-decoration:underline}.nums{display:grid;grid-template-co
 <p>Udvidelsen læser planlæggerens produktionsordrer i Microsoft Dynamics 365 Business Central. Forslagene ligger klar hver hverdag kl. 13.45 i EOPS-boksen på produktionsplanlæggerens rollecenter og på siden <em>Flytteforslag</em>. <strong>Accepter</strong> flytter ordren og genberegner den. Til Business Central kan EOPS også dele en lang ordre.</p>
 <p class="small">Udvidelsen er bygget og testet mod Microsofts regler for AppSource, men endnu ikke installeret hos en kunde. Køb den, og prøv den først i et sandkassemiljø.</p>
 <h2 id="koeb">Køb</h2>
-<p><strong>15 kr. eller 2 € inkl. moms, én gang.</strong> Ingen abonnement. I betaler med kort, og I får med det samme et link til Business Central-udvidelsen, vejledningen og jeres licens, også på mail. Adgang til serverens billede kommer inden for en arbejdsdag på det GitHub-brugernavn, I skriver ved købet.</p>
+<p><strong>15 kr. eller 2 € inkl. moms, én gang.</strong> Ingen abonnement. I betaler med kort, og I får med det samme én fil, <code>EOPS-Business-Central.zip</code>, med Business Central-udvidelsen (<code>.app</code>), vejledningen til Business Central og jeres licens. Linket kommer også på mail. Adgang til serverens billede kommer inden for en arbejdsdag på det GitHub-brugernavn, I skriver ved købet.</p>
 <p><a class="button" href="https://buy.stripe.com/bJecN4bh8f3T6sPbQZgjC02?client_reference_id=bc">Køb · 15 kr.</a> &nbsp; <a class="button" href="https://buy.stripe.com/6oU6oGfxo4pf04rdZ7gjC03?client_reference_id=bc">Buy · €2</a></p>
 <p class="small">I skal bruge virksomhedens navn (det står i licensen), gerne jeres CVR- eller momsnummer og et GitHub-brugernavn. Ved køb accepterer I <a href="../vilkaar/">vilkårene</a>.</p>
 
@@ -78,11 +78,11 @@ footer nav a:hover{text-decoration:underline}.nums{display:grid;grid-template-co
 <li>Start serveren fra EOPS-billedet med nøglen og licensen som hemmeligheder. Containeren skal altid køre (én replika).</li>
 <li>Tjek, at <code>https://&lt;jeres adresse&gt;/healthz</code> svarer <code>"status":"ok"</code> med jeres virksomheds navn.</li>
 </ol>
-<p>Den fulde vejledning med alle kommandoer følger med ved købet. Serveren gemmer prishistorik og de linjefaktorer, den har lært af elmåleren, i sin egen fildeling. Første hentning tager op mod et halvt minut, de næste få sekunder.</p>
+<p>Vejledningen til Business Central ligger i zip-filen fra købet, og den trinvise Azure-vejledning med alle kommandoer sender vi på forespørgsel. Serveren gemmer prishistorik og de linjefaktorer, den har lært af elmåleren, i sin egen fildeling. Første hentning tager op mod et halvt minut, de næste få sekunder.</p>
 
 <h2 id="bc">2. Udvidelsen i Business Central</h2>
 <ol>
-<li>Installér udvidelsen EOPS, og giv planlæggerne rettighedssættet <strong>EOPS PLANNING USER</strong>.</li>
+<li>Pak <code>EOPS-Business-Central.zip</code> ud. Søg efter <em>Udvidelsesstyring</em>, vælg <em>Administrer → Upload udvidelse</em>, og vælg <code>.app</code>-filen. Giv så planlæggerne rettighedssættet <strong>EOPS PLANNING USER</strong>.</li>
 <li>Søg efter <strong>EOPS-opsætning</strong>. Sæt <strong>Tjenestens adresse</strong> til serverens adresse, og indsæt API-nøglen. Udfyld vagter, prisaftale og fabrikkens adresse (til nettariffen).</li>
 <li>Skriv <strong>kW i drift</strong> på jeres arbejdscentre. Et skøn er nok. Har en ovn eller ekstruder en mindste driftstid eller pause, så skriv dem også.</li>
 <li>Slå <strong>Hent dagligt</strong> til. Forslagene ligger så klar hver hverdag kl. 13.45.</li>
