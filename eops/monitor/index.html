@@ -64,9 +64,9 @@ footer nav a:hover{text-decoration:underline}.nums{display:grid;grid-template-co
 <p>Til Monitor ERP er der intet modul at installere. EOPS-serveren logger selv ind i Monitors API og læser produktionsordrer, ruter, styklister, arbejdsstationer og ordrer. Planlæggeren ser forslagene på serverens egen side, <code>/planlaegger</code>, fordi Monitor ikke kan vise EOPS' sider. <strong>Accepter</strong> flytter ordren i Monitor med Monitors egen genplanlægning.</p>
 <p class="small">Connectoren er skrevet efter Monitors offentlige API-dokumentation og testet mod en falsk Monitor, men ikke mod et rigtigt Monitor endnu. Prøv den først mod en testdatabase i Monitor. Til Monitor foreslås flytninger og byt, ikke delinger.</p>
 <h2 id="koeb">Køb</h2>
-<p><strong>15 kr. eller 2 € inkl. moms, én gang.</strong> Ingen abonnement. I betaler med kort, og I får med det samme én fil, <code>EOPS-Monitor-ERP.zip</code>, med vejledningen til Monitor ERP og jeres licens. Der er intet modul at installere. Linket kommer også på mail. Adgang til serverens billede kommer inden for en arbejdsdag på det GitHub-brugernavn, I skriver ved købet.</p>
+<p><strong>15 kr. eller 2 € inkl. moms, én gang.</strong> Ingen abonnement. I betaler med kort, og I får med det samme én fil, <code>EOPS-Monitor-ERP.zip</code>, med vejledningen til Monitor ERP og jeres licens. Der er intet modul at installere. Linket kommer også på mail.</p>
 <p><a class="button" href="https://buy.stripe.com/bJecN4bh8f3T6sPbQZgjC02?client_reference_id=monitor">Køb · 15 kr.</a> &nbsp; <a class="button" href="https://buy.stripe.com/6oU6oGfxo4pf04rdZ7gjC03?client_reference_id=monitor">Buy · €2</a></p>
-<p class="small">I skal bruge virksomhedens navn (det står i licensen), gerne jeres CVR- eller momsnummer og et GitHub-brugernavn. Ved køb accepterer I <a href="../vilkaar/">vilkårene</a>.</p>
+<p class="small">I skal bruge virksomhedens navn (det står i licensen) og gerne jeres CVR- eller momsnummer. Ved køb accepterer I <a href="../vilkaar/">vilkårene</a>.</p>
 
 <h2>Det skal I have i Monitor</h2>
 <ul>
@@ -84,7 +84,7 @@ footer nav a:hover{text-decoration:underline}.nums{display:grid;grid-template-co
 </table></div>
 
 <h2 id="server">EOPS-serveren</h2>
-<p>EOPS-serveren er et færdigt container-billede, <code>ghcr.io/johanschnor/eops</code>, som I kører selv. I får læseadgang til billedet på jeres GitHub-brugernavn og laver et <em>Personal access token (classic)</em> med kun <code>read:packages</code> som adgangskode til det.</p>
+<p>EOPS-serveren er et færdigt Docker-billede, <code>ghcr.io/johanschnor/eops</code>: en pakket kopi af serverprogrammet med alt, det skal bruge, som I starter med én kommando på jeres egen maskine eller i jeres egen sky. Billedet er offentligt, så I henter det uden login, og det arbejder kun med jeres licens.</p>
 <ol>
 <li>Start billedet med port 8080 og miljøvariablerne <code>EOPS_LICENS</code> (jeres licens, der starter med <code>EOPS1.</code>), <code>EOPS_API_NOEGLE</code> (en lang, tilfældig nøgle, I selv vælger) og <code>EOPS_DATA_DIR</code> (en mappe, der bevares ved genstart).</li>
 <li>Tjek, at <code>https://&lt;jeres adresse&gt;/healthz</code> svarer <code>"status":"ok"</code> med jeres virksomheds navn.</li>
