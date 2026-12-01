@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EOPS til Odoo</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
+<meta name="description" content="EOPS til Odoo: et modul, der lægger flytteforslag ind under Fremstilling, så produktionen kører i de billigste og grønneste timer. Købes én gang.">
+<style>/* Same design as johanschnor.github.io: white, black text, grey body, bold uppercase headings, thin lines. */
+:root{--background:#fff;--foreground:#0a0a0a;--muted-foreground:#737373;--border:#e5e5e5;--soft:#f5f5f5}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--background);color:var(--foreground);font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:56rem;min-height:100vh;margin:0 auto;padding:4rem 1.5rem}
+@media (min-width:640px){main{padding:6rem 3rem}}
+.content{max-width:44rem}
+a{color:inherit;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--border)}
+a:hover,a:focus-visible{text-decoration-color:currentColor}
+.back{display:inline-block;font-size:.875rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;text-decoration:none;margin-bottom:3rem}
+.back:hover{text-decoration:underline}
+.mark{display:flex;align-items:center;gap:.75rem;margin-bottom:1rem}
+.mark img{width:36px;height:36px;border-radius:8px}
+.logo{display:block;width:110px;height:auto;margin-bottom:1.5rem}
+h1{font-size:1.875rem;line-height:2.25rem;font-weight:700;text-transform:uppercase;letter-spacing:-.01em}
+h1 a{text-decoration:none}
+.content>h1{margin-bottom:.75rem}
+h2{font-size:1rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;margin:3rem 0 .75rem}
+h3{font-size:1rem;font-weight:700;margin:2rem 0 .5rem}
+p,li,td{color:var(--muted-foreground)}
+strong,b,th{color:var(--foreground)}
+p+p{margin-top:.75rem}
+ul,ol{padding-left:1.25rem;margin:.75rem 0}
+li{margin:.35rem 0}
+nav.sub{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;font-size:.875rem;margin:1rem 0 2.5rem;padding-bottom:1.25rem;border-bottom:1px solid var(--border)}
+.button{display:inline-block;margin:1.25rem 0 .5rem;padding:.7rem 1.25rem;background:var(--foreground);color:var(--background);font-size:.875rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;text-decoration:none}
+.button:hover{opacity:.85;text-decoration:none}
+code{font-family:ui-monospace,Menlo,monospace;font-size:.875em;background:var(--soft);padding:.1em .35em;overflow-wrap:anywhere;color:var(--foreground)}
+pre{background:var(--soft);border:1px solid var(--border);padding:.75rem 1rem;overflow-x:auto;margin:.75rem 0}
+pre code{background:none;padding:0}
+img:not(.logo):not(.mark img){max-width:100%;height:auto;border:1px solid var(--border);display:block;margin:1.5rem 0}
+hr{border:0;border-top:1px solid var(--border);margin:3rem 0}
+.table-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.9rem;margin:.75rem 0}
+th,td{text-align:left;padding:.5rem .75rem .5rem 0;border-bottom:1px solid var(--border);vertical-align:top}
+.small,.legal{font-size:.875rem;color:var(--muted-foreground)}
+.legal{margin-top:3rem}
+footer{margin-top:7rem;padding-top:1.25rem;border-top:1px solid var(--border)}
+footer p{color:var(--foreground)}
+.hand{font-weight:600}
+.hand.big{font-size:1.5rem;line-height:2rem}
+.hand.small{font-size:1rem;line-height:1.5rem;font-weight:400;color:var(--muted-foreground)}
+footer nav{margin-top:1rem;display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;font-size:.875rem}
+footer nav a{text-decoration:none}
+footer nav a:hover{text-decoration:underline}.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:1.5rem;margin:1.25rem 0}.nums div{border-top:1px solid var(--border);padding-top:.75rem}.nums b{display:block;font-size:1.5rem;line-height:2rem}.draft{border:1px solid var(--border);padding:.75rem 1rem;margin:0 0 2rem}</style>
+</head>
+<body>
+<main>
+<a class="back" href="https://johanschnor.github.io/">← Projects</a>
+<div class="content">
+<img class="logo" src="../../eops/logo.png" alt="EOPS" width="72" height="72" style="width:72px">
+<nav class="sub"><a href="../../eops/">Om EOPS</a><a href="../../eops/odoo/">Odoo</a><a href="../../eops/business-central/">Business Central</a><a href="../../eops/monitor/">Monitor ERP</a><a href="../../eops/vilkaar/">Vilkår</a><a href="../../eops/privatliv/">Privatliv</a></nav>
+<h1>EOPS til Odoo</h1>
+<p>Modulet <code>eops_planning</code> læser jeres produktionsordrer, styklister, operationer og arbejdscentre i Odoo og sender dem til jeres egen EOPS-server. Planlæggeren får konkrete forslag tilbage under <em>Fremstilling → Operationer → Move Suggestions (EOPS)</em>. <strong>Accept</strong> flytter produktionsordren og planlægger dens arbejdsordrer igen fra den nye start.</p>
+<p class="small">Bygget til og prøvet i Odoo 18 (modulets tests, dansk sprog, hentning fra en EOPS-server, Accept og Afvis). Odoo 17 og 19 er ikke afprøvet. Til Odoo foreslås flytninger og byt, ikke delinger.</p>
+
+<h2 id="koeb">Køb</h2>
+<p>Købes én gang. I betaler med kort, og I får med det samme et link til Odoo-modulet, vejledningen og jeres licens, også på mail. Adgang til serverens billede kommer inden for en arbejdsdag på det GitHub-brugernavn, I skriver ved købet.</p>
+<p><a class="button" href="https://buy.stripe.com/bJecN4bh8f3T6sPbQZgjC02">Køb i kroner</a> &nbsp; <a class="button" href="https://buy.stripe.com/6oU6oGfxo4pf04rdZ7gjC03">Buy in euro</a></p>
+<p class="small">I skal bruge virksomhedens navn (det står i licensen), gerne jeres CVR- eller momsnummer og et GitHub-brugernavn. Ved køb accepterer I <a href="../vilkaar/">vilkårene</a>.</p>
+
+<h2 id="server">EOPS-serveren</h2>
+<p>EOPS-serveren er et færdigt container-billede, <code>ghcr.io/johanschnor/eops</code>, som I kører selv. I får læseadgang til billedet på jeres GitHub-brugernavn og laver et <em>Personal access token (classic)</em> med kun <code>read:packages</code> som adgangskode til det.</p>
+<ol>
+<li>Start billedet med port 8080 og miljøvariablerne <code>EOPS_LICENS</code> (jeres licens, der starter med <code>EOPS1.</code>), <code>EOPS_API_NOEGLE</code> (en lang, tilfældig nøgle, I selv vælger) og <code>EOPS_DATA_DIR</code> (en mappe, der bevares ved genstart).</li>
+<li>Tjek, at <code>https://&lt;jeres adresse&gt;/healthz</code> svarer <code>"status":"ok"</code> med jeres virksomheds navn.</li>
+</ol>
+<p class="small">Danmark kræver ingen nøgle til elpriserne. Sverige, Norge, Finland, Baltikum, Spanien, Portugal og Grækenland kræver en gratis ENTSO-E-nøgle (<code>ENTSOE_API_TOKEN</code>). Med en Eloverblik-nøgle (<code>ELOVERBLIK_TOKEN</code>) lærer EOPS linjernes rigtige forbrug af elmåleren.</p>
+
+<h2 id="modul">Odoo-modulet</h2>
+<ol>
+<li>Pak zip-filen ud, så mappen <code>eops_planning</code> ligger i en addons-mappe, og opdatér app-listen.</li>
+<li>Installér <strong>EOPS: Energy-Optimized Production Scheduling</strong>. Det kræver kun Fremstilling. Har I Salg og Indkøb, læses åbne salgs- og indkøbslinjer med.</li>
+<li>Gå til <em>Fremstilling → Konfiguration → EOPS Setup</em>. Udfyld serverens adresse og API-nøglen, prisområde, skift, løn og elaftale.</li>
+<li>Skriv <strong>Running kW</strong> på hvert arbejdscenter (gruppen <em>Energy (EOPS)</em>). Er forbruget målt, så skriv <strong>kWh per Unit</strong> på operationen i styklisten.</li>
+<li>Vælg <strong>Get Suggestions</strong> under <em>Move Suggestions (EOPS)</em>. Første gang tager op mod et halvt minut.</li>
+</ol>
+<p>Den daglige hentning er en planlagt handling, <em>EOPS: get move suggestions</em>. Den er slået fra fra starten og slås til under <em>Indstillinger → Teknisk → Planlagte handlinger</em>.</p>
+
+<h2>Det, modulet læser</h2>
+<div class="table-wrap"><table>
+<tr><th>EOPS</th><th>Odoo</th></tr>
+<tr><td>Planlæggerens plan</td><td>Produktionsordrer i kladde, bekræftet og i gang, og deres arbejdsordrer</td></tr>
+<tr><td>Rute og stykliste</td><td>Styklistens operationer og linjer</td></tr>
+<tr><td>Lager og sikkerhedslager</td><td>Beholdning, kostpris og genbestillingsregler</td></tr>
+<tr><td>Det, der faktisk blev kørt</td><td>Arbejdscentrenes tidsregistreringer de seneste 30 dage</td></tr>
+<tr><td>Energi</td><td>De nye felter på arbejdscentre og operationer</td></tr>
+</table></div>
+
+<h2 id="claude">Claude som jeres egen connector (valgfrit)</h2>
+<p>Serveren kan også være jeres Claude-connector. Sæt <code>EOPS_PUBLIC_URL</code> og en adgangskode på mindst 12 tegn i <code>EOPS_CLAUDE_ADGANGSKODE</code>, og tilføj i Claude en brugerdefineret connector med adressen <code>https://&lt;jeres adresse&gt;/mcp</code>. Spørg fx <em>"Hvad skal vi rykke i morgen, og hvad sparer det?"</em></p>
+<p class="small">Når I bruger Claude, sendes svarene fra EOPS (fx ordrenumre, tider og besparelser) til Claude som en del af samtalen.</p>
+
+</div>
+  <footer>
+    <p class="hand big">Johan Schnor</p>
+    <p class="hand small">Building to understand global business systems.</p>
+    <nav>
+      <a href="mailto:contact.offlist@gmail.com">Mail</a>
+      <a href="https://www.linkedin.com/in/johanschnor/" target="_blank" rel="noreferrer">LinkedIn</a>
+      <a href="https://github.com/johanschnor" target="_blank" rel="noreferrer">GitHub</a>
+      <a href="https://mcprush.com/johanschnor" target="_blank" rel="noreferrer">MCP</a>
+    </nav>
+  </footer>
+</main>
+</body>
+</html>
