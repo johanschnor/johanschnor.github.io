@@ -1,12 +1,14 @@
 <!doctype html>
 <html lang="da">
 <head>
+<meta http-equiv="refresh" content="0; url=../business-central/">
+<link rel="canonical" href="https://johanschnor.github.io/eops/business-central/">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Guide · EOPS</title>
+<title>EOPS-guide</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
-<meta name="description" content="Sådan sætter I EOPS op: EOPS-serveren i jeres egen Azure, udvidelsen i Business Central og Claude som valgfri connector.">
+<meta name="description" content="EOPS (Energy-Optimized Production Scheduling) flytter produktionsordrer i Business Central til de billigste og grønneste timer, uden at en levering glipper. Købes én gang og kører i virksomhedens egen Azure.">
 <style>/* Same design as johanschnor.github.io: white, black text, grey body, bold uppercase headings, thin lines. */
 :root{--background:#fff;--foreground:#0a0a0a;--muted-foreground:#737373;--border:#e5e5e5;--soft:#f5f5f5}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -56,51 +58,10 @@ footer nav a:hover{text-decoration:underline}.nums{display:grid;grid-template-co
 </head>
 <body>
 <main>
-<a class="back" href="https://johanschnor.github.io/">← Projects</a>
 <div class="content">
-<img class="logo" src="../../eops/logo.png" alt="EOPS" width="72" height="72" style="width:72px">
-<nav class="sub"><a href="../../eops/">Om EOPS</a><a href="../../eops/guide/">Guide</a><a href="../../eops/hjaelp/">Hjælp</a><a href="../../eops/vilkaar/">Vilkår</a><a href="../../eops/privatliv/">Privatliv</a></nav>
-
-<h1>Guide til EOPS</h1>
-<p>Tre dele. Den første og anden er nødvendige, den tredje er valgfri.</p>
-<ol><li><a href="#server">EOPS-serveren</a> i jeres egen Azure</li><li><a href="#bc">Udvidelsen i Business Central</a></li><li><a href="#claude">Claude</a> som jeres egen connector</li></ol>
-
-<h2 id="server">1. EOPS-serveren i jeres egen Azure</h2>
-<p>Business Central i skyen kører hos Microsoft og kan kun kalde en server, der kan nås over internettet med HTTPS. Derfor kører EOPS-serveren som en <em>Container App</em> i jeres egen Azure. Ved købet får I en adresse og en adgang til at hente EOPS, og jeres licens.</p>
-<ol>
-<li>Opret en ressourcegruppe, en fildeling til EOPS' data og et Container Apps-miljø med Azure CLI.</li>
-<li>Lav jeres egen API-nøgle (mindst 32 tegn). Den deles mellem serveren og Business Central.</li>
-<li>Start serveren fra EOPS-billedet med nøglen og licensen som hemmeligheder. Containeren skal altid køre (én replika).</li>
-<li>Tjek, at <code>https://&lt;jeres adresse&gt;/healthz</code> svarer <code>"status":"ok"</code> med jeres virksomheds navn.</li>
-</ol>
-<p>Den fulde vejledning med alle kommandoer følger med ved købet. Serveren gemmer prishistorik og de linjefaktorer, den har lært af elmåleren, i sin egen fildeling. Første hentning tager op mod et halvt minut, de næste få sekunder.</p>
-
-<h2 id="bc">2. Udvidelsen i Business Central</h2>
-<ol>
-<li>Installér udvidelsen EOPS, og giv planlæggerne rettighedssættet <strong>EOPS PLANNING USER</strong>.</li>
-<li>Søg efter <strong>EOPS-opsætning</strong>. Sæt <strong>Tjenestens adresse</strong> til serverens adresse, og indsæt API-nøglen. Udfyld vagter, prisaftale og fabrikkens adresse (til nettariffen).</li>
-<li>Skriv <strong>kW i drift</strong> på jeres arbejdscentre. Et skøn er nok. Har en ovn eller ekstruder en mindste driftstid eller pause, så skriv dem også.</li>
-<li>Slå <strong>Hent dagligt</strong> til. Forslagene ligger så klar hver hverdag kl. 13.45.</li>
-<li>Åbn <strong>Flytteforslag</strong>, eller brug EOPS-boksen på produktionsplanlæggerens rollecenter.</li>
-</ol>
-
-<h2 id="claude">3. Claude som jeres egen connector</h2>
-<p>Serveren kan også være jeres Claude-connector, så I kan spørge i almindeligt sprog. Vælg en adgangskode på mindst 12 tegn, sæt den og serverens adresse på serveren, og tilføj i Claude en brugerdefineret connector med adressen <code>https://&lt;jeres adresse&gt;/mcp</code>. Claude åbner serverens egen login-side.</p>
-<p>Spørg fx:</p>
-<ul><li><em>"Hvad skal vi rykke i morgen, og hvad sparer det?"</em></li><li><em>"Hvilke af vores processer er tunge, og hvad kan rykkes?"</em></li><li><em>"Hvornår er strømmen billigst og grønnest i morgen?"</em></li></ul>
-<p class="small">Når I bruger Claude, sendes svarene fra EOPS (fx ordrenumre, tider og besparelser) til Claude som en del af samtalen.</p>
-
+<h1>Guiden er flyttet</h1>
+<p>Guiden ligger nu pr. ERP: <a href="../odoo/">Odoo</a>, <a href="../business-central/">Business Central</a> og <a href="../monitor/">Monitor ERP</a>.</p>
 </div>
-  <footer>
-    <p class="hand big">Johan Schnor</p>
-    <p class="hand small">Building to understand global business systems.</p>
-    <nav>
-      <a href="mailto:contact.offlist@gmail.com">Mail</a>
-      <a href="https://www.linkedin.com/in/johanschnor/" target="_blank" rel="noreferrer">LinkedIn</a>
-      <a href="https://github.com/johanschnor" target="_blank" rel="noreferrer">GitHub</a>
-      <a href="https://mcprush.com/johanschnor" target="_blank" rel="noreferrer">MCP</a>
-    </nav>
-  </footer>
 </main>
 </body>
 </html>

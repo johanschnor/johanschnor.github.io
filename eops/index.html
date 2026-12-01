@@ -6,7 +6,7 @@
 <title>EOPS</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
-<meta name="description" content="EOPS (Energy-Optimized Production Scheduling) flytter produktionsordrer i Business Central til de billigste og grønneste timer, uden at en levering glipper. Købes én gang og kører i virksomhedens egen Azure.">
+<meta name="description" content="EOPS (Energy-Optimized Production Scheduling) flytter produktionsordrer til de billigste og grønneste timer, uden at en levering glipper. Til Odoo, Business Central og Monitor ERP. Købes én gang og kører hos jer.">
 <style>/* Same design as johanschnor.github.io: white, black text, grey body, bold uppercase headings, thin lines. */
 :root{--background:#fff;--foreground:#0a0a0a;--muted-foreground:#737373;--border:#e5e5e5;--soft:#f5f5f5}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -59,16 +59,24 @@ footer nav a:hover{text-decoration:underline}.nums{display:grid;grid-template-co
 <a class="back" href="https://johanschnor.github.io/">← Projects</a>
 <div class="content">
 <img class="logo" src="../eops/logo.png" alt="EOPS" width="72" height="72" style="width:72px">
-<nav class="sub"><a href="../eops/">Om EOPS</a><a href="../eops/guide/">Guide</a><a href="../eops/hjaelp/">Hjælp</a><a href="../eops/vilkaar/">Vilkår</a><a href="../eops/privatliv/">Privatliv</a></nav>
-
+<nav class="sub"><a href="../eops/">Om EOPS</a><a href="../eops/odoo/">Odoo</a><a href="../eops/business-central/">Business Central</a><a href="../eops/monitor/">Monitor ERP</a><a href="../eops/vilkaar/">Vilkår</a><a href="../eops/privatliv/">Privatliv</a></nav>
 <h1>EOPS</h1>
 <p><strong>Energy-Optimized Production Scheduling.</strong> Produktionen i de billigste og grønneste timer, uden at en eneste levering glipper.</p>
-<p>EOPS læser planlæggerens egne produktionsordrer i Microsoft Dynamics 365 Business Central, elprisen og CO₂ time for time fra Energinet og fabrikkens elmåler. Hver dag foreslår den få, konkrete ændringer i planen. Planlæggeren accepterer eller afviser dem direkte i Business Central.</p>
+<p>EOPS læser planlæggerens egne produktionsordrer i jeres ERP-system, elprisen og CO₂ time for time og fabrikkens elmåler. Hver dag foreslår den få, konkrete ændringer i planen. Planlæggeren accepterer eller afviser dem.</p>
+
+<h2>Vælg jeres ERP</h2>
+<p>EOPS-serveren og motoren er den samme. Det, der skifter, er hvordan EOPS læser planen, og hvor planlæggeren ser forslagene.</p>
+<div class="table-wrap"><table>
+<tr><th>ERP</th><th>Sådan kobles det på</th><th>Status</th></tr>
+<tr><td><a href="odoo/"><strong>Odoo</strong></a></td><td>Et Odoo-modul. Forslagene vises under Fremstilling.</td><td>Kan købes nu</td></tr>
+<tr><td><a href="business-central/"><strong>Business Central</strong></a></td><td>En udvidelse. Forslagene vises på planlæggerens rollecenter.</td><td>Pilotkunder</td></tr>
+<tr><td><a href="monitor/"><strong>Monitor ERP</strong></a></td><td>Serveren læser Monitors API. Forslagene vises på EOPS' planlæggerside.</td><td>Pilotkunder</td></tr>
+</table></div>
 
 <h2>Sådan bruges det</h2>
 <ol>
-<li><strong>Hver hverdag kl. 13.45</strong>, når Energinet har offentliggjort morgendagens priser, henter Business Central nye forslag af sig selv.</li>
-<li><strong>Planlæggeren ser dem</strong> i EOPS-boksen på sit rollecenter og på siden <em>Flytteforslag</em>: hvilken ordre, fra hvornår, til hvornår, og hvad det sparer i kroner og CO₂.</li>
+<li><strong>Hver hverdag</strong>, når morgendagens elpriser er offentliggjort, henter EOPS nye forslag.</li>
+<li><strong>Planlæggeren ser dem</strong> i sit ERP-system eller på EOPS' egen planlæggerside: hvilken ordre, fra hvornår, til hvornår, og hvad det sparer i kroner og CO₂.</li>
 <li><strong>Accepter</strong> flytter ordren og genberegner den. <strong>Afvis</strong> bliver husket, så samme forslag ikke kommer igen.</li>
 <li><strong>Spørg Claude</strong>, hvis I vil: <em>"Hvad skal vi rykke i morgen?"</em>, <em>"Hvilke processer er tunge?"</em>, <em>"Hvornår er strømmen grøn?"</em>. Claude svarer ud fra jeres egen EOPS-server.</li>
 </ol>
@@ -85,7 +93,7 @@ footer nav a:hover{text-decoration:underline}.nums{display:grid;grid-template-co
 <h2>Jeres egen, ikke vores</h2>
 <ul>
 <li><strong>Købes én gang.</strong> Ingen abonnement. Licensen udløber ikke og tjekkes uden at kontakte os.</li>
-<li><strong>Kører hos jer.</strong> EOPS-serveren kører i jeres egen Azure, i det samme Microsoft-miljø som jeres Business Central. Data fra Business Central forlader ikke jeres miljø.</li>
+<li><strong>Kører hos jer.</strong> EOPS-serveren kører på jeres egen server eller i jeres egen sky. Data fra jeres ERP forlader ikke jeres miljø.</li>
 <li><strong>Lærer jeres fabrik.</strong> Med jeres Eloverblik-nøgle sammenligner serveren elmåleren med det, der faktisk blev kørt, og retter hver linjes forbrug over tid. Et skøn over kW pr. maskine er nok til at starte.</li>
 <li><strong>Spotpris eller fastpris.</strong> Nettariffens spidslast kl. 17–21 og CO₂ gør det værd at flytte, også på fastpris.</li>
 </ul>
@@ -100,8 +108,8 @@ footer nav a:hover{text-decoration:underline}.nums{display:grid;grid-template-co
 <p class="small">Tallene er fra en opdigtet eksempelfabrik. En rigtig fabrik får sine egne tal fra sine egne data.</p>
 
 <h2>Status</h2>
-<p>EOPS er klar til de første pilotkunder: danske producenter med Business Central i skyen og gerne spotpris. Udvidelsen til Business Central er bygget og testet mod Microsofts regler for AppSource, men endnu ikke installeret hos en kunde.</p>
-<p><a class="button" href="mailto:contact.offlist@gmail.com?subject=EOPS">Skriv for en demo</a></p>
+<p>EOPS til Odoo kan købes nu: modulet er installeret og prøvet i Odoo 18. Til Business Central og Monitor ERP søger vi de første pilotkunder.</p>
+<p><a class="button" href="odoo/#koeb">Køb EOPS til Odoo</a> &nbsp; <a class="button" href="mailto:contact.offlist@gmail.com?subject=EOPS">Skriv for en demo</a></p>
 
 </div>
   <footer>

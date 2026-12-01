@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EOPS til Business Central</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
+<meta name="description" content="EOPS til Microsoft Dynamics 365 Business Central: en udvidelse med flytteforslag på planlæggerens rollecenter. Serveren kører i jeres egen Azure.">
+<style>/* Same design as johanschnor.github.io: white, black text, grey body, bold uppercase headings, thin lines. */
+:root{--background:#fff;--foreground:#0a0a0a;--muted-foreground:#737373;--border:#e5e5e5;--soft:#f5f5f5}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--background);color:var(--foreground);font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:56rem;min-height:100vh;margin:0 auto;padding:4rem 1.5rem}
+@media (min-width:640px){main{padding:6rem 3rem}}
+.content{max-width:44rem}
+a{color:inherit;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--border)}
+a:hover,a:focus-visible{text-decoration-color:currentColor}
+.back{display:inline-block;font-size:.875rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;text-decoration:none;margin-bottom:3rem}
+.back:hover{text-decoration:underline}
+.mark{display:flex;align-items:center;gap:.75rem;margin-bottom:1rem}
+.mark img{width:36px;height:36px;border-radius:8px}
+.logo{display:block;width:110px;height:auto;margin-bottom:1.5rem}
+h1{font-size:1.875rem;line-height:2.25rem;font-weight:700;text-transform:uppercase;letter-spacing:-.01em}
+h1 a{text-decoration:none}
+.content>h1{margin-bottom:.75rem}
+h2{font-size:1rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;margin:3rem 0 .75rem}
+h3{font-size:1rem;font-weight:700;margin:2rem 0 .5rem}
+p,li,td{color:var(--muted-foreground)}
+strong,b,th{color:var(--foreground)}
+p+p{margin-top:.75rem}
+ul,ol{padding-left:1.25rem;margin:.75rem 0}
+li{margin:.35rem 0}
+nav.sub{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;font-size:.875rem;margin:1rem 0 2.5rem;padding-bottom:1.25rem;border-bottom:1px solid var(--border)}
+.button{display:inline-block;margin:1.25rem 0 .5rem;padding:.7rem 1.25rem;background:var(--foreground);color:var(--background);font-size:.875rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;text-decoration:none}
+.button:hover{opacity:.85;text-decoration:none}
+code{font-family:ui-monospace,Menlo,monospace;font-size:.875em;background:var(--soft);padding:.1em .35em;overflow-wrap:anywhere;color:var(--foreground)}
+pre{background:var(--soft);border:1px solid var(--border);padding:.75rem 1rem;overflow-x:auto;margin:.75rem 0}
+pre code{background:none;padding:0}
+img:not(.logo):not(.mark img){max-width:100%;height:auto;border:1px solid var(--border);display:block;margin:1.5rem 0}
+hr{border:0;border-top:1px solid var(--border);margin:3rem 0}
+.table-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.9rem;margin:.75rem 0}
+th,td{text-align:left;padding:.5rem .75rem .5rem 0;border-bottom:1px solid var(--border);vertical-align:top}
+.small,.legal{font-size:.875rem;color:var(--muted-foreground)}
+.legal{margin-top:3rem}
+footer{margin-top:7rem;padding-top:1.25rem;border-top:1px solid var(--border)}
+footer p{color:var(--foreground)}
+.hand{font-weight:600}
+.hand.big{font-size:1.5rem;line-height:2rem}
+.hand.small{font-size:1rem;line-height:1.5rem;font-weight:400;color:var(--muted-foreground)}
+footer nav{margin-top:1rem;display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;font-size:.875rem}
+footer nav a{text-decoration:none}
+footer nav a:hover{text-decoration:underline}.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:1.5rem;margin:1.25rem 0}.nums div{border-top:1px solid var(--border);padding-top:.75rem}.nums b{display:block;font-size:1.5rem;line-height:2rem}.draft{border:1px solid var(--border);padding:.75rem 1rem;margin:0 0 2rem}</style>
+</head>
+<body>
+<main>
+<a class="back" href="https://johanschnor.github.io/">← Projects</a>
+<div class="content">
+<img class="logo" src="../../eops/logo.png" alt="EOPS" width="72" height="72" style="width:72px">
+<nav class="sub"><a href="../../eops/">Om EOPS</a><a href="../../eops/odoo/">Odoo</a><a href="../../eops/business-central/">Business Central</a><a href="../../eops/monitor/">Monitor ERP</a><a href="../../eops/vilkaar/">Vilkår</a><a href="../../eops/privatliv/">Privatliv</a></nav>
+<h1>EOPS til Business Central</h1>
+<p>Udvidelsen læser planlæggerens produktionsordrer i Microsoft Dynamics 365 Business Central. Forslagene ligger klar hver hverdag kl. 13.45 i EOPS-boksen på produktionsplanlæggerens rollecenter og på siden <em>Flytteforslag</em>. <strong>Accepter</strong> flytter ordren og genberegner den. Til Business Central kan EOPS også dele en lang ordre.</p>
+<p class="small">Udvidelsen er bygget og testet mod Microsofts regler for AppSource, men endnu ikke installeret hos en kunde. Vi søger de første pilotkunder: danske producenter med Business Central i skyen.</p>
+<p><a class="button" href="mailto:contact.offlist@gmail.com?subject=EOPS%20Business%20Central">Skriv for en pilot</a></p>
+
+<h2>Guide</h2>
+<p>Tre dele. Den første og anden er nødvendige, den tredje er valgfri. Hjælp til fejlbeskeder står på <a href="../hjaelp/">hjælpesiden</a>.</p>
+<h2 id="server">1. EOPS-serveren i jeres egen Azure</h2>
+<p>Business Central i skyen kører hos Microsoft og kan kun kalde en server, der kan nås over internettet med HTTPS. Derfor kører EOPS-serveren som en <em>Container App</em> i jeres egen Azure. Ved købet får I en adresse og en adgang til at hente EOPS, og jeres licens.</p>
+<ol>
+<li>Opret en ressourcegruppe, en fildeling til EOPS' data og et Container Apps-miljø med Azure CLI.</li>
+<li>Lav jeres egen API-nøgle (mindst 32 tegn). Den deles mellem serveren og Business Central.</li>
+<li>Start serveren fra EOPS-billedet med nøglen og licensen som hemmeligheder. Containeren skal altid køre (én replika).</li>
+<li>Tjek, at <code>https://&lt;jeres adresse&gt;/healthz</code> svarer <code>"status":"ok"</code> med jeres virksomheds navn.</li>
+</ol>
+<p>Den fulde vejledning med alle kommandoer følger med ved købet. Serveren gemmer prishistorik og de linjefaktorer, den har lært af elmåleren, i sin egen fildeling. Første hentning tager op mod et halvt minut, de næste få sekunder.</p>
+
+<h2 id="bc">2. Udvidelsen i Business Central</h2>
+<ol>
+<li>Installér udvidelsen EOPS, og giv planlæggerne rettighedssættet <strong>EOPS PLANNING USER</strong>.</li>
+<li>Søg efter <strong>EOPS-opsætning</strong>. Sæt <strong>Tjenestens adresse</strong> til serverens adresse, og indsæt API-nøglen. Udfyld vagter, prisaftale og fabrikkens adresse (til nettariffen).</li>
+<li>Skriv <strong>kW i drift</strong> på jeres arbejdscentre. Et skøn er nok. Har en ovn eller ekstruder en mindste driftstid eller pause, så skriv dem også.</li>
+<li>Slå <strong>Hent dagligt</strong> til. Forslagene ligger så klar hver hverdag kl. 13.45.</li>
+<li>Åbn <strong>Flytteforslag</strong>, eller brug EOPS-boksen på produktionsplanlæggerens rollecenter.</li>
+</ol>
+
+<h2 id="claude">3. Claude som jeres egen connector</h2>
+<p>Serveren kan også være jeres Claude-connector. Sæt <code>EOPS_PUBLIC_URL</code> og en adgangskode på mindst 12 tegn i <code>EOPS_CLAUDE_ADGANGSKODE</code>, og tilføj i Claude en brugerdefineret connector med adressen <code>https://&lt;jeres adresse&gt;/mcp</code>. Spørg fx <em>"Hvad skal vi rykke i morgen, og hvad sparer det?"</em></p>
+<p class="small">Når I bruger Claude, sendes svarene fra EOPS (fx ordrenumre, tider og besparelser) til Claude som en del af samtalen.</p>
+
+</div>
+  <footer>
+    <p class="hand big">Johan Schnor</p>
+    <p class="hand small">Building to understand global business systems.</p>
+    <nav>
+      <a href="mailto:contact.offlist@gmail.com">Mail</a>
+      <a href="https://www.linkedin.com/in/johanschnor/" target="_blank" rel="noreferrer">LinkedIn</a>
+      <a href="https://github.com/johanschnor" target="_blank" rel="noreferrer">GitHub</a>
+      <a href="https://mcprush.com/johanschnor" target="_blank" rel="noreferrer">MCP</a>
+    </nav>
+  </footer>
+</main>
+</body>
+</html>
