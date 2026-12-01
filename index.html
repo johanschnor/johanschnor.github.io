@@ -78,6 +78,13 @@
     <path d="M34 2v10a4 4 0 0 0 4 4h10" fill="#f1f1f1" stroke="#cfcfcf" stroke-width="1.5"/>
     <path d="M11 26h26M11 32h30M11 38h22" stroke="#e3e3e3" stroke-width="2" stroke-linecap="round"/>
   </symbol>
+  <symbol id="zip" viewBox="0 0 52 64">
+    <path d="M6 2h28l14 14v42a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V6a4 4 0 0 1 4-4z" fill="#fff" stroke="#cfcfcf" stroke-width="1.5"/>
+    <path d="M34 2v10a4 4 0 0 0 4 4h10" fill="#f1f1f1" stroke="#cfcfcf" stroke-width="1.5"/>
+    <rect x="22" y="3" width="4" height="2" fill="#8f8f8f"/><rect x="26" y="6" width="4" height="2" fill="#8f8f8f"/><rect x="22" y="9" width="4" height="2" fill="#8f8f8f"/><rect x="26" y="12" width="4" height="2" fill="#8f8f8f"/><rect x="22" y="15" width="4" height="2" fill="#8f8f8f"/><rect x="26" y="18" width="4" height="2" fill="#8f8f8f"/><rect x="22" y="21" width="4" height="2" fill="#8f8f8f"/><rect x="26" y="24" width="4" height="2" fill="#8f8f8f"/><rect x="22" y="27" width="4" height="2" fill="#8f8f8f"/><rect x="26" y="30" width="4" height="2" fill="#8f8f8f"/><rect x="22" y="33" width="4" height="2" fill="#8f8f8f"/>
+    <rect x="21" y="36" width="10" height="8" rx="1.5" fill="#fff" stroke="#8f8f8f" stroke-width="1.5"/>
+    <path d="M26 38.5v3" stroke="#8f8f8f" stroke-width="1.5" stroke-linecap="round"/>
+  </symbol>
 </svg>
 
 <main>
@@ -124,13 +131,13 @@ const PROJECTS = [
     files:[["GitHub","https://github.com/johanschnor/cashfloow","GIT"],["npm","https://www.npmjs.com/package/cashfloow","NPM"],["MCP","https://mcprush.com/to/cashfloow-mcp","MCP"]] },
   { id:"eops", name:"EOPS", meta:"Odoo · Business Central · Monitor ERP · 2026",
     desc:"Energy-Optimized Production Scheduling. Reschedules production orders to the lowest-cost, lowest-carbon hours while enforcing every lead time and due date. For Odoo, Business Central and Monitor ERP. Bought once for €2 / 15 kr incl. VAT, runs on your own server.",
-    files:[["EOPS","eops/","PAGE"],["Odoo","eops/odoo/","PAGE"],["Business Central","eops/business-central/","PAGE"],["Monitor ERP","eops/monitor/","PAGE"],["Buy EOPS for Odoo · €2 / 15 kr",KOEB("odoo"),"WEB"],["Buy EOPS for Business Central · €2 / 15 kr",KOEB("bc"),"WEB"],["Buy EOPS for Monitor ERP · €2 / 15 kr",KOEB("monitor"),"WEB"],["Terms","eops/vilkaar/","PAGE"],["Privacy","eops/privatliv/","PAGE"],["Contact","mailto:contact.offlist@gmail.com?subject=EOPS","MAIL"]] },
+    files:[["EOPS","eops/","PAGE"],["Odoo","eops/odoo/","PAGE"],["Business Central","eops/business-central/","PAGE"],["Monitor ERP","eops/monitor/","PAGE"],["Buy EOPS for Odoo · €2 / 15 kr",KOEB("odoo"),"ZIP"],["Buy EOPS for Business Central · €2 / 15 kr",KOEB("bc"),"ZIP"],["Buy EOPS for Monitor ERP · €2 / 15 kr",KOEB("monitor"),"ZIP"],["Terms","eops/vilkaar/","PAGE"],["Privacy","eops/privatliv/","PAGE"],["Contact","mailto:contact.offlist@gmail.com?subject=EOPS","MAIL"]] },
   { id:"contact", name:"Johan Schnor", meta:"Contact",
     desc:"Building to understand global business systems.",
     files:[["Mail","mailto:contact.offlist@gmail.com","MAIL"],["LinkedIn","https://www.linkedin.com/in/johanschnor/","WEB"],["GitHub","https://github.com/johanschnor","GIT"],["MCP","https://mcprush.com/johanschnor","MCP"]] },
 ];
 
-const BADGE = { PAGE:"#0a0a0a", WEB:"#0a0a0a", GIT:"#0a0a0a", NPM:"#0a0a0a", MCP:"#0a0a0a", MAIL:"#0a0a0a" };
+const BADGE = { PAGE:"#0a0a0a", WEB:"#0a0a0a", GIT:"#0a0a0a", NPM:"#0a0a0a", MCP:"#0a0a0a", MAIL:"#0a0a0a", ZIP:"#0a0a0a" };
 const esc = s => s.replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
 const grid = document.getElementById("grid"), backdrop = document.getElementById("backdrop");
 const win = backdrop.querySelector(".window");
@@ -141,7 +148,7 @@ grid.innerHTML = PROJECTS.map(p =>
      <svg viewBox="0 0 96 76" aria-hidden="true"><use href="#folder"/></svg><span>${esc(p.name)}</span></button></li>`).join("");
 
 function fileIcon(type) {
-  return `<svg viewBox="0 0 52 64" aria-hidden="true"><use href="#file"/>
+  return `<svg viewBox="0 0 52 64" aria-hidden="true"><use href="${type === "ZIP" ? "#zip" : "#file"}"/>
     <rect x="6" y="46" width="${type.length * 6 + 8}" height="11" rx="2" fill="${BADGE[type]}"/>
     <text x="10" y="54.5" font-size="8" font-weight="700" fill="#fff" font-family="ui-sans-serif,system-ui,sans-serif">${type}</text></svg>`;
 }
