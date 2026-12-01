@@ -12,95 +12,180 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.png" type="image/png" sizes="32x32">
 <style>
-  :root { --background:#fff; --foreground:#0a0a0a; --muted-foreground:#737373; --border:#e5e5e5; }
+  :root { --background:#fff; --foreground:#0a0a0a; --muted-foreground:#737373; --border:#e5e5e5; --soft:#f5f5f5; --select:#dbeafe; }
   * { box-sizing:border-box; margin:0; padding:0; }
   html { -webkit-text-size-adjust:100%; }
-  body { background:var(--background); color:var(--foreground); font:16px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing:antialiased; }
-  a { color:inherit; text-decoration:none; text-underline-offset:4px; }
-  a:hover, a:focus-visible { text-decoration:underline; }
+  body { background:var(--background); color:var(--foreground); font:16px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing:antialiased; min-height:100vh; }
+  a { color:inherit; text-decoration:none; }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
 
-  main { max-width:56rem; min-height:100vh; margin:0 auto; padding:4rem 1.5rem; }
-  h1 { font-size:1rem; font-weight:700; text-transform:uppercase; letter-spacing:.1em; }
-  ul { list-style:none; margin-top:2.5rem; }
-  li { display:grid; gap:.25rem; }
-  li + li { margin-top:2.5rem; }
-  .name { min-width:0; }
-  h2 { font-size:1.25rem; line-height:1.75rem; font-weight:700; text-transform:uppercase; }
-  .muted { color:var(--muted-foreground); }
+  /* The desktop: folders only */
+  main { max-width:56rem; margin:0 auto; padding:5rem 1rem; }
+  .grid { list-style:none; display:grid; grid-template-columns:repeat(auto-fill, minmax(6.5rem, 1fr)); gap:2rem .25rem; }
+  @media (min-width:640px) { .grid { grid-template-columns:repeat(auto-fill, minmax(7.5rem, 1fr)); gap:2rem .5rem; } }
+  .item { display:flex; flex-direction:column; align-items:center; gap:.4rem; width:100%; padding:.5rem .25rem; background:none; border:0; border-radius:10px; font:inherit; color:inherit; cursor:pointer; text-align:center; }
+  .item svg { width:84px; height:auto; display:block; transition:transform .15s ease; }
+  .item:hover svg { transform:translateY(-2px); }
+  .item span { font-size:.8125rem; line-height:1.15rem; padding:.05rem .4rem; border-radius:4px; max-width:100%; overflow-wrap:anywhere; }
+  .item:focus-visible { outline:none; }
+  .item:focus-visible span, .item[aria-expanded="true"] span { background:#2563eb; color:#fff; }
+  .item:focus-visible svg, .item[aria-expanded="true"] svg { filter:brightness(.92); }
 
-  footer { margin-top:7rem; padding-top:1.25rem; border-top:1px solid var(--border); }
-  .hand { font-weight:600; }
-  .hand.big { font-size:1.5rem; line-height:2rem; }
-  .hand.small { font-size:1rem; line-height:1.5rem; font-weight:400; }
-  nav { margin-top:1rem; display:flex; flex-wrap:wrap; gap:.25rem 1.25rem; font-size:.875rem; line-height:1.25rem; }
+  /* The folder window */
+  .backdrop { position:fixed; inset:0; background:rgba(255,255,255,.55); backdrop-filter:blur(2px); -webkit-backdrop-filter:blur(2px); display:flex; align-items:center; justify-content:center; padding:1rem; opacity:0; pointer-events:none; transition:opacity .18s ease; }
+  .backdrop.open { opacity:1; pointer-events:auto; }
+  .window { width:100%; max-width:40rem; background:#fff; border:1px solid #d4d4d4; border-radius:12px; box-shadow:0 24px 60px rgba(0,0,0,.18), 0 2px 8px rgba(0,0,0,.08); overflow:hidden; transform:scale(.94); transform-origin:var(--ox,50%) var(--oy,50%); transition:transform .2s cubic-bezier(.2,.8,.2,1); }
+  .backdrop.open .window { transform:scale(1); }
+  .bar { position:relative; display:flex; align-items:center; height:2.5rem; padding:0 .875rem; background:linear-gradient(#f7f7f7,#ececec); border-bottom:1px solid #d9d9d9; }
+  .lights { display:flex; gap:.5rem; }
+  .lights i, .lights button { width:12px; height:12px; border-radius:50%; border:0; padding:0; display:block; }
+  .lights button { background:#ff5f57; cursor:pointer; position:relative; }
+  .lights button::after { content:"×"; position:absolute; inset:0; font:700 10px/12px system-ui; color:#7a1a14; opacity:0; text-align:center; }
+  .lights button:hover::after, .lights button:focus-visible::after { opacity:1; }
+  .lights i:nth-child(2) { background:#febc2e; }
+  .lights i:nth-child(3) { background:#28c840; }
+  .title { position:absolute; left:50%; transform:translateX(-50%); display:flex; align-items:center; gap:.4rem; font-size:.8125rem; font-weight:600; color:#3f3f3f; white-space:nowrap; }
+  .title svg { width:16px; height:auto; }
+  .files { list-style:none; display:grid; grid-template-columns:repeat(auto-fill, minmax(6.5rem, 1fr)); gap:1.25rem .5rem; padding:1.5rem 1rem 1.75rem; min-height:10rem; }
+  .files a { display:flex; flex-direction:column; align-items:center; gap:.35rem; padding:.4rem .25rem; border-radius:8px; text-align:center; }
+  .files a svg { width:52px; height:auto; transition:transform .15s ease; }
+  .files a:hover svg { transform:translateY(-2px); }
+  .files a span { font-size:.8125rem; line-height:1.15rem; padding:.05rem .35rem; border-radius:4px; }
+  .files a:hover span, .files a:focus-visible span { background:#2563eb; color:#fff; }
+  .files a:focus-visible { outline:none; }
+  .status { display:flex; justify-content:space-between; gap:1rem; padding:.6rem 1rem; border-top:1px solid var(--border); background:#fafafa; font-size:.75rem; line-height:1.1rem; color:var(--muted-foreground); }
+  .status b { font-weight:400; white-space:nowrap; }
 
-  @media (min-width:640px) {
-    main { padding:6rem 3rem; }
-    li { grid-template-columns:minmax(0,1fr) auto; gap:2rem; }
-    .meta { text-align:right; }
-  }
+  @media (min-width:640px) { main { padding:7rem 3rem; } .item svg { width:96px; } }
+  @media (max-width:480px) { .status { flex-direction:column; gap:.25rem; } }
+  @media (prefers-reduced-motion:reduce) { * { transition:none !important; } }
 </style>
 </head>
 <body>
-<main>
-  <section>
-    <h1>Projects</h1>
-    <ul>
-      <li>
-        <div class="name">
-          <h2><a href="https://offlist.dk/" target="_blank" rel="noreferrer">Offlist</a></h2>
-          <p class="muted">See what your energy use really means. Your power use and climate footprint, year after year.</p>
-        </div>
-        <div class="meta"><p>Web app</p><p>2026</p></div>
-      </li>
-      <li>
-        <div class="name">
-          <h2><a href="https://johanschnor.github.io/offlist-for-claude/about/" target="_blank" rel="noreferrer">Offlist for Claude</a></h2>
-          <p class="muted">Offlist in Claude Desktop. Ask about power price and CO₂ hour by hour, plan green charging of your own EV, and build your dashboard by asking.</p>
-        </div>
-        <div class="meta"><p>Claude extension</p><p>2026</p></div>
-      </li>
-      <li>
-        <div class="name">
-          <h2><a href="https://johanschnor.github.io/flyver/" target="_blank" rel="noreferrer">Flyver</a></h2>
-          <p class="muted">All your Gmail accounts in one inbox, right in Chrome.</p>
-        </div>
-        <div class="meta"><p>Chrome extension</p><p>2026</p></div>
-      </li>
-      <li>
-        <div class="name">
-          <h2><a href="https://github.com/johanschnor/secondhand-search" target="_blank" rel="noreferrer">Secondhand Search</a></h2>
-          <p class="muted">One search across twelve secondhand sites. Runs on your own computer.</p>
-        </div>
-        <div class="meta"><p>Open source</p><p>2026</p></div>
-      </li>
-      <li>
-        <div class="name">
-          <h2><a href="https://github.com/johanschnor/cashfloow" target="_blank" rel="noreferrer">Cashfloow</a></h2>
-          <p class="muted">Ask Claude about your company's cash. Forecasts, slow-paying customers and what to reorder, straight from e-conomic.</p>
-        </div>
-        <div class="meta"><p>Open source</p><p>2026</p></div>
-      </li>
-      <li>
-        <div class="name">
-          <h2><a href="https://johanschnor.github.io/eops/" target="_blank" rel="noreferrer">EOPS</a></h2>
-          <p class="muted">Energy-Optimized Production Scheduling. Reschedules production orders in Business Central to the lowest-cost, lowest-carbon hours while enforcing every lead time and due date. Bought once, runs in your own Azure.</p>
-        </div>
-        <div class="meta"><p>Business Central extension</p><p>2026</p></div>
-      </li>
-    </ul>
-  </section>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="fb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a7d6fa"/><stop offset="1" stop-color="#6fb9f0"/></linearGradient>
+    <linearGradient id="ft" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6aaee8"/><stop offset="1" stop-color="#5a9fdc"/></linearGradient>
+  </defs>
+  <symbol id="folder" viewBox="0 0 96 76">
+    <path d="M6 10a6 6 0 0 1 6-6h22a6 6 0 0 1 4.6 2.2L43 12h41a6 6 0 0 1 6 6v6H6z" fill="url(#ft)"/>
+    <rect x="6" y="18" width="84" height="54" rx="6" fill="url(#fb)"/>
+    <rect x="6" y="18" width="84" height="2" fill="#fff" opacity=".45"/>
+  </symbol>
+  <symbol id="file" viewBox="0 0 52 64">
+    <path d="M6 2h28l14 14v42a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V6a4 4 0 0 1 4-4z" fill="#fff" stroke="#cfcfcf" stroke-width="1.5"/>
+    <path d="M34 2v10a4 4 0 0 0 4 4h10" fill="#f1f1f1" stroke="#cfcfcf" stroke-width="1.5"/>
+    <path d="M11 26h26M11 32h30M11 38h22" stroke="#e3e3e3" stroke-width="2" stroke-linecap="round"/>
+  </symbol>
+</svg>
 
-  <footer>
-    <p class="hand big">Johan Schnor</p>
-    <p class="hand small muted">Building to understand global business systems.</p>
-    <nav>
-      <a href="mailto:contact.offlist@gmail.com">Mail</a>
-      <a href="https://www.linkedin.com/in/johanschnor/" target="_blank" rel="noreferrer">LinkedIn</a>
-      <a href="https://github.com/johanschnor" target="_blank" rel="noreferrer">GitHub</a>
-      <a href="https://mcprush.com/johanschnor" target="_blank" rel="noreferrer">MCP</a>
-    </nav>
-  </footer>
+<main>
+  <h1 class="sr">Johan Schnor, projects</h1>
+  <ul class="grid" id="grid"></ul>
 </main>
+
+<div class="backdrop" id="backdrop">
+  <div class="window" role="dialog" aria-modal="true" aria-labelledby="wtitle">
+    <div class="bar">
+      <div class="lights"><button type="button" id="close" aria-label="Close"></button><i></i><i></i></div>
+      <div class="title"><svg aria-hidden="true"><use href="#folder"/></svg><span id="wtitle"></span></div>
+    </div>
+    <ul class="files" id="files"></ul>
+    <div class="status"><span id="wdesc"></span><b id="wmeta"></b></div>
+  </div>
+</div>
+
+<noscript>
+  <main>
+    <p><a href="https://offlist.dk/">Offlist</a> · <a href="offlist-for-claude/about/">Offlist for Claude</a> · <a href="flyver/">Flyver</a> · <a href="https://github.com/johanschnor/secondhand-search">Secondhand Search</a> · <a href="https://github.com/johanschnor/cashfloow">Cashfloow</a> · <a href="eops/">EOPS</a> · <a href="mailto:contact.offlist@gmail.com">Mail</a></p>
+  </main>
+</noscript>
+
+<script>
+const PROJECTS = [
+  { id:"offlist", name:"Offlist", meta:"Web app · 2026",
+    desc:"See what your energy use really means. Your power use and climate footprint, year after year.",
+    files:[["Offlist","https://offlist.dk/","WEB"],["Pricing","https://offlist.dk/billing","WEB"]] },
+  { id:"offlist-for-claude", name:"Offlist for Claude", meta:"Claude extension · 2026",
+    desc:"Offlist in Claude Desktop. Ask about power price and CO₂ hour by hour, plan green charging of your own EV, and build your dashboard by asking.",
+    files:[["About","offlist-for-claude/about/","PAGE"],["Guide","offlist-for-claude/","PAGE"],["Buy","https://offlist.dk/billing","WEB"],["GitHub","https://github.com/johanschnor/offlist-for-claude-public","GIT"]] },
+  { id:"flyver", name:"Flyver", meta:"Chrome extension · 2026",
+    desc:"All your Gmail accounts in one inbox, right in Chrome.",
+    files:[["Flyver","flyver/","PAGE"],["Chrome Web Store","https://chromewebstore.google.com/detail/flyver-unified-gmail-mana/eihnabkolnifnoihmhpccgekaaelmmnd","WEB"],["Support","flyver/support.html","PAGE"],["Privacy","flyver/privacy.html","PAGE"]] },
+  { id:"secondhand-search", name:"Secondhand Search", meta:"Open source · 2026",
+    desc:"One search across twelve secondhand sites. Runs on your own computer.",
+    files:[["GitHub","https://github.com/johanschnor/secondhand-search","GIT"]] },
+  { id:"cashfloow", name:"Cashfloow", meta:"Open source · 2026",
+    desc:"Ask Claude about your company's cash. Forecasts, slow-paying customers and what to reorder, straight from e-conomic.",
+    files:[["GitHub","https://github.com/johanschnor/cashfloow","GIT"],["npm","https://www.npmjs.com/package/cashfloow","NPM"],["MCP","https://mcprush.com/to/cashfloow-mcp","MCP"]] },
+  { id:"eops", name:"EOPS", meta:"Business Central extension · 2026",
+    desc:"Energy-Optimized Production Scheduling. Reschedules production orders in Business Central to the lowest-cost, lowest-carbon hours while enforcing every lead time and due date. Bought once, runs in your own Azure.",
+    files:[["EOPS","eops/","PAGE"],["Guide","eops/guide/","PAGE"],["Help","eops/hjaelp/","PAGE"],["Terms","eops/vilkaar/","PAGE"],["Privacy","eops/privatliv/","PAGE"],["Contact","mailto:contact.offlist@gmail.com?subject=EOPS","MAIL"]] },
+  { id:"contact", name:"Johan Schnor", meta:"Contact",
+    desc:"Building to understand global business systems.",
+    files:[["Mail","mailto:contact.offlist@gmail.com","MAIL"],["LinkedIn","https://www.linkedin.com/in/johanschnor/","WEB"],["GitHub","https://github.com/johanschnor","GIT"],["MCP","https://mcprush.com/johanschnor","MCP"]] },
+];
+
+const BADGE = { PAGE:"#737373", WEB:"#2563eb", GIT:"#0a0a0a", NPM:"#c2410c", MCP:"#7c3aed", MAIL:"#0f766e" };
+const esc = s => s.replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
+const grid = document.getElementById("grid"), backdrop = document.getElementById("backdrop");
+const win = backdrop.querySelector(".window");
+let opener = null;
+
+grid.innerHTML = PROJECTS.map(p =>
+  `<li><button class="item" type="button" data-id="${p.id}" aria-haspopup="dialog" aria-expanded="false">
+     <svg viewBox="0 0 96 76" aria-hidden="true"><use href="#folder"/></svg><span>${esc(p.name)}</span></button></li>`).join("");
+
+function fileIcon(type) {
+  return `<svg viewBox="0 0 52 64" aria-hidden="true"><use href="#file"/>
+    <rect x="6" y="46" width="${type.length * 6 + 8}" height="11" rx="2" fill="${BADGE[type]}"/>
+    <text x="10" y="54.5" font-size="8" font-weight="700" fill="#fff" font-family="ui-sans-serif,system-ui,sans-serif">${type}</text></svg>`;
+}
+
+function open(id, fromClick) {
+  const p = PROJECTS.find(x => x.id === id);
+  if (!p) return close(false);
+  opener = grid.querySelector(`[data-id="${id}"]`);
+  grid.querySelectorAll(".item").forEach(b => b.setAttribute("aria-expanded", b === opener ? "true" : "false"));
+  // Let the window grow out of the folder that was clicked.
+  const r = opener.getBoundingClientRect(), w = Math.min(window.innerWidth - 32, 640);
+  const left = (window.innerWidth - w) / 2, top = window.innerHeight / 2 - 160;
+  win.style.setProperty("--ox", `${r.left + r.width / 2 - left}px`);
+  win.style.setProperty("--oy", `${r.top + r.height / 2 - top}px`);
+  document.getElementById("wtitle").textContent = p.name;
+  document.getElementById("wdesc").textContent = p.desc;
+  document.getElementById("wmeta").textContent = p.meta;
+  document.getElementById("files").innerHTML = p.files.map(([label, href, type]) => {
+    const ext = /^https?:/.test(href) && !href.startsWith(location.origin);
+    return `<li><a href="${esc(href)}"${ext ? ' target="_blank" rel="noreferrer"' : ""}>${fileIcon(type)}<span>${esc(label)}</span></a></li>`;
+  }).join("");
+  backdrop.classList.add("open");
+  if (fromClick && location.hash !== "#" + id) history.pushState(null, "", "#" + id);
+  document.getElementById("close").focus();
+}
+
+function close(pushHistory) {
+  if (!backdrop.classList.contains("open")) return;
+  backdrop.classList.remove("open");
+  grid.querySelectorAll(".item").forEach(b => b.setAttribute("aria-expanded", "false"));
+  if (pushHistory && location.hash) history.pushState(null, "", location.pathname + location.search);
+  if (opener) opener.focus();
+}
+
+grid.addEventListener("click", e => { const b = e.target.closest(".item"); if (b) open(b.dataset.id, true); });
+document.getElementById("close").addEventListener("click", () => close(true));
+backdrop.addEventListener("click", e => { if (e.target === backdrop) close(true); });
+document.addEventListener("keydown", e => {
+  if (!backdrop.classList.contains("open")) return;
+  if (e.key === "Escape") close(true);
+  if (e.key === "Tab") { // keep focus inside the window
+    const f = [...win.querySelectorAll("button, a")], first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+});
+window.addEventListener("popstate", () => { const id = location.hash.slice(1); id ? open(id, false) : close(false); });
+if (location.hash) open(location.hash.slice(1), false);
+</script>
 </body>
 </html>
