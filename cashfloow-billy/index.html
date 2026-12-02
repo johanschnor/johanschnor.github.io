@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cashfloow for Billy</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
+<meta name="description" content="Cashfloow for Billy: spørg Claude om likviditet, kunder der binder penge og salgsprognoser direkte fra Billy. 15 kr. eller 2 € én gang.">
+<style>/* Same design as johanschnor.github.io: white, black text, grey body, bold uppercase headings, thin lines. */
+:root{--background:#fff;--foreground:#0a0a0a;--muted-foreground:#737373;--border:#e5e5e5;--soft:#f5f5f5}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--background);color:var(--foreground);font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:56rem;min-height:100vh;margin:0 auto;padding:4rem 1.5rem}
+@media (min-width:640px){main{padding:6rem 3rem}}
+.content{max-width:44rem}
+a{color:inherit;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--border)}
+a:hover,a:focus-visible{text-decoration-color:currentColor}
+.back{display:inline-block;font-size:.875rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;text-decoration:none;margin-bottom:3rem}
+.back:hover{text-decoration:underline}
+.mark{display:flex;align-items:center;gap:.75rem;margin-bottom:1rem}
+.mark img{width:36px;height:36px;border-radius:8px}
+.logo{display:block;width:110px;height:auto;margin-bottom:1.5rem}
+h1{font-size:1.875rem;line-height:2.25rem;font-weight:700;text-transform:uppercase;letter-spacing:-.01em}
+h1 a{text-decoration:none}
+.content>h1{margin-bottom:.75rem}
+h2{font-size:1rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;margin:3rem 0 .75rem}
+h3{font-size:1rem;font-weight:700;margin:2rem 0 .5rem}
+p,li,td{color:var(--muted-foreground)}
+strong,b,th{color:var(--foreground)}
+p+p{margin-top:.75rem}
+ul,ol{padding-left:1.25rem;margin:.75rem 0}
+li{margin:.35rem 0}
+nav.sub{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;font-size:.875rem;margin:1rem 0 2.5rem;padding-bottom:1.25rem;border-bottom:1px solid var(--border)}
+.button{display:inline-block;margin:1.25rem 0 .5rem;padding:.7rem 1.25rem;background:var(--foreground);color:var(--background);font-size:.875rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;text-decoration:none}
+.button:hover{opacity:.85;text-decoration:none}
+code{font-family:ui-monospace,Menlo,monospace;font-size:.875em;background:var(--soft);padding:.1em .35em;overflow-wrap:anywhere;color:var(--foreground)}
+pre{background:var(--soft);border:1px solid var(--border);padding:.75rem 1rem;overflow-x:auto;margin:.75rem 0}
+pre code{background:none;padding:0}
+img:not(.logo):not(.mark img){max-width:100%;height:auto;border:1px solid var(--border);display:block;margin:1.5rem 0}
+hr{border:0;border-top:1px solid var(--border);margin:3rem 0}
+.table-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.9rem;margin:.75rem 0}
+th,td{text-align:left;padding:.5rem .75rem .5rem 0;border-bottom:1px solid var(--border);vertical-align:top}
+.small,.legal{font-size:.875rem;color:var(--muted-foreground)}
+.legal{margin-top:3rem}
+footer{margin-top:7rem;padding-top:1.25rem;border-top:1px solid var(--border)}
+footer p{color:var(--foreground)}
+.hand{font-weight:600}
+.hand.big{font-size:1.5rem;line-height:2rem}
+.hand.small{font-size:1rem;line-height:1.5rem;font-weight:400;color:var(--muted-foreground)}
+footer nav{margin-top:1rem;display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;font-size:.875rem}
+footer nav a{text-decoration:none}
+footer nav a:hover{text-decoration:underline}</style>
+</head>
+<body>
+<main>
+<a class="back" href="https://johanschnor.github.io/">← Projects</a>
+<div class="content">
+<div class="mark"><img src="icon.png" alt="" width="36" height="36"><h1>Cashfloow for Billy</h1></div>
+<nav class="sub"><a href="#kom-i-gang">Kom i gang</a><a href="#det-kan-du-sporge-om">Spørgsmål</a><a href="#fejl">Hvis noget driller</a><a href="#english">English</a><a href="https://github.com/johanschnor/cashfloow">Cashfloow på GitHub</a></nav>
+
+<p><strong>Spørg Claude om virksomhedens penge, direkte fra dit regnskab i Billy.</strong> Cashfloow for Billy er en udvidelse til Claude Desktop. Den giver Claude færdige analyser i stedet for rå bogføring: hvornår likviditeten er lavest de næste 13 uger, hvilke kunder der binder penge, og hvad der ser forkert ud.</p>
+<p>Den kører på din egen computer, læser kun, og skriver aldrig noget i Billy.</p>
+
+<p><strong>Pris: 15 kr. eller 2 €, én gang.</strong> Intet abonnement.</p>
+<a class="button" href="https://buy.stripe.com/14A4gyfxoaND6sP4oxgjC04">Køb for 15 kr.</a> <a class="button" href="https://buy.stripe.com/cNi6oG0Cu5tjcRd6wFgjC05">Buy for €2</a>
+
+<h2 id="kom-i-gang">Kom i gang</h2>
+<p>Du skal bruge Claude Desktop på Mac eller Windows og en virksomhed i Billy.</p>
+<ol>
+<li><strong>Køb.</strong> Lige efter betalingen får du filen <code>cashfloow-billy-….mcpb</code> og en personlig licensnøgle (begynder med <code>OFL1.</code>). Begge kommer også på mail.</li>
+<li><strong>Lav en adgangsnøgle i Billy.</strong> Log ind i Billy, og gå til <strong>Indstillinger → Adgangsnøgler → Opret adgangsnøgle</strong>. Kopiér nøglen. Den gælder kun den virksomhed, du er logget ind i.</li>
+<li><strong>Installér.</strong> Dobbeltklik på filen. Claude Desktop åbner udvidelsen. Virker det ikke, så gå til <strong>Indstillinger → Udvidelser → Avancerede indstillinger → Installer udvidelse</strong>.</li>
+<li><strong>Indsæt nøglerne.</strong> Licensnøglen i feltet <strong>Licensnøgle</strong> og Billy-nøglen i <strong>Billy-adgangsnøgle</strong>. Sæt flueben i <strong>English</strong>, hvis du vil have svar på engelsk. Klik <strong>Installer</strong>.</li>
+<li><strong>Spørg.</strong> Start en ny samtale og skriv fx <em>"Løber vi tør for penge før sommer? Brug Billy."</em></li>
+</ol>
+<p>Uden nøgler kan du prøve alt på en opdigtet eksempelvirksomhed: spørg bare uden at nævne Billy.</p>
+
+<h2 id="det-kan-du-sporge-om">Det kan du spørge om</h2>
+<div class="table-wrap"><table>
+<tr><th>Spørgsmål</th><th>Hvad Claude får</th></tr>
+<tr><td>"Løber vi tør for penge før sommer?"</td><td>Banksaldo uge for uge 13 uger frem, den laveste uge og hvorfor, med kunder, leverandører, faste udgifter og moms.</td></tr>
+<tr><td>"Hvor sikker er prognosen?"</td><td>Sandsynligheden for at komme under en grænse, fx kassekreditten, ud fra tusindvis af simulerede forløb.</td></tr>
+<tr><td>"Hvem binder vores penge?"</td><td>Kunder med forfaldne fakturaer, hvor sent de plejer at betale, og om de er blevet langsommere.</td></tr>
+<tr><td>"Betaler vi leverandørerne for tidligt?"</td><td>Hvor mange dage før eller efter forfald I betaler hver leverandør. I Billy er hver betaling knyttet til sin regning, så tallene er præcise.</td></tr>
+<tr><td>"Hvad sælger vi de næste måneder?"</td><td>Salgsprognose måned for måned med usikkerhed, valgt blandt flere modeller efter en test på jeres egne tal.</td></tr>
+<tr><td>"Ser noget forkert ud?"</td><td>Mulige dobbeltfakturaer, usædvanlige beløb og fakturaer, der er senere end kunden plejer.</td></tr>
+<tr><td>"Hvad skal vi genbestille?"</td><td>Genbestillingspunkter ud fra salget af hver vare.</td></tr>
+</table></div>
+
+<h2>Godt at vide om Billy</h2>
+<ul>
+<li><strong>Banksaldo og moms</strong> lægges sammen fra posteringerne på bank- og momskontiene, fordi Billy ikke viser saldoen på en konto direkte.</li>
+<li><strong>Faste udgifter</strong> (løn, husleje mv.) skønnes ud fra de seneste 3 måneders udbetalinger fra banken, som ikke er betalinger af regninger. Claude fortæller, hvilke antagelser prognosen bygger på.</li>
+<li><strong>Lager:</strong> Billy har ingen lagerbeholdning og ingen kostpriser. Lagerværktøjerne regner derfor kun på salget og siger det i svaret.</li>
+<li><strong>Kladder</strong> tæller ikke med. Kun godkendte fakturaer og regninger læses.</li>
+</ul>
+
+<h2>Dine data</h2>
+<ul>
+<li>Cashfloow kører på din computer. Data går kun mellem Billy, din computer og Claude. Intet sendes til OFFLIST.</li>
+<li>Udvidelsen læser kun. Den opretter, ændrer og sletter aldrig noget i Billy.</li>
+<li>Adgangsnøglen fra Billy udløber ikke. Vil du stoppe, så slet nøglen i Billy under Indstillinger → Adgangsnøgler.</li>
+<li>Licensen er personlig og bærer din mail, som står i svarene ("Billy (licens til …)"). Filen må ikke deles videre.</li>
+</ul>
+
+<h2 id="fejl">Hvis noget driller</h2>
+<div class="table-wrap"><table>
+<tr><th>Besked</th><th>Gør sådan</th></tr>
+<tr><td>Der er ingen licensnøgle</td><td>Indsæt nøglen fra købsmailen under Indstillinger → Udvidelser → Cashfloow for Billy.</td></tr>
+<tr><td>Licensnøglen er til et andet produkt</td><td>Du har indsat nøglen til Offlist for Claude. Brug nøglen fra købet af Cashfloow for Billy.</td></tr>
+<tr><td>Der er ingen Billy-adgangsnøgle</td><td>Lav en i Billy (trin 2), og indsæt den i udvidelsens indstillinger.</td></tr>
+<tr><td>Billy afviste adgangsnøglen</td><td>Nøglen er slettet eller kopieret forkert. Lav en ny i Billy, og indsæt den igen.</td></tr>
+<tr><td>Claude bruger eksempeldata</td><td>Skriv "brug Billy" i spørgsmålet.</td></tr>
+</table></div>
+
+<h2 id="english">English</h2>
+<p><strong>Cashfloow for Billy</strong> lets Claude answer questions about your company's cash straight from Billy: a 13-week cash forecast with risk, which customers tie up cash, sales forecasts and anything that looks wrong. It runs on your computer, only reads, and never writes to Billy. <strong>€2, one-time.</strong></p>
+<ol>
+<li>Buy. You get the file and a personal licence key right away and by email.</li>
+<li>In Billy, go to <strong>Settings → Access tokens → Create access token</strong>.</li>
+<li>Double-click the file, paste the licence key and the Billy token, tick <strong>English</strong>, and click <strong>Install</strong>.</li>
+<li>Ask e.g. <em>"Will we run out of money before summer? Use Billy."</em></li>
+</ol>
+
+<p class="legal">Cashfloow for Billy bygger på <a href="https://github.com/johanschnor/cashfloow">Cashfloow</a>, som er open source. Ikke tilknyttet, godkendt af eller udviklet af Billy eller Shine. Spørgsmål: <a href="mailto:contact.offlist@gmail.com">contact.offlist@gmail.com</a></p>
+</div>
+  <footer>
+    <p class="hand big">Johan Schnor</p>
+    <p class="hand small">Building to understand global business systems.</p>
+    <nav>
+      <a href="mailto:contact.offlist@gmail.com">Mail</a>
+      <a href="https://www.linkedin.com/in/johanschnor/" target="_blank" rel="noreferrer">LinkedIn</a>
+      <a href="https://github.com/johanschnor" target="_blank" rel="noreferrer">GitHub</a>
+      <a href="https://mcprush.com/johanschnor" target="_blank" rel="noreferrer">MCP</a>
+    </nav>
+  </footer>
+</main>
+</body>
+</html>
