@@ -112,7 +112,7 @@
 <script>
 // EOPS: one Stripe Payment Link per currency. client_reference_id tells the download page which ERP was bought.
 // Danish browsers get the link in kroner, everyone else the one in euro.
-const KOEB = erp => (/^da\b/i.test(navigator.language || "") ? "https://buy.stripe.com/bJecN4bh8f3T6sPbQZgjC02" : "https://buy.stripe.com/6oU6oGfxo4pf04rdZ7gjC03") + "?client_reference_id=" + erp;
+const KOEB = erp => (/^da\b/i.test(navigator.language || "") ? "https://buy.stripe.com/3cI14m3OG3lb04rf3bgjC06" : "https://buy.stripe.com/28E28q5WOcVL6sPf3bgjC07") + "?client_reference_id=" + erp;
 const PROJECTS = [
   { id:"offlist", name:"Offlist", meta:"Web app · 2026",
     desc:"See what your energy use really means. Your power use and climate footprint, year after year.",
@@ -130,8 +130,8 @@ const PROJECTS = [
     desc:"Ask Claude about your company's cash. Forecasts, slow-paying customers and what to reorder, straight from e-conomic, or from Billy for €2.",
     files:[["Info e-conomic","cashfloow/","PAGE"],["Get Cashfloow for e-conomic","https://github.com/johanschnor/cashfloow/releases/latest","GIT"],["Info Billy","cashfloow-billy/","PAGE"],["Buy Cashfloow for Billy","https://buy.stripe.com/cNi6oG0Cu5tjcRd6wFgjC05","BUY"]] },
   { id:"eops", name:"EOPS", meta:"Odoo · Business Central · Monitor ERP · 2026",
-    desc:"Energy-Optimized Production Scheduling. Reschedules production orders to the lowest-cost, lowest-carbon hours while enforcing every lead time and due date. For Odoo, Business Central and Monitor ERP. Bought once for €2 / 15 kr incl. VAT, runs on your own server.",
-    files:[["Buy EOPS for Odoo · €2 / 15 kr",KOEB("odoo"),"ZIP"],["Buy EOPS for Business Central · €2 / 15 kr",KOEB("bc"),"ZIP"],["Buy EOPS for Monitor ERP · €2 / 15 kr",KOEB("monitor"),"ZIP"],["Info","eops/","PAGE"]] },
+    desc:"Energy-Optimized Production Scheduling. Reschedules production orders to the lowest-cost, lowest-carbon hours while enforcing every lead time and due date. For Odoo, Business Central and Monitor ERP. Bought once for €9 / 69 kr incl. VAT, runs on your own server.",
+    files:[["Buy EOPS for Odoo · €9 / 69 kr",KOEB("odoo"),"ZIP"],["Buy EOPS for Business Central · €9 / 69 kr",KOEB("bc"),"ZIP"],["Buy EOPS for Monitor ERP · €9 / 69 kr",KOEB("monitor"),"ZIP"],["Info","eops/","PAGE"]] },
   { id:"contact", name:"Johan Schnor", meta:"Contact",
     desc:"Building to understand global business systems.",
     files:[["Mail","mailto:contact.offlist@gmail.com","MAIL"],["LinkedIn","https://www.linkedin.com/in/johanschnor/","WEB"],["GitHub","https://github.com/johanschnor","GIT"],["MCP","https://mcprush.com/johanschnor","MCP"]] },
