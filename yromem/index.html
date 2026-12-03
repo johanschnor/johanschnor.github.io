@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>yromem</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
+<meta name="description" content="yromem: lokal, krypteret langtidshukommelse til Claude med en tidslinje, der aldrig mister historik. 1 € én gang.">
+<style>/* Same design as johanschnor.github.io: white, black text, grey body, bold uppercase headings, thin lines. */
+:root{--background:#fff;--foreground:#0a0a0a;--muted-foreground:#737373;--border:#e5e5e5;--soft:#f5f5f5}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--background);color:var(--foreground);font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:56rem;min-height:100vh;margin:0 auto;padding:4rem 1.5rem}
+@media (min-width:640px){main{padding:6rem 3rem}}
+.content{max-width:44rem}
+a{color:inherit;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--border)}
+a:hover,a:focus-visible{text-decoration-color:currentColor}
+.back{display:inline-block;font-size:.875rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;text-decoration:none;margin-bottom:3rem}
+.back:hover{text-decoration:underline}
+.mark{display:flex;align-items:center;gap:.75rem;margin-bottom:1rem}
+.mark img{width:36px;height:36px;border-radius:8px}
+.logo{display:block;width:110px;height:auto;margin-bottom:1.5rem}
+h1{font-size:1.875rem;line-height:2.25rem;font-weight:700;text-transform:uppercase;letter-spacing:-.01em}
+h1 a{text-decoration:none}
+.content>h1{margin-bottom:.75rem}
+h2{font-size:1rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;margin:3rem 0 .75rem}
+h3{font-size:1rem;font-weight:700;margin:2rem 0 .5rem}
+p,li,td{color:var(--muted-foreground)}
+strong,b,th{color:var(--foreground)}
+p+p{margin-top:.75rem}
+ul,ol{padding-left:1.25rem;margin:.75rem 0}
+li{margin:.35rem 0}
+nav.sub{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;font-size:.875rem;margin:1rem 0 2.5rem;padding-bottom:1.25rem;border-bottom:1px solid var(--border)}
+.button{display:inline-block;margin:1.25rem 0 .5rem;padding:.7rem 1.25rem;background:var(--foreground);color:var(--background);font-size:.875rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;text-decoration:none}
+.button:hover{opacity:.85;text-decoration:none}
+code{font-family:ui-monospace,Menlo,monospace;font-size:.875em;background:var(--soft);padding:.1em .35em;overflow-wrap:anywhere;color:var(--foreground)}
+pre{background:var(--soft);border:1px solid var(--border);padding:.75rem 1rem;overflow-x:auto;margin:.75rem 0}
+pre code{background:none;padding:0}
+img:not(.logo):not(.mark img){max-width:100%;height:auto;border:1px solid var(--border);display:block;margin:1.5rem 0}
+hr{border:0;border-top:1px solid var(--border);margin:3rem 0}
+.table-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.9rem;margin:.75rem 0}
+th,td{text-align:left;padding:.5rem .75rem .5rem 0;border-bottom:1px solid var(--border);vertical-align:top}
+.small,.legal{font-size:.875rem;color:var(--muted-foreground)}
+.legal{margin-top:3rem}
+footer{margin-top:7rem;padding-top:1.25rem;border-top:1px solid var(--border)}
+footer p{color:var(--foreground)}
+.hand{font-weight:600}
+.hand.big{font-size:1.5rem;line-height:2rem}
+.hand.small{font-size:1rem;line-height:1.5rem;font-weight:400;color:var(--muted-foreground)}
+footer nav{margin-top:1rem;display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;font-size:.875rem}
+footer nav a{text-decoration:none}
+footer nav a:hover{text-decoration:underline}</style>
+</head>
+<body>
+<main>
+<a class="back" href="https://johanschnor.github.io/">← Projects</a>
+<div class="content">
+<div class="mark"><img src="icon.png" alt="" width="36" height="36"><h1>yromem</h1></div>
+<nav class="sub"><a href="#kom-i-gang">Kom i gang</a><a href="#noeglen">Backup af nøglen</a><a href="#saadan-virker-det">Sådan virker det</a><a href="#fejl">Hvis noget driller</a><a href="#english">English</a></nav>
+
+<p><strong>En langtidshukommelse til Claude, med tidslinje.</strong> yromem er en udvidelse til Claude Desktop. Claude husker det, du fortæller, på tværs af samtaler. Når noget ændrer sig, lukkes den gamle version i stedet for at blive overskrevet, så Claude ved både hvad der gælder nu, og hvad der gjaldt før.</p>
+<p>Alt bliver på din egen computer: komprimeret, krypteret med din egen nøgle og tidsstemplet. Intet sendes til OFFLIST.</p>
+
+<p><strong>Pris: 1 €, én gang.</strong> Intet abonnement.</p>
+<a class="button" href="https://buy.stripe.com/28E6oG0Cu3lb8AXf3bgjC08">Køb for 1 €</a>
+
+<h2 id="kom-i-gang">Kom i gang</h2>
+<p>Du skal bruge Claude Desktop på Mac, Windows eller Linux og Node.js 22.13 eller nyere.</p>
+<ol>
+<li><strong>Tjek Node.js.</strong> Skriv <code>node -v</code> i Terminal. Står der under v22.13, så hent den nyeste LTS fra <a href="https://nodejs.org">nodejs.org</a>.</li>
+<li><strong>Køb.</strong> Lige efter betalingen får du filen <code>yromem-….mcpb</code> og en personlig licensnøgle (begynder med <code>OFL1.</code>). Begge kommer også på mail.</li>
+<li><strong>Installér.</strong> Dobbeltklik på filen. Claude Desktop åbner udvidelsen. Virker det ikke, så gå til <strong>Indstillinger → Udvidelser → Avancerede indstillinger → Installer udvidelse</strong>.</li>
+<li><strong>Indsæt licensnøglen</strong> i feltet <strong>Licence key</strong>. Mappen kan stå tom (så bruges <code>~/.yromem</code>). Klik <strong>Installer</strong>.</li>
+<li><strong>Brug den.</strong> Start en ny samtale og fortæl Claude noget om dig selv. Spørg i en senere samtale <em>"Hvad husker du om mig?"</em></li>
+</ol>
+<p>Når udvidelsen er slået til, læser Claude et kort overblik i starten af hver samtale. Slå den fra i connector-menuen, så læses og gemmes intet.</p>
+
+<h2 id="noeglen">Backup af nøglen</h2>
+<p>Første gang yromem kører, laves en 256-bit krypteringsnøgle. På Mac ligger den i din nøglering, på Windows og Linux i <code>~/.yromem/master.key</code>. <strong>Uden nøglen kan hukommelsen ikke læses, og ingen kan gendanne den.</strong> Gem den i din password manager:</p>
+<pre><code>security find-generic-password -s yromem -a master-key -w</code></pre>
+<p>Skifter du computer, så kopiér mappen <code>~/.yromem</code> og brug samme nøgle.</p>
+
+<h2 id="saadan-virker-det">Sådan virker det</h2>
+<div class="table-wrap"><table>
+<tr><th>Del</th><th>Hvad den gør</th></tr>
+<tr><td>Lager</td><td>Én lokal SQLite-fil, <code>~/.yromem/memory.db</code>.</td></tr>
+<tr><td>Komprimering</td><td>Brotli på hver post, når det gør den mindre. Længere tekster fylder typisk under halvdelen.</td></tr>
+<tr><td>Kryptering</td><td>AES-256-GCM med ny IV pr. post. Tidsstemplerne er låst til den krypterede tekst, så de ikke kan ændres i det skjulte.</td></tr>
+<tr><td>Søgning</td><td>Søgeord gemmes kun som nøglede hashes (HMAC), aldrig i klartekst.</td></tr>
+<tr><td>Tid</td><td>To tidsakser: hvornår noget var sandt, og hvornår Claude lærte det. Claude kan svare på både "hvad gælder nu" og "hvad var sandt i oktober".</td></tr>
+<tr><td>Revisionsspor</td><td>Alle ændringer lægges i en hash-kæde. Ændres en dato eller en post bagefter, opdages det.</td></tr>
+<tr><td>Plads</td><td>Gamle hændelser samles i resuméer, så hukommelsen kan vokse uden at fylde samtalen. Originalerne arkiveres og kan foldes ud igen.</td></tr>
+</table></div>
+<p>Søgningen matcher ord og navne, også bøjninger (kunde, kunder, kunden), men ikke betydning. Det holder alt lokalt uden en sprogmodel til søgning.</p>
+
+<h2 id="fejl">Hvis noget driller</h2>
+<div class="table-wrap"><table>
+<tr><th>Besked</th><th>Gør sådan</th></tr>
+<tr><td>There is no licence key</td><td>Indsæt nøglen fra købsmailen under Indstillinger → Udvidelser → yromem.</td></tr>
+<tr><td>The licence key is for another product</td><td>Du har indsat nøglen til en anden udvidelse fra OFFLIST. Brug nøglen fra købet af yromem.</td></tr>
+<tr><td>yromem needs Node.js 22.13 or newer</td><td>Installér den nyeste LTS fra nodejs.org, og genstart Claude Desktop.</td></tr>
+<tr><td>master key does not match this database</td><td>Nøglen i din nøglering passer ikke til databasen. Brug den nøgle, du tog backup af.</td></tr>
+</table></div>
+
+<h2 id="english">English</h2>
+<p><strong>yromem</strong> gives Claude a long-term memory with a timeline. Claude remembers what you tell it across chats; when something changes, the old version is closed instead of overwritten, so it knows both what is true now and what was true before. Everything stays on your computer, compressed, encrypted with your own key and timestamped. <strong>€1, one-time.</strong></p>
+<ol>
+<li>Check that <code>node -v</code> shows v22.13 or newer. If not, get the latest LTS from <a href="https://nodejs.org">nodejs.org</a>.</li>
+<li><a href="https://buy.stripe.com/28E6oG0Cu3lb8AXf3bgjC08">Buy</a>. You get the file and a personal licence key right away and by email.</li>
+<li>Double-click the file, paste the licence key into <strong>Licence key</strong>, and click <strong>Install</strong>.</li>
+<li>Tell Claude something about yourself. In a later chat, ask <em>"What do you remember about me?"</em></li>
+<li>Back up the encryption key. On Mac: <code>security find-generic-password -s yromem -a master-key -w</code>. Without it the memory cannot be read.</li>
+</ol>
+
+<p class="legal">Personlig licens: filen må ikke deles videre. Spørgsmål: <a href="mailto:contact.offlist@gmail.com">contact.offlist@gmail.com</a></p>
+</div>
+  <footer>
+    <p class="hand big">Johan Schnor</p>
+    <p class="hand small">Building to understand global business systems.</p>
+    <nav>
+      <a href="mailto:contact.offlist@gmail.com">Mail</a>
+      <a href="https://www.linkedin.com/in/johanschnor/" target="_blank" rel="noreferrer">LinkedIn</a>
+      <a href="https://github.com/johanschnor" target="_blank" rel="noreferrer">GitHub</a>
+      <a href="https://mcprush.com/johanschnor" target="_blank" rel="noreferrer">MCP</a>
+    </nav>
+  </footer>
+</main>
+</body>
+</html>
