@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="da">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cashfloow for Billy</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
-<meta name="description" content="Cashfloow for Billy: spørg Claude om likviditet, kunder der binder penge og salgsprognoser direkte fra Billy. 15 kr. eller 2 € én gang.">
+<meta name="description" content="Cashfloow for Billy: ask Claude about cash, customers who tie up money and sales forecasts straight from Billy. €2 or DKK 15, once.">
 <style>/* Same design as johanschnor.github.io: white, black text, grey body, bold uppercase headings, thin lines. */
 :root{--background:#fff;--foreground:#0a0a0a;--muted-foreground:#737373;--border:#e5e5e5;--soft:#f5f5f5}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -59,73 +59,64 @@ footer nav a:hover{text-decoration:underline}</style>
 <a class="back" href="https://johanschnor.github.io/">← Projects</a>
 <div class="content">
 <div class="mark"><img src="icon.png" alt="" width="36" height="36"><h1>Cashfloow for Billy</h1></div>
-<nav class="sub"><a href="#kom-i-gang">Kom i gang</a><a href="#det-kan-du-sporge-om">Spørgsmål</a><a href="#fejl">Hvis noget driller</a><a href="#english">English</a><a href="https://github.com/johanschnor/cashfloow">Cashfloow på GitHub</a></nav>
+<nav class="sub"><a href="#get-started">Get started</a><a href="#what-you-can-ask">Questions</a><a href="#troubleshooting">Troubleshooting</a><a href="https://github.com/johanschnor/cashfloow">Cashfloow on GitHub</a></nav>
 
-<p><strong>Spørg Claude om virksomhedens penge, direkte fra dit regnskab i Billy.</strong> Cashfloow for Billy er en udvidelse til Claude Desktop. Den giver Claude færdige analyser i stedet for rå bogføring: hvornår likviditeten er lavest de næste 13 uger, hvilke kunder der binder penge, og hvad der ser forkert ud.</p>
-<p>Den kører på din egen computer, læser kun, og skriver aldrig noget i Billy.</p>
+<p><strong>Ask Claude about your company's money, straight from your accounts in Billy.</strong> Cashfloow for Billy is an extension for Claude Desktop. It gives Claude finished analyses instead of raw bookkeeping: when cash is lowest over the next 13 weeks, which customers tie up cash, and what looks wrong.</p>
+<p>It runs on your own computer, only reads, and never writes anything to Billy.</p>
 
-<p><strong>Pris: 15 kr. eller 2 €, én gang.</strong> Intet abonnement.</p>
-<a class="button" href="https://buy.stripe.com/14A4gyfxoaND6sP4oxgjC04">Køb for 15 kr.</a> <a class="button" href="https://buy.stripe.com/cNi6oG0Cu5tjcRd6wFgjC05">Buy for €2</a>
+<p><strong>Price: €2 or DKK 15, once.</strong> No subscription.</p>
+<a class="button" href="https://buy.stripe.com/cNi6oG0Cu5tjcRd6wFgjC05">Buy for €2</a> <a class="button" href="https://buy.stripe.com/14A4gyfxoaND6sP4oxgjC04">Buy for DKK 15</a>
 
-<h2 id="kom-i-gang">Kom i gang</h2>
-<p>Du skal bruge Claude Desktop på Mac eller Windows og en virksomhed i Billy.</p>
+<h2 id="get-started">Get started</h2>
+<p>You need Claude Desktop on Mac or Windows and a company in Billy.</p>
 <ol>
-<li><strong>Køb.</strong> Lige efter betalingen får du filen <code>cashfloow-billy-….mcpb</code> og en personlig licensnøgle (begynder med <code>OFL1.</code>). Begge kommer også på mail.</li>
-<li><strong>Lav en adgangsnøgle i Billy.</strong> Log ind i Billy, og gå til <strong>Indstillinger → Adgangsnøgler → Opret adgangsnøgle</strong>. Kopiér nøglen. Den gælder kun den virksomhed, du er logget ind i.</li>
-<li><strong>Installér.</strong> Dobbeltklik på filen. Claude Desktop åbner udvidelsen. Virker det ikke, så gå til <strong>Indstillinger → Udvidelser → Avancerede indstillinger → Installer udvidelse</strong>.</li>
-<li><strong>Indsæt nøglerne.</strong> Licensnøglen i feltet <strong>Licensnøgle</strong> og Billy-nøglen i <strong>Billy-adgangsnøgle</strong>. Sæt flueben i <strong>English</strong>, hvis du vil have svar på engelsk. Klik <strong>Installer</strong>.</li>
-<li><strong>Spørg.</strong> Start en ny samtale og skriv fx <em>"Løber vi tør for penge før sommer? Brug Billy."</em></li>
+<li><strong>Buy.</strong> Right after payment you get the file <code>cashfloow-billy-….mcpb</code> and a personal licence key (starts with <code>OFL1.</code>). Both also come by email.</li>
+<li><strong>Create an access token in Billy.</strong> Log in to Billy and go to <strong>Settings → Access tokens → Create access token</strong> (in Danish: <em>Indstillinger → Adgangsnøgler → Opret adgangsnøgle</em>). Copy the token. It only applies to the company you are logged in to.</li>
+<li><strong>Install.</strong> Double-click the file. Claude Desktop opens the extension. If it does not, go to <strong>Settings → Extensions → Advanced settings → Install extension</strong>.</li>
+<li><strong>Paste the keys.</strong> The licence key in the field <strong>Licence key</strong> and the Billy token in <strong>Billy access token</strong>. Tick <strong>English</strong> for answers in English. Click <strong>Install</strong>.</li>
+<li><strong>Ask.</strong> Start a new chat and write e.g. <em>"Will we run out of money before summer? Use Billy."</em></li>
 </ol>
-<p>Uden nøgler kan du prøve alt på en opdigtet eksempelvirksomhed: spørg bare uden at nævne Billy.</p>
+<p>Without keys you can try everything on a made-up sample company: just ask without mentioning Billy.</p>
 
-<h2 id="det-kan-du-sporge-om">Det kan du spørge om</h2>
+<h2 id="what-you-can-ask">What you can ask</h2>
 <div class="table-wrap"><table>
-<tr><th>Spørgsmål</th><th>Hvad Claude får</th></tr>
-<tr><td>"Løber vi tør for penge før sommer?"</td><td>Banksaldo uge for uge 13 uger frem, den laveste uge og hvorfor, med kunder, leverandører, faste udgifter og moms.</td></tr>
-<tr><td>"Hvor sikker er prognosen?"</td><td>Sandsynligheden for at komme under en grænse, fx kassekreditten, ud fra tusindvis af simulerede forløb.</td></tr>
-<tr><td>"Hvem binder vores penge?"</td><td>Kunder med forfaldne fakturaer, hvor sent de plejer at betale, og om de er blevet langsommere.</td></tr>
-<tr><td>"Betaler vi leverandørerne for tidligt?"</td><td>Hvor mange dage før eller efter forfald I betaler hver leverandør. I Billy er hver betaling knyttet til sin regning, så tallene er præcise.</td></tr>
-<tr><td>"Hvad sælger vi de næste måneder?"</td><td>Salgsprognose måned for måned med usikkerhed, valgt blandt flere modeller efter en test på jeres egne tal.</td></tr>
-<tr><td>"Ser noget forkert ud?"</td><td>Mulige dobbeltfakturaer, usædvanlige beløb og fakturaer, der er senere end kunden plejer.</td></tr>
-<tr><td>"Hvad skal vi genbestille?"</td><td>Genbestillingspunkter ud fra salget af hver vare.</td></tr>
+<tr><th>Question</th><th>What Claude gets</th></tr>
+<tr><td>"Will we run out of money before summer?"</td><td>Bank balance week by week 13 weeks ahead, the lowest week and why, with customers, suppliers, fixed costs and VAT.</td></tr>
+<tr><td>"How certain is the forecast?"</td><td>The probability of going below a limit, e.g. the overdraft, from thousands of simulated paths.</td></tr>
+<tr><td>"Who is tying up our cash?"</td><td>Customers with overdue invoices, how late they usually pay, and whether they have become slower.</td></tr>
+<tr><td>"Are we paying suppliers too early?"</td><td>How many days before or after the due date you pay each supplier. In Billy each payment is linked to its bill, so the figures are exact.</td></tr>
+<tr><td>"What will we sell in the coming months?"</td><td>Sales forecast month by month with uncertainty, chosen among several models after a test on your own figures.</td></tr>
+<tr><td>"Does anything look wrong?"</td><td>Possible duplicate invoices, unusual amounts and invoices that are later than the customer usually pays.</td></tr>
+<tr><td>"What should we reorder?"</td><td>Reorder points from the sales of each item.</td></tr>
 </table></div>
 
-<h2>Godt at vide om Billy</h2>
+<h2>Good to know about Billy</h2>
 <ul>
-<li><strong>Banksaldo og moms</strong> lægges sammen fra posteringerne på bank- og momskontiene, fordi Billy ikke viser saldoen på en konto direkte.</li>
-<li><strong>Faste udgifter</strong> (løn, husleje mv.) skønnes ud fra de seneste 3 måneders udbetalinger fra banken, som ikke er betalinger af regninger. Claude fortæller, hvilke antagelser prognosen bygger på.</li>
-<li><strong>Lager:</strong> Billy har ingen lagerbeholdning og ingen kostpriser. Lagerværktøjerne regner derfor kun på salget og siger det i svaret.</li>
-<li><strong>Kladder</strong> tæller ikke med. Kun godkendte fakturaer og regninger læses.</li>
+<li><strong>Bank balance and VAT</strong> are summed from the postings on the bank and VAT accounts, because Billy does not show an account's balance directly.</li>
+<li><strong>Fixed costs</strong> (wages, rent etc.) are estimated from the last 3 months of bank payments that are not payments of bills. Claude says which assumptions the forecast rests on.</li>
+<li><strong>Stock:</strong> Billy has no stock quantities and no cost prices. The stock tools therefore only work from sales and say so in the answer.</li>
+<li><strong>Drafts</strong> do not count. Only approved invoices and bills are read.</li>
 </ul>
 
-<h2>Dine data</h2>
+<h2>Your data</h2>
 <ul>
-<li>Cashfloow kører på din computer. Data går kun mellem Billy, din computer og Claude. Intet sendes til OFFLIST.</li>
-<li>Udvidelsen læser kun. Den opretter, ændrer og sletter aldrig noget i Billy.</li>
-<li>Adgangsnøglen fra Billy udløber ikke. Vil du stoppe, så slet nøglen i Billy under Indstillinger → Adgangsnøgler.</li>
-<li>Licensen er personlig og bærer din mail, som står i svarene ("Billy (licens til …)"). Filen må ikke deles videre.</li>
+<li>Cashfloow runs on your computer. Data only goes between Billy, your computer and Claude. Nothing is sent to OFFLIST.</li>
+<li>The extension only reads. It never creates, changes or deletes anything in Billy.</li>
+<li>The access token from Billy does not expire. To stop, delete the token in Billy under Settings → Access tokens.</li>
+<li>The licence is personal and carries your email, which is shown in the answers ("Billy (licensed to …)"). The file must not be shared.</li>
 </ul>
 
-<h2 id="fejl">Hvis noget driller</h2>
+<h2 id="troubleshooting">Troubleshooting</h2>
 <div class="table-wrap"><table>
-<tr><th>Besked</th><th>Gør sådan</th></tr>
-<tr><td>Der er ingen licensnøgle</td><td>Indsæt nøglen fra købsmailen under Indstillinger → Udvidelser → Cashfloow for Billy.</td></tr>
-<tr><td>Licensnøglen er til et andet produkt</td><td>Du har indsat nøglen til Offlist for Claude. Brug nøglen fra købet af Cashfloow for Billy.</td></tr>
-<tr><td>Der er ingen Billy-adgangsnøgle</td><td>Lav en i Billy (trin 2), og indsæt den i udvidelsens indstillinger.</td></tr>
-<tr><td>Billy afviste adgangsnøglen</td><td>Nøglen er slettet eller kopieret forkert. Lav en ny i Billy, og indsæt den igen.</td></tr>
-<tr><td>Claude bruger eksempeldata</td><td>Skriv "brug Billy" i spørgsmålet.</td></tr>
+<tr><th>Message</th><th>What to do</th></tr>
+<tr><td>There is no licence key</td><td>Paste the key from the purchase email under Settings → Extensions → Cashfloow for Billy.</td></tr>
+<tr><td>The licence key is for another product</td><td>You pasted the key for another OFFLIST extension. Use the key from the purchase of Cashfloow for Billy.</td></tr>
+<tr><td>There is no Billy access token</td><td>Create one in Billy (step 2) and paste it into the extension's settings.</td></tr>
+<tr><td>Billy rejected the access token</td><td>The token was deleted or copied wrongly. Create a new one in Billy and paste it again.</td></tr>
+<tr><td>Claude uses sample data</td><td>Write "use Billy" in the question.</td></tr>
 </table></div>
 
-<h2 id="english">English</h2>
-<p><strong>Cashfloow for Billy</strong> lets Claude answer questions about your company's cash straight from Billy: a 13-week cash forecast with risk, which customers tie up cash, sales forecasts and anything that looks wrong. It runs on your computer, only reads, and never writes to Billy. <strong>€2, one-time.</strong></p>
-<ol>
-<li>Buy. You get the file and a personal licence key right away and by email.</li>
-<li>In Billy, go to <strong>Settings → Access tokens → Create access token</strong>.</li>
-<li>Double-click the file, paste the licence key and the Billy token, tick <strong>English</strong>, and click <strong>Install</strong>.</li>
-<li>Ask e.g. <em>"Will we run out of money before summer? Use Billy."</em></li>
-</ol>
-
-<p class="legal">Cashfloow for Billy bygger på <a href="https://github.com/johanschnor/cashfloow">Cashfloow</a>, som er open source. Ikke tilknyttet, godkendt af eller udviklet af Billy eller Shine. Spørgsmål: <a href="mailto:contact.offlist@gmail.com">contact.offlist@gmail.com</a></p>
+<p class="legal">Cashfloow for Billy builds on <a href="https://github.com/johanschnor/cashfloow">Cashfloow</a>, which is open source. Not affiliated with, endorsed by or developed by Billy or Shine. Questions: <a href="mailto:contact.offlist@gmail.com">contact.offlist@gmail.com</a></p>
 </div>
   <footer>
     <p class="hand big">Johan Schnor</p>

@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="da">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Privatliv · EOPS</title>
+<title>Privacy · EOPS</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
-<meta name="description" content="Hvilke data EOPS bruger, og hvor de ligger.">
+<meta name="description" content="Which data EOPS uses and where it is stored.">
 <style>/* Same design as johanschnor.github.io: white, black text, grey body, bold uppercase headings, thin lines. */
 :root{--background:#fff;--foreground:#0a0a0a;--muted-foreground:#737373;--border:#e5e5e5;--soft:#f5f5f5}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -59,20 +59,20 @@ footer nav a:hover{text-decoration:underline}.nums{display:grid;grid-template-co
 <a class="back" href="https://johanschnor.github.io/">← Projects</a>
 <div class="content">
 <img class="logo" src="../../eops/logo.png" alt="EOPS" width="72" height="72" style="width:72px">
-<nav class="sub"><a href="../../eops/">Om EOPS</a><a href="../../eops/odoo/">Odoo</a><a href="../../eops/business-central/">Business Central</a><a href="../../eops/monitor/">Monitor ERP</a><a href="../../eops/info/">Info</a></nav>
-<h1>EOPS: privatlivspolitik (udkast)</h1>
-<p class="draft"><strong>Udkast.</strong> Teksten er ikke gennemgået af en jurist endnu og er ikke bindende.</p>
-<p><strong>Kort sagt:</strong> EOPS sender ingen data til os. Alt kører hos jer.</p>
+<nav class="sub"><a href="../../eops/">About EOPS</a><a href="../../eops/odoo/">Odoo</a><a href="../../eops/business-central/">Business Central</a><a href="../../eops/monitor/">Monitor ERP</a><a href="../../eops/info/">Info</a></nav>
+<h1>EOPS: privacy policy (draft)</h1>
+<p class="draft"><strong>Draft.</strong> The text has not been reviewed by a lawyer yet and is not binding.</p>
+<p><strong>In short:</strong> EOPS sends no data to us. Everything runs at your site.</p>
 <ul>
-<li><strong>Hvad udvidelsen sender, og hvorhen.</strong> Når en bruger vælger <em>Hent forslag</em>, sender EOPS-udvidelsen produktionsordrer, varer, ruter, styklister, arbejdscentre, åbne salgs- og indkøbslinjer og de sidste 30 dages kapacitetsposter til <strong>jeres egen EOPS-server</strong>, på den adresse I har sat på EOPS-opsætning. Salgslinjerne indeholder kundenavne.</li>
-<li><strong>Hvad serveren gemmer.</strong> I sin egen datamappe, på jeres egen server: den seneste hentning fra jeres ERP (så Claude-connectoren kan svare mellem hentningerne), prishistorik fra Energinet og de linjefaktorer, den har lært af elmåleren. Ved næste hentning overskrives den forrige.</li>
-<li><strong>Claude-connectoren (valgfri).</strong> Slår I den til, kan jeres egne brugere logge ind med jeres adgangskode og spørge Claude. Svarene fra EOPS, fx ordrenumre, varer, tider og besparelser, sendes så til Claude (Anthropic) som en del af samtalen, efter de vilkår, I har med Anthropic. Uden connectoren sender EOPS intet til Claude.</li>
-<li><strong>Tredjeparter, serveren selv kalder.</strong> Energinets Energi Data Service (offentlige elpriser og CO₂, uden data om jer). Energinets DataHub-prisliste (jeres adresse, for at finde netselskabets tarif). Eloverblik (jeres elmåler), kun hvis I selv har sat jeres Eloverblik-nøgle på serveren.</li>
-<li><strong>I Business Central.</strong> Udvidelsen gemmer forslag, hvem der accepterede eller afviste dem, og opsætningen i jeres eget BC. API-nøglen gemmes krypteret i BC's isolated storage.</li>
-<li><strong>I Odoo.</strong> Modulet gemmer forslag, hvem der accepterede eller afviste dem, og opsætningen i jeres egen Odoo-database. API-nøglen kan kun ses af brugere med rollen Fremstilling: administrator.</li>
-<li><strong>Med Monitor ERP.</strong> Serveren gemmer forslagene og hvilke der er afvist i sin egen datamappe. Monitor-brugerens adgangskode sættes som hemmelighed på serveren og gemmes ikke i en fil.</li>
-<li><strong>Ingen telemetri.</strong> Hverken udvidelsen eller serveren sender brugsdata til EOPS.</li>
-<li><strong>Licens.</strong> Licensen tjekkes på serveren uden at kontakte os.</li>
+<li><strong>What the extension sends, and where.</strong> When a user chooses <em>Get Suggestions</em>, the EOPS extension sends production orders, items, routings, bills of materials, work centers, open sales and purchase lines and the last 30 days of capacity entries to <strong>your own EOPS server</strong>, at the address you set on EOPS Setup. The sales lines contain customer names.</li>
+<li><strong>What the server stores.</strong> In its own data folder, on your own server: the latest fetch from your ERP (so the Claude connector can answer between fetches), price history from Energinet and the line factors it has learned from the electricity meter. The next fetch overwrites the previous one.</li>
+<li><strong>The Claude connector (optional).</strong> If you turn it on, your own users can log in with your password and ask Claude. The answers from EOPS, e.g. order numbers, items, times and savings, are then sent to Claude (Anthropic) as part of the conversation, under the terms you have with Anthropic. Without the connector, EOPS sends nothing to Claude.</li>
+<li><strong>Third parties the server itself calls.</strong> Energinet's Energi Data Service (public power prices and CO₂, with no data about you). Energinet's DataHub price list (your address, to find the grid company's tariff). Eloverblik (your electricity meter), only if you have set your Eloverblik key on the server yourself.</li>
+<li><strong>In Business Central.</strong> The extension stores proposals, who accepted or rejected them, and the setup in your own Business Central. The API key is stored encrypted in Business Central's isolated storage.</li>
+<li><strong>In Odoo.</strong> The module stores proposals, who accepted or rejected them, and the setup in your own Odoo database. The API key can only be seen by users with the role Manufacturing: Administrator.</li>
+<li><strong>With Monitor ERP.</strong> The server stores the proposals and which were rejected in its own data folder. The Monitor user's password is set as a secret on the server and not stored in a file.</li>
+<li><strong>No telemetry.</strong> Neither the extension nor the server sends usage data to EOPS.</li>
+<li><strong>Licence.</strong> The licence is checked on the server without contacting us.</li>
 </ul>
 </div>
   <footer>

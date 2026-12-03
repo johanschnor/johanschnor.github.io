@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="da">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hjælp · EOPS</title>
+<title>Help · EOPS</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
-<meta name="description" content="Hjælp til EOPS i Business Central.">
+<meta name="description" content="Help for EOPS in Business Central.">
 <style>/* Same design as johanschnor.github.io: white, black text, grey body, bold uppercase headings, thin lines. */
 :root{--background:#fff;--foreground:#0a0a0a;--muted-foreground:#737373;--border:#e5e5e5;--soft:#f5f5f5}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -59,28 +59,29 @@ footer nav a:hover{text-decoration:underline}.nums{display:grid;grid-template-co
 <a class="back" href="https://johanschnor.github.io/">← Projects</a>
 <div class="content">
 <img class="logo" src="../../eops/logo.png" alt="EOPS" width="72" height="72" style="width:72px">
-<nav class="sub"><a href="../../eops/">Om EOPS</a><a href="../../eops/odoo/">Odoo</a><a href="../../eops/business-central/">Business Central</a><a href="../../eops/monitor/">Monitor ERP</a><a href="../../eops/info/">Info</a></nav>
-<h1>EOPS: hjælp</h1>
-<p><strong>Hvad er EOPS?</strong> EOPS foreslår, hvordan jeres produktionsordrer kan flyttes, byttes eller deles, så de kører i de billigste og grønneste timer, uden at en levering glipper. Planlæggeren accepterer eller afviser hvert forslag.</p>
-<p><strong>Kom i gang</strong></p>
+<nav class="sub"><a href="../../eops/">About EOPS</a><a href="../../eops/odoo/">Odoo</a><a href="../../eops/business-central/">Business Central</a><a href="../../eops/monitor/">Monitor ERP</a><a href="../../eops/info/">Info</a></nav>
+<h1>EOPS: help</h1>
+<p><strong>What is EOPS?</strong> EOPS proposes how your production orders can be moved, swapped or split so they run in the cheapest and greenest hours without a delivery slipping. The planner accepts or rejects each proposal.</p>
+<p><strong>Get started</strong></p>
 <ol>
-<li>Få jeres EOPS-server op at køre i jeres egen Azure (vejledningen fra EOPS).</li>
-<li>Søg efter <strong>EOPS Setup</strong> (<em>EOPS-opsætning</em>). Sæt <strong>Service Address</strong> til serverens adresse, og indsæt API-nøglen.</li>
-<li>Skriv <strong>Running kW</strong> (<em>kW i drift</em>) på jeres arbejdscentre. Et skøn er nok til at starte.</li>
-<li>Åbn <strong>Move Suggestions</strong> (<em>Flytteforslag</em>), eller brug EOPS-boksen på produktionsplanlæggerens rollecenter, og vælg <strong>Get Suggestions</strong> (<em>Hent forslag</em>).</li>
+<li>Get your EOPS server running in your own Azure (the instructions from EOPS).</li>
+<li>Search for <strong>EOPS Setup</strong>. Set <strong>Service Address</strong> to the server's address and enter the API key.</li>
+<li>Enter <strong>Running kW</strong> on your work centers. An estimate is enough to start.</li>
+<li>Open <strong>Move Suggestions</strong>, or use the EOPS part on the production planner's Role Center, and choose <strong>Get Suggestions</strong>.</li>
 </ol>
-<p><strong>Forslagene</strong></p>
+<p class="small">In Business Central in Danish, the same pages and fields are called <em>EOPS-opsætning</em>, <em>Tjenestens adresse</em>, <em>kW i drift</em>, <em>Flytteforslag</em> and <em>Hent forslag</em>.</p>
+<p><strong>The proposals</strong></p>
 <ul>
-<li><strong>move/flyt:</strong> én ordre får en anden start.</li>
-<li><strong>swap/byt:</strong> to ordrer på samme arbejdscenter bytter plads. Begge rækker accepteres samlet.</li>
-<li><strong>split/del:</strong> ordren afkortes, og en ny ordre laver resten. Det samlede antal er det samme.</li>
+<li><strong>move:</strong> one order gets a different start.</li>
+<li><strong>swap:</strong> two orders on the same work center trade places. Both rows are accepted together.</li>
+<li><strong>split:</strong> the order is shortened, and a new order makes the rest. The total quantity is the same.</li>
 </ul>
-<p>Hvert forslag er tjekket på hele fabrikken: leveringer, lager, mandskab, holdbarhed og mindste driftstid holder. Frigivne ordrer ændres aldrig automatisk.</p>
-<p><strong>Når noget går galt</strong></p>
+<p>Every proposal is checked against the whole factory: deliveries, stock, staffing, shelf life and minimum run times hold. Released orders are never changed automatically.</p>
+<p><strong>When something goes wrong</strong></p>
 <ul>
-<li><em>The service did not answer</em>: tjek adressen på EOPS Setup og at serveren svarer på <code>/healthz</code>.</li>
-<li><em>Wrong API key / 401</em>: nøglen i BC skal være den samme som EOPS_API_NOEGLE på serveren.</li>
-<li><em>Order has changed since the suggestion was fetched</em>: hent nye forslag.</li>
+<li><em>The service did not answer</em>: check the address on EOPS Setup and that the server answers on <code>/healthz</code>.</li>
+<li><em>Wrong API key / 401</em>: the key in Business Central must be the same as EOPS_API_NOEGLE on the server.</li>
+<li><em>Order has changed since the suggestion was fetched</em>: get new suggestions.</li>
 </ul>
 </div>
   <footer>

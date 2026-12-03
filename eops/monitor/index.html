@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="da">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EOPS til Monitor ERP</title>
+<title>EOPS for Monitor ERP</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
-<meta name="description" content="EOPS til Monitor ERP: EOPS-serveren læser planen gennem Monitors API, og planlæggeren ser og accepterer forslagene på EOPS' egen side.">
+<meta name="description" content="EOPS for Monitor ERP: the EOPS server reads the plan through Monitor's API, and the planner sees and accepts the proposals on EOPS's own page.">
 <style>/* Same design as johanschnor.github.io: white, black text, grey body, bold uppercase headings, thin lines. */
 :root{--background:#fff;--foreground:#0a0a0a;--muted-foreground:#737373;--border:#e5e5e5;--soft:#f5f5f5}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -59,47 +59,46 @@ footer nav a:hover{text-decoration:underline}.nums{display:grid;grid-template-co
 <a class="back" href="https://johanschnor.github.io/">← Projects</a>
 <div class="content">
 <img class="logo" src="../../eops/logo.png" alt="EOPS" width="72" height="72" style="width:72px">
-<nav class="sub"><a href="../../eops/">Om EOPS</a><a href="../../eops/odoo/">Odoo</a><a href="../../eops/business-central/">Business Central</a><a href="../../eops/monitor/">Monitor ERP</a><a href="../../eops/info/">Info</a></nav>
-<h1>EOPS til Monitor ERP</h1>
-<p>Til Monitor ERP er der intet modul at installere. EOPS-serveren logger selv ind i Monitors API og læser produktionsordrer, ruter, styklister, arbejdsstationer og ordrer. Planlæggeren ser forslagene på serverens egen side, <code>/planlaegger</code>, fordi Monitor ikke kan vise EOPS' sider. <strong>Accepter</strong> flytter ordren i Monitor med Monitors egen genplanlægning.</p>
-<p class="small">Connectoren er skrevet efter Monitors offentlige API-dokumentation og testet mod en falsk Monitor, men ikke mod et rigtigt Monitor endnu. Prøv den først mod en testdatabase i Monitor. Til Monitor foreslås flytninger og byt, ikke delinger.</p>
-<h2 id="koeb">Køb</h2>
-<p><strong>69 kr. eller 9 € inkl. moms, én gang.</strong> Ingen abonnement. I betaler med kort, og I får med det samme én fil, <code>EOPS-Monitor-ERP.zip</code>, med vejledningen til Monitor ERP og jeres licens. Der er intet modul at installere. Linket kommer også på mail.</p>
-<p><a class="button" href="https://buy.stripe.com/3cI14m3OG3lb04rf3bgjC06?client_reference_id=monitor">Køb · 69 kr.</a> &nbsp; <a class="button" href="https://buy.stripe.com/28E28q5WOcVL6sPf3bgjC07?client_reference_id=monitor">Buy · €9</a></p>
-<p class="small">I skal bruge virksomhedens navn (det står i licensen) og gerne jeres CVR- eller momsnummer. Ved køb accepterer I <a href="../vilkaar/">vilkårene</a>.</p>
+<nav class="sub"><a href="../../eops/">About EOPS</a><a href="../../eops/odoo/">Odoo</a><a href="../../eops/business-central/">Business Central</a><a href="../../eops/monitor/">Monitor ERP</a><a href="../../eops/info/">Info</a></nav>
+<h1>EOPS for Monitor ERP</h1>
+<p>For Monitor ERP there is no module to install. The EOPS server logs in to Monitor's API itself and reads production orders, routings, bills of materials, work stations and orders. The planner sees the proposals on the server's own page, <code>/planlaegger</code>, because Monitor cannot show EOPS's pages. Accepting moves the order in Monitor with Monitor's own rescheduling.</p>
+<p class="small">The connector is written from Monitor's public API documentation and tested against a fake Monitor, but not yet against a real Monitor. Try it against a test database in Monitor first. For Monitor, EOPS proposes moves and swaps, not splits.</p>
+<h2 id="koeb">Buy</h2>
+<p><strong>€9 or DKK 69 incl. VAT, once.</strong> No subscription. You pay by card and immediately get one file, <code>EOPS-Monitor-ERP.zip</code>, with the Monitor ERP instructions and your licence. There is no module to install. The link also comes by email.</p>
+<p><a class="button" href="https://buy.stripe.com/28E28q5WOcVL6sPf3bgjC07?client_reference_id=monitor">Buy · €9</a> &nbsp; <a class="button" href="https://buy.stripe.com/3cI14m3OG3lb04rf3bgjC06?client_reference_id=monitor">Buy · DKK 69</a></p>
+<p class="small">You need the company name (it is written in the licence) and preferably your company registration (CVR) or VAT number. By buying you accept the <a href="../vilkaar/">terms</a>.</p>
 
-<h2>Det skal I have i Monitor</h2>
+<h2>What you need in Monitor</h2>
 <ul>
-<li><strong>Monitors API-option.</strong> Én API-licens til læsning følger med. For at <strong>Accepter</strong> kan flytte ordrer, skal I have <em>Monitor ERP Full Access API</em>. Uden den viser EOPS forslagene, og planlæggeren flytter selv ordren.</li>
-<li><strong>En API-bruger</strong> til EOPS uden tofaktorlogin, som ingen andre logger ind med. Den skal kunne se produktionsordrer, artikler, arbejdsstationer, kunde- og indkøbsordrer, leverandører og ekstrafelter, og til Accepter genplanlægge produktionsordrer.</li>
-<li><strong>Energital som ekstrafelter</strong> (decimaltal), fordi Monitor ingen felter har til strøm:</li>
+<li><strong>Monitor's API option.</strong> One read-only API licence is included. For accepting to move orders, you need <em>Monitor ERP Full Access API</em>. Without it, EOPS shows the proposals and the planner moves the order manually.</li>
+<li><strong>An API user</strong> for EOPS without two-factor login, which nobody else logs in with. It must be able to see production orders, parts, work stations, customer and purchase orders, suppliers and extra fields, and for accepting, reschedule production orders.</li>
+<li><strong>Energy figures as extra fields</strong> (decimal numbers), because Monitor has no fields for power:</li>
 </ul>
 <div class="table-wrap"><table>
-<tr><th>ID</th><th>Hvor</th><th>Hvad</th></tr>
-<tr><td><code>EOPSKW</code></td><td>Arbejdsstation</td><td>kW, mens den kører (nok til at starte)</td></tr>
-<tr><td><code>EOPSGRUNDKW</code></td><td>Arbejdsstation</td><td>Grundlast i kW: køling, robot, trykluft</td></tr>
-<tr><td><code>EOPSOPERAT</code></td><td>Arbejdsstation</td><td>Operatører pr. driftstime</td></tr>
-<tr><td><code>EOPSKWHSTK</code></td><td>Operationsrække i forkalkylen</td><td>kWh pr. stk., hvis det er målt</td></tr>
-<tr><td><code>EOPSKWHOPS</code></td><td>Operationsrække</td><td>kWh pr. opstilling</td></tr>
+<tr><th>ID</th><th>Where</th><th>What</th></tr>
+<tr><td><code>EOPSKW</code></td><td>Work station</td><td>kW while running (enough to start)</td></tr>
+<tr><td><code>EOPSGRUNDKW</code></td><td>Work station</td><td>Base load in kW: cooling, robot, compressed air</td></tr>
+<tr><td><code>EOPSOPERAT</code></td><td>Work station</td><td>Operators per running hour</td></tr>
+<tr><td><code>EOPSKWHSTK</code></td><td>Operation row in the pre-calculation</td><td>kWh per unit, if measured</td></tr>
+<tr><td><code>EOPSKWHOPS</code></td><td>Operation row</td><td>kWh per setup</td></tr>
 </table></div>
 
-<h2 id="server">EOPS-serveren</h2>
-<p>EOPS-serveren er et færdigt Docker-billede, <code>ghcr.io/johanschnor/eops</code>: en pakket kopi af serverprogrammet med alt, det skal bruge, som I starter med én kommando på jeres egen maskine eller i jeres egen sky. Billedet er offentligt, så I henter det uden login, og det arbejder kun med jeres licens.</p>
+<h2 id="server">The EOPS server</h2>
+<p>The EOPS server is a ready-made Docker image, <code>ghcr.io/johanschnor/eops</code>: a packaged copy of the server program with everything it needs, which you start with one command on your own machine or in your own cloud. The image is public, so you pull it without logging in, and it only works with your licence.</p>
 <ol>
-<li>Start billedet med port 8080 og miljøvariablerne <code>EOPS_LICENS</code> (jeres licens, der starter med <code>EOPS1.</code>), <code>EOPS_API_NOEGLE</code> (en lang, tilfældig nøgle, I selv vælger) og <code>EOPS_DATA_DIR</code> (en mappe, der bevares ved genstart).</li>
-<li>Tjek, at <code>https://&lt;jeres adresse&gt;/healthz</code> svarer <code>"status":"ok"</code> med jeres virksomheds navn.</li>
+<li>Start the image with port 8080 and the environment variables <code>EOPS_LICENS</code> (your licence, starting with <code>EOPS1.</code>), <code>EOPS_API_NOEGLE</code> (a long, random key you choose yourself) and <code>EOPS_DATA_DIR</code> (a folder that is kept across restarts).</li>
+<li>Check that <code>https://&lt;your address&gt;/healthz</code> answers <code>"status":"ok"</code> with your company's name.</li>
 </ol>
-<p class="small">Danmark kræver ingen nøgle til elpriserne. Sverige, Norge, Finland, Baltikum, Spanien, Portugal og Grækenland kræver en gratis ENTSO-E-nøgle (<code>ENTSOE_API_TOKEN</code>). Med en Eloverblik-nøgle (<code>ELOVERBLIK_TOKEN</code>) lærer EOPS linjernes rigtige forbrug af elmåleren.</p>
-<p>Til Monitor sætter I desuden <code>MONITOR_URL</code>, <code>MONITOR_FIRMA</code>, <code>MONITOR_SPROG</code>, <code>MONITOR_BRUGER</code> og <code>MONITOR_KODE</code>, og en adgangskode til planlæggersiden i <code>EOPS_PLANLAEGGER_ADGANGSKODE</code>. Monitors API bruger et selvsigneret certifikat, som gives til serveren med <code>NODE_EXTRA_CA_CERTS</code>.</p>
-<p><strong>Netværket.</strong> EOPS-serveren skal kunne nå Monitor-serveren på port 8001. Kører Monitor på jeres eget netværk, så kør EOPS på en server i samme netværk, eller brug en VPN. Monitors API bør ikke åbnes mod internettet.</p>
+<p class="small">Denmark needs no key for power prices. Sweden, Norway, Finland, the Baltics, Spain, Portugal and Greece need a free ENTSO-E key (<code>ENTSOE_API_TOKEN</code>). With an Eloverblik key (<code>ELOVERBLIK_TOKEN</code>), EOPS learns the lines' real consumption from the electricity meter.</p>
+<p>For Monitor you also set <code>MONITOR_URL</code>, <code>MONITOR_FIRMA</code> (company), <code>MONITOR_SPROG</code> (language), <code>MONITOR_BRUGER</code> (user) and <code>MONITOR_KODE</code> (password), and a password for the planner page in <code>EOPS_PLANLAEGGER_ADGANGSKODE</code>. Monitor's API uses a self-signed certificate, which is given to the server with <code>NODE_EXTRA_CA_CERTS</code>.</p>
+<p><strong>The network.</strong> The EOPS server must be able to reach the Monitor server on port 8001. If Monitor runs on your own network, run EOPS on a server in the same network or use a VPN. Monitor's API should not be opened to the internet.</p>
 
-<h2>Planlæggerens side</h2>
-<p><code>https://&lt;serveren&gt;/planlaegger</code> beder om adgangskoden og viser, hvad de åbne forslag kan spare i kroner og CO₂, hvert forslag med ordrenumre, nu → foreslået start og begrundelse, og knapperne <strong>Accepter</strong>, <strong>Afvis</strong> og <strong>Hent forslag</strong>. Hentningen kan også køre hver hverdag af sig selv (<code>EOPS_MONITOR_HENT_KL</code>).</p>
+<h2>The planner's page</h2>
+<p><code>https://&lt;the server&gt;/planlaegger</code> asks for the password and shows what the open proposals can save in money and CO₂, each proposal with order numbers, current → proposed start and the reason, and the buttons <strong>Accepter</strong> (accept), <strong>Afvis</strong> (reject) and <strong>Hent forslag</strong> (get proposals). The page is in Danish. The fetch can also run by itself every weekday (<code>EOPS_MONITOR_HENT_KL</code>).</p>
 
-<h2 id="claude">Claude som jeres egen connector (valgfrit)</h2>
-<p>Serveren kan også være jeres Claude-connector. Sæt <code>EOPS_PUBLIC_URL</code> og en adgangskode på mindst 12 tegn i <code>EOPS_CLAUDE_ADGANGSKODE</code>, og tilføj i Claude en brugerdefineret connector med adressen <code>https://&lt;jeres adresse&gt;/mcp</code>. Spørg fx <em>"Hvad skal vi rykke i morgen, og hvad sparer det?"</em></p>
-<p class="small">Når I bruger Claude, sendes svarene fra EOPS (fx ordrenumre, tider og besparelser) til Claude som en del af samtalen.</p>
-
+<h2 id="claude">Claude as your own connector (optional)</h2>
+<p>The server can also be your Claude connector. Set <code>EOPS_PUBLIC_URL</code> and a password of at least 12 characters in <code>EOPS_CLAUDE_ADGANGSKODE</code>, and in Claude add a custom connector with the address <code>https://&lt;your address&gt;/mcp</code>. Ask e.g. <em>"What should we move tomorrow, and what does it save?"</em></p>
+<p class="small">When you use Claude, the answers from EOPS (e.g. order numbers, times and savings) are sent to Claude as part of the conversation.</p>
 </div>
   <footer>
     <p class="hand big">Johan Schnor</p>

@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="da">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EOPS til Odoo</title>
+<title>EOPS for Odoo</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
-<meta name="description" content="EOPS til Odoo: et modul, der lægger flytteforslag ind under Fremstilling, så produktionen kører i de billigste og grønneste timer. Købes én gang.">
+<meta name="description" content="EOPS for Odoo: a module that puts move suggestions under Manufacturing, so production runs in the cheapest and greenest hours. Bought once.">
 <style>/* Same design as johanschnor.github.io: white, black text, grey body, bold uppercase headings, thin lines. */
 :root{--background:#fff;--foreground:#0a0a0a;--muted-foreground:#737373;--border:#e5e5e5;--soft:#f5f5f5}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -59,48 +59,47 @@ footer nav a:hover{text-decoration:underline}.nums{display:grid;grid-template-co
 <a class="back" href="https://johanschnor.github.io/">← Projects</a>
 <div class="content">
 <img class="logo" src="../../eops/logo.png" alt="EOPS" width="72" height="72" style="width:72px">
-<nav class="sub"><a href="../../eops/">Om EOPS</a><a href="../../eops/odoo/">Odoo</a><a href="../../eops/business-central/">Business Central</a><a href="../../eops/monitor/">Monitor ERP</a><a href="../../eops/info/">Info</a></nav>
-<h1>EOPS til Odoo</h1>
-<p>Modulet <code>eops_planning</code> læser jeres produktionsordrer, styklister, operationer og arbejdscentre i Odoo og sender dem til jeres egen EOPS-server. Planlæggeren får konkrete forslag tilbage under <em>Fremstilling → Operationer → Move Suggestions (EOPS)</em>. <strong>Accept</strong> flytter produktionsordren og planlægger dens arbejdsordrer igen fra den nye start.</p>
-<p class="small">Bygget til og prøvet i Odoo 18 (modulets tests, dansk sprog, hentning fra en EOPS-server, Accept og Afvis). Odoo 17 og 19 er ikke afprøvet. Til Odoo foreslås flytninger og byt, ikke delinger.</p>
+<nav class="sub"><a href="../../eops/">About EOPS</a><a href="../../eops/odoo/">Odoo</a><a href="../../eops/business-central/">Business Central</a><a href="../../eops/monitor/">Monitor ERP</a><a href="../../eops/info/">Info</a></nav>
+<h1>EOPS for Odoo</h1>
+<p>The module <code>eops_planning</code> reads your production orders, bills of materials, operations and work centers in Odoo and sends them to your own EOPS server. The planner gets concrete proposals back under <em>Manufacturing → Operations → Move Suggestions (EOPS)</em>. <strong>Accept</strong> moves the production order and reschedules its work orders from the new start.</p>
+<p class="small">Built for and tried in Odoo 18 (the module's tests, Danish language, fetching from an EOPS server, Accept and Reject). Odoo 17 and 19 are not tested. For Odoo, EOPS proposes moves and swaps, not splits.</p>
 
-<h2 id="koeb">Køb</h2>
-<p><strong>69 kr. eller 9 € inkl. moms, én gang.</strong> Ingen abonnement. I betaler med kort, og I får med det samme én fil, <code>EOPS-Odoo.zip</code>, med Odoo-modulet, vejledningen til Odoo og jeres licens. Linket kommer også på mail.</p>
-<p><a class="button" href="https://buy.stripe.com/3cI14m3OG3lb04rf3bgjC06?client_reference_id=odoo">Køb · 69 kr.</a> &nbsp; <a class="button" href="https://buy.stripe.com/28E28q5WOcVL6sPf3bgjC07?client_reference_id=odoo">Buy · €9</a></p>
-<p class="small">I skal bruge virksomhedens navn (det står i licensen) og gerne jeres CVR- eller momsnummer. Ved køb accepterer I <a href="../vilkaar/">vilkårene</a>.</p>
+<h2 id="koeb">Buy</h2>
+<p><strong>€9 or DKK 69 incl. VAT, once.</strong> No subscription. You pay by card and immediately get one file, <code>EOPS-Odoo.zip</code>, with the Odoo module, the Odoo instructions and your licence. The link also comes by email.</p>
+<p><a class="button" href="https://buy.stripe.com/28E28q5WOcVL6sPf3bgjC07?client_reference_id=odoo">Buy · €9</a> &nbsp; <a class="button" href="https://buy.stripe.com/3cI14m3OG3lb04rf3bgjC06?client_reference_id=odoo">Buy · DKK 69</a></p>
+<p class="small">You need the company name (it is written in the licence) and preferably your company registration (CVR) or VAT number. By buying you accept the <a href="../vilkaar/">terms</a>.</p>
 
-<h2 id="server">EOPS-serveren</h2>
-<p>EOPS-serveren er et færdigt Docker-billede, <code>ghcr.io/johanschnor/eops</code>: en pakket kopi af serverprogrammet med alt, det skal bruge, som I starter med én kommando på jeres egen maskine eller i jeres egen sky. Billedet er offentligt, så I henter det uden login, og det arbejder kun med jeres licens.</p>
+<h2 id="server">The EOPS server</h2>
+<p>The EOPS server is a ready-made Docker image, <code>ghcr.io/johanschnor/eops</code>: a packaged copy of the server program with everything it needs, which you start with one command on your own machine or in your own cloud. The image is public, so you pull it without logging in, and it only works with your licence.</p>
 <ol>
-<li>Start billedet med port 8080 og miljøvariablerne <code>EOPS_LICENS</code> (jeres licens, der starter med <code>EOPS1.</code>), <code>EOPS_API_NOEGLE</code> (en lang, tilfældig nøgle, I selv vælger) og <code>EOPS_DATA_DIR</code> (en mappe, der bevares ved genstart).</li>
-<li>Tjek, at <code>https://&lt;jeres adresse&gt;/healthz</code> svarer <code>"status":"ok"</code> med jeres virksomheds navn.</li>
+<li>Start the image with port 8080 and the environment variables <code>EOPS_LICENS</code> (your licence, starting with <code>EOPS1.</code>), <code>EOPS_API_NOEGLE</code> (a long, random key you choose yourself) and <code>EOPS_DATA_DIR</code> (a folder that is kept across restarts).</li>
+<li>Check that <code>https://&lt;your address&gt;/healthz</code> answers <code>"status":"ok"</code> with your company's name.</li>
 </ol>
-<p class="small">Danmark kræver ingen nøgle til elpriserne. Sverige, Norge, Finland, Baltikum, Spanien, Portugal og Grækenland kræver en gratis ENTSO-E-nøgle (<code>ENTSOE_API_TOKEN</code>). Med en Eloverblik-nøgle (<code>ELOVERBLIK_TOKEN</code>) lærer EOPS linjernes rigtige forbrug af elmåleren.</p>
+<p class="small">Denmark needs no key for power prices. Sweden, Norway, Finland, the Baltics, Spain, Portugal and Greece need a free ENTSO-E key (<code>ENTSOE_API_TOKEN</code>). With an Eloverblik key (<code>ELOVERBLIK_TOKEN</code>), EOPS learns the lines' real consumption from the electricity meter.</p>
 
-<h2 id="modul">Odoo-modulet</h2>
+<h2 id="modul">The Odoo module</h2>
 <ol>
-<li>Pak <code>EOPS-Odoo.zip</code> ud. Pak så modulets egen zip-fil, <code>eops_planning-….zip</code>, ud, så mappen <code>eops_planning</code> ligger i en addons-mappe, og opdatér app-listen.</li>
-<li>Installér <strong>EOPS: Energy-Optimized Production Scheduling</strong>. Det kræver kun Fremstilling. Har I Salg og Indkøb, læses åbne salgs- og indkøbslinjer med.</li>
-<li>Gå til <em>Fremstilling → Konfiguration → EOPS Setup</em>. Udfyld serverens adresse og API-nøglen, prisområde, skift, løn og elaftale.</li>
-<li>Skriv <strong>Running kW</strong> på hvert arbejdscenter (gruppen <em>Energy (EOPS)</em>). Er forbruget målt, så skriv <strong>kWh per Unit</strong> på operationen i styklisten.</li>
-<li>Vælg <strong>Get Suggestions</strong> under <em>Move Suggestions (EOPS)</em>. Første gang tager op mod et halvt minut.</li>
+<li>Unzip <code>EOPS-Odoo.zip</code>. Then unzip the module's own zip file, <code>eops_planning-….zip</code>, so the folder <code>eops_planning</code> is in an addons folder, and update the app list.</li>
+<li>Install <strong>EOPS: Energy-Optimized Production Scheduling</strong>. It only needs Manufacturing. If you have Sales and Purchase, open sales and purchase lines are read too.</li>
+<li>Go to <em>Manufacturing → Configuration → EOPS Setup</em>. Fill in the server address and the API key, price area, shifts, wages and power contract.</li>
+<li>Enter <strong>Running kW</strong> on each work center (the group <em>Energy (EOPS)</em>). If consumption is measured, enter <strong>kWh per Unit</strong> on the operation in the bill of materials.</li>
+<li>Choose <strong>Get Suggestions</strong> under <em>Move Suggestions (EOPS)</em>. The first time takes up to half a minute.</li>
 </ol>
-<p>Den daglige hentning er en planlagt handling, <em>EOPS: get move suggestions</em>. Den er slået fra fra starten og slås til under <em>Indstillinger → Teknisk → Planlagte handlinger</em>.</p>
+<p>The daily fetch is a scheduled action, <em>EOPS: get move suggestions</em>. It is off from the start and is turned on under <em>Settings → Technical → Scheduled Actions</em>.</p>
 
-<h2>Det, modulet læser</h2>
+<h2>What the module reads</h2>
 <div class="table-wrap"><table>
 <tr><th>EOPS</th><th>Odoo</th></tr>
-<tr><td>Planlæggerens plan</td><td>Produktionsordrer i kladde, bekræftet og i gang, og deres arbejdsordrer</td></tr>
-<tr><td>Rute og stykliste</td><td>Styklistens operationer og linjer</td></tr>
-<tr><td>Lager og sikkerhedslager</td><td>Beholdning, kostpris og genbestillingsregler</td></tr>
-<tr><td>Det, der faktisk blev kørt</td><td>Arbejdscentrenes tidsregistreringer de seneste 30 dage</td></tr>
-<tr><td>Energi</td><td>De nye felter på arbejdscentre og operationer</td></tr>
+<tr><td>The planner's plan</td><td>Production orders in draft, confirmed and in progress, and their work orders</td></tr>
+<tr><td>Routing and bill of materials</td><td>The bill of materials' operations and lines</td></tr>
+<tr><td>Stock and safety stock</td><td>On-hand quantity, cost price and reordering rules</td></tr>
+<tr><td>What was actually run</td><td>The work centers' time tracking for the last 30 days</td></tr>
+<tr><td>Energy</td><td>The new fields on work centers and operations</td></tr>
 </table></div>
 
-<h2 id="claude">Claude som jeres egen connector (valgfrit)</h2>
-<p>Serveren kan også være jeres Claude-connector. Sæt <code>EOPS_PUBLIC_URL</code> og en adgangskode på mindst 12 tegn i <code>EOPS_CLAUDE_ADGANGSKODE</code>, og tilføj i Claude en brugerdefineret connector med adressen <code>https://&lt;jeres adresse&gt;/mcp</code>. Spørg fx <em>"Hvad skal vi rykke i morgen, og hvad sparer det?"</em></p>
-<p class="small">Når I bruger Claude, sendes svarene fra EOPS (fx ordrenumre, tider og besparelser) til Claude som en del af samtalen.</p>
-
+<h2 id="claude">Claude as your own connector (optional)</h2>
+<p>The server can also be your Claude connector. Set <code>EOPS_PUBLIC_URL</code> and a password of at least 12 characters in <code>EOPS_CLAUDE_ADGANGSKODE</code>, and in Claude add a custom connector with the address <code>https://&lt;your address&gt;/mcp</code>. Ask e.g. <em>"What should we move tomorrow, and what does it save?"</em></p>
+<p class="small">When you use Claude, the answers from EOPS (e.g. order numbers, times and savings) are sent to Claude as part of the conversation.</p>
 </div>
   <footer>
     <p class="hand big">Johan Schnor</p>

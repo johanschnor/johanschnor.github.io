@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="da">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>yromem</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
-<meta name="description" content="yromem: lokal, krypteret langtidshukommelse til Claude med en tidslinje, der aldrig mister historik. 1 € én gang.">
+<meta name="description" content="yromem: local, encrypted long-term memory for Claude with a timeline that never loses history. €1, once.">
 <style>/* Same design as johanschnor.github.io: white, black text, grey body, bold uppercase headings, thin lines. */
 :root{--background:#fff;--foreground:#0a0a0a;--muted-foreground:#737373;--border:#e5e5e5;--soft:#f5f5f5}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -59,63 +59,53 @@ footer nav a:hover{text-decoration:underline}</style>
 <a class="back" href="https://johanschnor.github.io/">← Projects</a>
 <div class="content">
 <div class="mark"><img src="icon.png" alt="" width="36" height="36"><h1>yromem</h1></div>
-<nav class="sub"><a href="#kom-i-gang">Kom i gang</a><a href="#noeglen">Backup af nøglen</a><a href="#saadan-virker-det">Sådan virker det</a><a href="#fejl">Hvis noget driller</a><a href="#english">English</a></nav>
+<nav class="sub"><a href="#get-started">Get started</a><a href="#the-key">Back up the key</a><a href="#how-it-works">How it works</a><a href="#troubleshooting">Troubleshooting</a></nav>
 
-<p><strong>En langtidshukommelse til Claude, med tidslinje.</strong> yromem er en udvidelse til Claude Desktop. Claude husker det, du fortæller, på tværs af samtaler. Når noget ændrer sig, lukkes den gamle version i stedet for at blive overskrevet, så Claude ved både hvad der gælder nu, og hvad der gjaldt før.</p>
-<p>Alt bliver på din egen computer: komprimeret, krypteret med din egen nøgle og tidsstemplet. Intet sendes til OFFLIST.</p>
+<p><strong>A long-term memory for Claude, with a timeline.</strong> yromem is an extension for Claude Desktop. Claude remembers what you tell it across chats. When something changes, the old version is closed instead of overwritten, so Claude knows both what is true now and what was true before.</p>
+<p>Everything stays on your own computer: compressed, encrypted with your own key and timestamped. Nothing is sent to OFFLIST.</p>
 
-<p><strong>Pris: 1 €, én gang.</strong> Intet abonnement.</p>
-<a class="button" href="https://buy.stripe.com/28E6oG0Cu3lb8AXf3bgjC08">Køb for 1 €</a>
+<p><strong>Price: €1, once.</strong> No subscription.</p>
+<a class="button" href="https://buy.stripe.com/28E6oG0Cu3lb8AXf3bgjC08">Buy for €1</a>
 
-<h2 id="kom-i-gang">Kom i gang</h2>
-<p>Du skal bruge Claude Desktop på Mac, Windows eller Linux og Node.js 22.13 eller nyere.</p>
+<h2 id="get-started">Get started</h2>
+<p>You need Claude Desktop on Mac, Windows or Linux and Node.js 22.13 or newer.</p>
 <ol>
-<li><strong>Tjek Node.js.</strong> Skriv <code>node -v</code> i Terminal. Står der under v22.13, så hent den nyeste LTS fra <a href="https://nodejs.org">nodejs.org</a>.</li>
-<li><strong>Køb.</strong> Lige efter betalingen får du filen <code>yromem-….mcpb</code> og en personlig licensnøgle (begynder med <code>OFL1.</code>). Begge kommer også på mail.</li>
-<li><strong>Installér.</strong> Dobbeltklik på filen. Claude Desktop åbner udvidelsen. Virker det ikke, så gå til <strong>Indstillinger → Udvidelser → Avancerede indstillinger → Installer udvidelse</strong>.</li>
-<li><strong>Indsæt licensnøglen</strong> i feltet <strong>Licence key</strong>. Mappen kan stå tom (så bruges <code>~/.yromem</code>). Klik <strong>Installer</strong>.</li>
-<li><strong>Brug den.</strong> Start en ny samtale og fortæl Claude noget om dig selv. Spørg i en senere samtale <em>"Hvad husker du om mig?"</em></li>
+<li><strong>Check Node.js.</strong> Type <code>node -v</code> in a terminal. If it shows less than v22.13, get the latest LTS from <a href="https://nodejs.org">nodejs.org</a>.</li>
+<li><strong>Buy.</strong> Right after payment you get the file <code>yromem-….mcpb</code> and a personal licence key (starts with <code>OFL1.</code>). Both also come by email.</li>
+<li><strong>Install.</strong> Double-click the file. Claude Desktop opens the extension. If it does not, go to <strong>Settings → Extensions → Advanced settings → Install extension</strong>.</li>
+<li><strong>Paste the licence key</strong> into the field <strong>Licence key</strong>. The folder can stay empty (then <code>~/.yromem</code> is used). Click <strong>Install</strong>.</li>
+<li><strong>Use it.</strong> Start a new chat and tell Claude something about yourself. In a later chat, ask <em>"What do you remember about me?"</em></li>
 </ol>
-<p>Når udvidelsen er slået til, læser Claude et kort overblik i starten af hver samtale. Slå den fra i connector-menuen, så læses og gemmes intet.</p>
+<p>When the extension is on, Claude reads a short brief at the start of every chat. Turn it off in the connector menu, and nothing is read or saved.</p>
 
-<h2 id="noeglen">Backup af nøglen</h2>
-<p>Første gang yromem kører, laves en 256-bit krypteringsnøgle. På Mac ligger den i din nøglering, på Windows og Linux i <code>~/.yromem/master.key</code>. <strong>Uden nøglen kan hukommelsen ikke læses, og ingen kan gendanne den.</strong> Gem den i din password manager:</p>
+<h2 id="the-key">Back up the key</h2>
+<p>The first time yromem runs, it creates a 256-bit encryption key. On Mac it is stored in your Keychain, on Windows and Linux in <code>~/.yromem/master.key</code>. <strong>Without the key the memory cannot be read, and nobody can recover it.</strong> Save it in your password manager:</p>
 <pre><code>security find-generic-password -s yromem -a master-key -w</code></pre>
-<p>Skifter du computer, så kopiér mappen <code>~/.yromem</code> og brug samme nøgle.</p>
+<p>If you change computers, copy the folder <code>~/.yromem</code> and use the same key.</p>
 
-<h2 id="saadan-virker-det">Sådan virker det</h2>
+<h2 id="how-it-works">How it works</h2>
 <div class="table-wrap"><table>
-<tr><th>Del</th><th>Hvad den gør</th></tr>
-<tr><td>Lager</td><td>Én lokal SQLite-fil, <code>~/.yromem/memory.db</code>.</td></tr>
-<tr><td>Komprimering</td><td>Brotli på hver post, når det gør den mindre. Længere tekster fylder typisk under halvdelen.</td></tr>
-<tr><td>Kryptering</td><td>AES-256-GCM med ny IV pr. post. Tidsstemplerne er låst til den krypterede tekst, så de ikke kan ændres i det skjulte.</td></tr>
-<tr><td>Søgning</td><td>Søgeord gemmes kun som nøglede hashes (HMAC), aldrig i klartekst.</td></tr>
-<tr><td>Tid</td><td>To tidsakser: hvornår noget var sandt, og hvornår Claude lærte det. Claude kan svare på både "hvad gælder nu" og "hvad var sandt i oktober".</td></tr>
-<tr><td>Revisionsspor</td><td>Alle ændringer lægges i en hash-kæde. Ændres en dato eller en post bagefter, opdages det.</td></tr>
-<tr><td>Plads</td><td>Gamle hændelser samles i resuméer, så hukommelsen kan vokse uden at fylde samtalen. Originalerne arkiveres og kan foldes ud igen.</td></tr>
+<tr><th>Part</th><th>What it does</th></tr>
+<tr><td>Storage</td><td>One local SQLite file, <code>~/.yromem/memory.db</code>.</td></tr>
+<tr><td>Compression</td><td>Brotli on each memory when it makes it smaller. Longer texts usually take less than half the space.</td></tr>
+<tr><td>Encryption</td><td>AES-256-GCM with a new IV per memory. The timestamps are bound to the encrypted text, so they cannot be changed unnoticed.</td></tr>
+<tr><td>Search</td><td>Search words are only stored as keyed hashes (HMAC), never as plain text.</td></tr>
+<tr><td>Time</td><td>Two time axes: when something was true, and when Claude learned it. Claude can answer both "what is true now" and "what was true in October".</td></tr>
+<tr><td>Audit trail</td><td>Every change goes into a hash chain. If a date or a memory is changed afterwards, it is detected.</td></tr>
+<tr><td>Space</td><td>Old events are condensed into summaries, so the memory can grow without filling the chat. The originals are archived and can be expanded again.</td></tr>
 </table></div>
-<p>Søgningen matcher ord og navne, også bøjninger (kunde, kunder, kunden), men ikke betydning. Det holder alt lokalt uden en sprogmodel til søgning.</p>
+<p>Search matches words and names, including word endings, but not meaning. That keeps everything local without a language model for search.</p>
 
-<h2 id="fejl">Hvis noget driller</h2>
+<h2 id="troubleshooting">Troubleshooting</h2>
 <div class="table-wrap"><table>
-<tr><th>Besked</th><th>Gør sådan</th></tr>
-<tr><td>There is no licence key</td><td>Indsæt nøglen fra købsmailen under Indstillinger → Udvidelser → yromem.</td></tr>
-<tr><td>The licence key is for another product</td><td>Du har indsat nøglen til en anden udvidelse fra OFFLIST. Brug nøglen fra købet af yromem.</td></tr>
-<tr><td>yromem needs Node.js 22.13 or newer</td><td>Installér den nyeste LTS fra nodejs.org, og genstart Claude Desktop.</td></tr>
-<tr><td>master key does not match this database</td><td>Nøglen i din nøglering passer ikke til databasen. Brug den nøgle, du tog backup af.</td></tr>
+<tr><th>Message</th><th>What to do</th></tr>
+<tr><td>There is no licence key</td><td>Paste the key from the purchase email under Settings → Extensions → yromem.</td></tr>
+<tr><td>The licence key is for another product</td><td>You pasted the key for another OFFLIST extension. Use the key from the purchase of yromem.</td></tr>
+<tr><td>yromem needs Node.js 22.13 or newer</td><td>Install the latest LTS from nodejs.org and restart Claude Desktop.</td></tr>
+<tr><td>master key does not match this database</td><td>The key in your Keychain does not match the database. Use the key you backed up.</td></tr>
 </table></div>
 
-<h2 id="english">English</h2>
-<p><strong>yromem</strong> gives Claude a long-term memory with a timeline. Claude remembers what you tell it across chats; when something changes, the old version is closed instead of overwritten, so it knows both what is true now and what was true before. Everything stays on your computer, compressed, encrypted with your own key and timestamped. <strong>€1, one-time.</strong></p>
-<ol>
-<li>Check that <code>node -v</code> shows v22.13 or newer. If not, get the latest LTS from <a href="https://nodejs.org">nodejs.org</a>.</li>
-<li><a href="https://buy.stripe.com/28E6oG0Cu3lb8AXf3bgjC08">Buy</a>. You get the file and a personal licence key right away and by email.</li>
-<li>Double-click the file, paste the licence key into <strong>Licence key</strong>, and click <strong>Install</strong>.</li>
-<li>Tell Claude something about yourself. In a later chat, ask <em>"What do you remember about me?"</em></li>
-<li>Back up the encryption key. On Mac: <code>security find-generic-password -s yromem -a master-key -w</code>. Without it the memory cannot be read.</li>
-</ol>
-
-<p class="legal">Personlig licens: filen må ikke deles videre. Spørgsmål: <a href="mailto:contact.offlist@gmail.com">contact.offlist@gmail.com</a></p>
+<p class="legal">Personal licence: the file must not be shared. Questions: <a href="mailto:contact.offlist@gmail.com">contact.offlist@gmail.com</a></p>
 </div>
   <footer>
     <p class="hand big">Johan Schnor</p>

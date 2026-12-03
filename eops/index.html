@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="da">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EOPS</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
-<meta name="description" content="EOPS (Energy-Optimized Production Scheduling) flytter produktionsordrer til de billigste og grønneste timer, uden at en levering glipper. Til Odoo, Business Central og Monitor ERP. Købes én gang og kører hos jer.">
+<meta name="description" content="EOPS (Energy-Optimized Production Scheduling) moves production orders to the cheapest and greenest hours without a delivery slipping. For Odoo, Business Central and Monitor ERP. Bought once and runs at your site.">
 <style>/* Same design as johanschnor.github.io: white, black text, grey body, bold uppercase headings, thin lines. */
 :root{--background:#fff;--foreground:#0a0a0a;--muted-foreground:#737373;--border:#e5e5e5;--soft:#f5f5f5}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -59,58 +59,57 @@ footer nav a:hover{text-decoration:underline}.nums{display:grid;grid-template-co
 <a class="back" href="https://johanschnor.github.io/">← Projects</a>
 <div class="content">
 <img class="logo" src="../eops/logo.png" alt="EOPS" width="72" height="72" style="width:72px">
-<nav class="sub"><a href="../eops/">Om EOPS</a><a href="../eops/odoo/">Odoo</a><a href="../eops/business-central/">Business Central</a><a href="../eops/monitor/">Monitor ERP</a><a href="../eops/info/">Info</a></nav>
+<nav class="sub"><a href="../eops/">About EOPS</a><a href="../eops/odoo/">Odoo</a><a href="../eops/business-central/">Business Central</a><a href="../eops/monitor/">Monitor ERP</a><a href="../eops/info/">Info</a></nav>
 <h1>EOPS</h1>
-<p><strong>Energy-Optimized Production Scheduling.</strong> Produktionen i de billigste og grønneste timer, uden at en eneste levering glipper.</p>
-<p>EOPS læser planlæggerens egne produktionsordrer i jeres ERP-system, elprisen og CO₂ time for time og fabrikkens elmåler. Hver dag foreslår den få, konkrete ændringer i planen. Planlæggeren accepterer eller afviser dem.</p>
+<p><strong>Energy-Optimized Production Scheduling.</strong> Production in the cheapest and greenest hours, without a single delivery slipping.</p>
+<p>EOPS reads the planner's own production orders in your ERP system, the power price and CO₂ hour by hour, and the factory's electricity meter. Every day it proposes a few concrete changes to the plan. The planner accepts or rejects them.</p>
 
-<h2>Vælg jeres ERP</h2>
-<p>EOPS-serveren og motoren er den samme. Det, der skifter, er hvordan EOPS læser planen, og hvor planlæggeren ser forslagene.</p>
+<h2>Choose your ERP</h2>
+<p>The EOPS server and engine are the same. What changes is how EOPS reads the plan and where the planner sees the proposals.</p>
 <div class="table-wrap"><table>
-<tr><th>ERP</th><th>Sådan kobles det på</th><th>Køb</th></tr>
-<tr><td><a href="odoo/"><strong>Odoo</strong></a></td><td>Et Odoo-modul. Forslagene vises under Fremstilling.</td><td><a href="odoo/#koeb">Køb · 69 kr. / 9 €</a></td></tr>
-<tr><td><a href="business-central/"><strong>Business Central</strong></a></td><td>En udvidelse. Forslagene vises på planlæggerens rollecenter.</td><td><a href="business-central/#koeb">Køb · 69 kr. / 9 €</a></td></tr>
-<tr><td><a href="monitor/"><strong>Monitor ERP</strong></a></td><td>Serveren læser Monitors API. Forslagene vises på EOPS' planlæggerside.</td><td><a href="monitor/#koeb">Køb · 69 kr. / 9 €</a></td></tr>
+<tr><th>ERP</th><th>How it connects</th><th>Buy</th></tr>
+<tr><td><a href="odoo/"><strong>Odoo</strong></a></td><td>An Odoo module. The proposals appear under Manufacturing.</td><td><a href="odoo/#koeb">Buy · €9 / DKK 69</a></td></tr>
+<tr><td><a href="business-central/"><strong>Business Central</strong></a></td><td>An extension. The proposals appear on the planner's Role Center.</td><td><a href="business-central/#koeb">Buy · €9 / DKK 69</a></td></tr>
+<tr><td><a href="monitor/"><strong>Monitor ERP</strong></a></td><td>The server reads Monitor's API. The proposals appear on EOPS's planner page.</td><td><a href="monitor/#koeb">Buy · €9 / DKK 69</a></td></tr>
 </table></div>
 
-<h2>Sådan bruges det</h2>
+<h2>How it is used</h2>
 <ol>
-<li><strong>Hver hverdag</strong>, når morgendagens elpriser er offentliggjort, henter EOPS nye forslag.</li>
-<li><strong>Planlæggeren ser dem</strong> i sit ERP-system eller på EOPS' egen planlæggerside: hvilken ordre, fra hvornår, til hvornår, og hvad det sparer i kroner og CO₂.</li>
-<li><strong>Accepter</strong> flytter ordren og genberegner den. <strong>Afvis</strong> bliver husket, så samme forslag ikke kommer igen.</li>
-<li><strong>Spørg Claude</strong>, hvis I vil: <em>"Hvad skal vi rykke i morgen?"</em>, <em>"Hvilke processer er tunge?"</em>, <em>"Hvornår er strømmen grøn?"</em>. Claude svarer ud fra jeres egen EOPS-server.</li>
+<li><strong>Every weekday</strong>, once tomorrow's power prices are published, EOPS fetches new proposals.</li>
+<li><strong>The planner sees them</strong> in the ERP system or on EOPS's own planner page: which order, moved from when to when, and what it saves in money and CO₂.</li>
+<li><strong>Accept</strong> moves the order and reschedules it. <strong>Reject</strong> is remembered, so the same proposal does not come back.</li>
+<li><strong>Ask Claude</strong> if you like: <em>"What should we move tomorrow?"</em>, <em>"Which processes are heavy?"</em>, <em>"When is the power green?"</em>. Claude answers from your own EOPS server.</li>
 </ol>
 
-<h2>Tre slags forslag</h2>
+<h2>Three kinds of proposals</h2>
 <div class="table-wrap"><table>
-<tr><th>Slags</th><th>Hvad</th><th>Hvornår det hjælper</th></tr>
-<tr><td><strong>Flyt</strong></td><td>Én ordre får en anden start</td><td>Der er ledige timer, der er billigere eller grønnere</td></tr>
-<tr><td><strong>Byt</strong></td><td>To ordrer på samme maskine bytter plads</td><td>Maskinen er fuldt booket, og en tung og en let proces står i den forkerte rækkefølge</td></tr>
-<tr><td><strong>Del</strong></td><td>En lang ordre deles, og resten køres senere</td><td>Maskinen er så tæt booket, at en hel ordre ikke kan flytte</td></tr>
+<tr><th>Kind</th><th>What</th><th>When it helps</th></tr>
+<tr><td><strong>Move</strong></td><td>One order gets a different start</td><td>There are free hours that are cheaper or greener</td></tr>
+<tr><td><strong>Swap</strong></td><td>Two orders on the same machine trade places</td><td>The machine is fully booked, and a heavy and a light process are in the wrong order</td></tr>
+<tr><td><strong>Split</strong></td><td>A long order is split, and the rest runs later</td><td>The machine is so tightly booked that a whole order cannot move</td></tr>
 </table></div>
-<p>Hvert forslag er tjekket på hele fabrikken: leveringer, lager, pallepladser, mandskab, holdbarhed, omstilling og mindste driftstid for ovne og ekstrudere holder. Der kommer intet nyt overarbejde, og frigivne ordrer ændres aldrig automatisk.</p>
+<p>Every proposal is checked against the whole factory: deliveries, stock, pallet spaces, staffing, shelf life, changeovers and minimum run times for ovens and extruders all hold. No new overtime is created, and released orders are never changed automatically.</p>
 
-<h2>Jeres egen, ikke vores</h2>
+<h2>Yours, not ours</h2>
 <ul>
-<li><strong>Købes én gang.</strong> Ingen abonnement. Licensen udløber ikke og tjekkes uden at kontakte os.</li>
-<li><strong>Kører hos jer.</strong> EOPS-serveren kører på jeres egen server eller i jeres egen sky. Data fra jeres ERP forlader ikke jeres miljø.</li>
-<li><strong>Lærer jeres fabrik.</strong> Med jeres Eloverblik-nøgle sammenligner serveren elmåleren med det, der faktisk blev kørt, og retter hver linjes forbrug over tid. Et skøn over kW pr. maskine er nok til at starte.</li>
-<li><strong>Spotpris eller fastpris.</strong> Nettariffens spidslast kl. 17–21 og CO₂ gør det værd at flytte, også på fastpris.</li>
+<li><strong>Bought once.</strong> No subscription. The licence never expires and is checked without contacting us.</li>
+<li><strong>Runs at your site.</strong> The EOPS server runs on your own server or in your own cloud. Data from your ERP does not leave your environment.</li>
+<li><strong>Learns your factory.</strong> With your Eloverblik key, the server compares the electricity meter with what was actually run and corrects each line's consumption over time. A rough estimate of kW per machine is enough to start.</li>
+<li><strong>Spot price or fixed price.</strong> The grid tariff's peak hours 17–21 and CO₂ make moving worthwhile, also on a fixed price.</li>
 </ul>
 
-<h2>Hvad det kan spare</h2>
-<p>Backtest på sidste års rigtige elpriser (24.11.2025–23.11.2026) på en eksempelfabrik med tre linjer. Forslagene er lavet ud fra prognosen og regnet med de priser, der faktisk kom:</p>
+<h2>What it can save</h2>
+<p>Backtest on last year's real power prices (24 Nov 2025 – 23 Nov 2026) on a sample factory with three lines. The proposals were made from the forecast and costed with the prices that actually came:</p>
 <div class="nums">
-<div><b>3,8 %</b><span class="small">sparet med flytteforslag i planlæggerens egen plan. Ingen uge blev dyrere.</span></div>
-<div><b>22,8 %</b><span class="small">sparet, hvis motoren lægger hele planen.</span></div>
-<div><b>−19 %</b><span class="small">fragt, når råvarerne planlægges med, fordi planen kan vente på skibet.</span></div>
+<div><b>3.8%</b><span class="small">saved with move proposals in the planner's own plan. No week became more expensive.</span></div>
+<div><b>22.8%</b><span class="small">saved if the engine lays out the whole plan.</span></div>
+<div><b>−19%</b><span class="small">freight when raw materials are planned too, because the plan can wait for the ship.</span></div>
 </div>
-<p class="small">Tallene er fra en opdigtet eksempelfabrik. En rigtig fabrik får sine egne tal fra sine egne data.</p>
+<p class="small">The figures come from a made-up sample factory. A real factory gets its own figures from its own data.</p>
 
 <h2>Status</h2>
-<p>EOPS kan købes til alle tre for 69 kr. eller 9 € inkl. moms, én gang. Odoo-modulet er installeret og prøvet i Odoo 18. Business Central-udvidelsen er testet mod Microsofts regler for AppSource, men endnu ikke installeret hos en kunde. Monitor-connectoren er testet mod en falsk Monitor, ikke mod et rigtigt endnu.</p>
+<p>EOPS can be bought for all three for €9 or DKK 69 incl. VAT, once. The Odoo module is installed and tried in Odoo 18. The Business Central extension is tested against Microsoft's rules for AppSource but not yet installed at a customer. The Monitor connector is tested against a fake Monitor, not yet against a real one.</p>
 <p><a class="button" href="odoo/#koeb">Odoo</a> &nbsp; <a class="button" href="business-central/#koeb">Business Central</a> &nbsp; <a class="button" href="monitor/#koeb">Monitor ERP</a></p>
-
 </div>
   <footer>
     <p class="hand big">Johan Schnor</p>
