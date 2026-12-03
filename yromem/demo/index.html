@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>yromem demo: three chats, one memory</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
+<meta name="description" content="See yromem at work: what Claude remembers across three chats from September to December, with the real tool output.">
+<style>/* Same design as johanschnor.github.io: white, black text, grey body, bold uppercase headings, thin lines. */
+:root{--background:#fff;--foreground:#0a0a0a;--muted-foreground:#737373;--border:#e5e5e5;--soft:#f5f5f5}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--background);color:var(--foreground);font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:56rem;min-height:100vh;margin:0 auto;padding:4rem 1.5rem}
+@media (min-width:640px){main{padding:6rem 3rem}}
+.content{max-width:44rem}
+a{color:inherit;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--border)}
+a:hover,a:focus-visible{text-decoration-color:currentColor}
+.back{display:inline-block;font-size:.875rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;text-decoration:none;margin-bottom:3rem}
+.back:hover{text-decoration:underline}
+.mark{display:flex;align-items:center;gap:.75rem;margin-bottom:1rem}
+.mark img{width:36px;height:36px;border-radius:8px}
+.logo{display:block;width:110px;height:auto;margin-bottom:1.5rem}
+h1{font-size:1.875rem;line-height:2.25rem;font-weight:700;text-transform:uppercase;letter-spacing:-.01em}
+h1 a{text-decoration:none}
+.content>h1{margin-bottom:.75rem}
+h2{font-size:1rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;margin:3rem 0 .75rem}
+h3{font-size:1rem;font-weight:700;margin:2rem 0 .5rem}
+p,li,td{color:var(--muted-foreground)}
+strong,b,th{color:var(--foreground)}
+p+p{margin-top:.75rem}
+ul,ol{padding-left:1.25rem;margin:.75rem 0}
+li{margin:.35rem 0}
+nav.sub{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;font-size:.875rem;margin:1rem 0 2.5rem;padding-bottom:1.25rem;border-bottom:1px solid var(--border)}
+.button{display:inline-block;margin:1.25rem 0 .5rem;padding:.7rem 1.25rem;background:var(--foreground);color:var(--background);font-size:.875rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;text-decoration:none}
+.button:hover{opacity:.85;text-decoration:none}
+code{font-family:ui-monospace,Menlo,monospace;font-size:.875em;background:var(--soft);padding:.1em .35em;overflow-wrap:anywhere;color:var(--foreground)}
+pre{background:var(--soft);border:1px solid var(--border);padding:.75rem 1rem;overflow-x:auto;margin:.75rem 0}
+pre code{background:none;padding:0}
+img:not(.logo):not(.mark img){max-width:100%;height:auto;border:1px solid var(--border);display:block;margin:1.5rem 0}
+hr{border:0;border-top:1px solid var(--border);margin:3rem 0}
+.table-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.9rem;margin:.75rem 0}
+th,td{text-align:left;padding:.5rem .75rem .5rem 0;border-bottom:1px solid var(--border);vertical-align:top}
+.small,.legal{font-size:.875rem;color:var(--muted-foreground)}
+.legal{margin-top:3rem}
+footer{margin-top:7rem;padding-top:1.25rem;border-top:1px solid var(--border)}
+footer p{color:var(--foreground)}
+.hand{font-weight:600}
+.hand.big{font-size:1.5rem;line-height:2rem}
+.hand.small{font-size:1rem;line-height:1.5rem;font-weight:400;color:var(--muted-foreground)}
+footer nav{margin-top:1rem;display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;font-size:.875rem}
+footer nav a{text-decoration:none}
+footer nav a:hover{text-decoration:underline}</style>
+<style>
+.chat{border:1px solid var(--border);margin:1rem 0 2rem}
+.chat-h{display:flex;justify-content:space-between;gap:1rem;padding:.6rem 1rem;border-bottom:1px solid var(--border);font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.chat-h span:last-child{color:var(--muted-foreground);font-weight:400;text-transform:none;letter-spacing:0}
+.msg{padding:.8rem 1rem;border-bottom:1px solid var(--border)}
+.msg:last-child{border-bottom:0}
+.who{display:block;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--foreground);margin-bottom:.25rem}
+.msg p{margin:0}
+.msg.you{background:var(--soft)}
+.tool{margin:.5rem 0 0;font-size:.78rem;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
+.tool-label{display:block;margin-top:.6rem;font-size:.75rem;color:var(--muted-foreground)}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1rem 0}
+.compare>div{border:1px solid var(--border);padding:1rem}
+.compare h3{margin:0 0 .5rem;font-size:.85rem;text-transform:uppercase;letter-spacing:.08em}
+@media (max-width:640px){.compare{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="../">← yromem</a>
+<div class="content">
+<div class="mark"><img src="../icon.png" alt="" width="36" height="36"><h1>yromem demo</h1></div>
+<nav class="sub"><a href="../">yromem</a><a href="./">Demo</a><a href="../why/">Why a timeline</a><a href="https://buy.stripe.com/28E6oG0Cu3lb8AXf3bgjC08">Buy · €1</a></nav>
+
+<p><strong>Three chats, three months apart, one memory.</strong> Maria runs a small bakery. She talks to Claude in September, November and December. Here is what Claude knows each time.</p>
+<p class="small">Maria and her bakery are made up. The chat messages are written for the demo. The grey tool boxes are real output from yromem 1.0.0, run with these three months of memories. Only the one-line result header above each search is left out.</p>
+
+<h2>September: Maria tells Claude about her business</h2>
+<div class="chat"><div class="chat-h"><span>Chat 1</span><span>15 Sep 2026</span></div>
+<div class="msg you"><span class="who">Maria</span><p>I run Brødhuset, a bakery in Aarhus with two employees. Our sourdough is 45 kr. Keep answers short and with numbers, please. We're also testing a second oven so we can bake for a café in Risskov.</p></div>
+<div class="msg"><span class="who">Claude</span><p>Got it. I've saved your bakery, the 45 kr sourdough price, your answer style and the oven test.</p>
+<span class="tool-label">Behind the scenes: four <code>memory_remember</code> calls, one fact per call, each with a date.</span></div>
+</div>
+
+<h2>November: the price changes</h2>
+<div class="chat"><div class="chat-h"><span>Chat 2</span><span>3 Nov 2026</span></div>
+<div class="msg you"><span class="who">Maria</span><p>Flour went up, so sourdough is 52 kr from 1 November. And we signed a weekly deal with Café Kanal in Risskov on 20 October. I need to hire a weekend baker before Christmas.</p></div>
+<div class="msg"><span class="who">Claude</span><p>Updated. The 45 kr price is closed on 1 November and 52 kr takes over, so the old price stays in the history. I've added the Café Kanal deal and the hiring task.</p>
+<span class="tool-label">Behind the scenes: <code>memory_remember</code> with <code>supersedes</code> closes the old price instead of overwriting it.</span></div>
+</div>
+<p>Maria also talks to Claude on 28 November about Christmas orders. That chat is saved as an event and a short summary.</p>
+
+<h2>December: a new chat, and Claude already knows</h2>
+<div class="chat"><div class="chat-h"><span>Chat 4</span><span>3 Dec 2026</span></div>
+<div class="msg you"><span class="who">Maria</span><p>Morning. Anything I should not forget this week?</p></div>
+<div class="msg"><span class="who">Claude</span><p>Two things: you still need a weekend baker before Christmas, and pre-orders are running (40 on the first day). You decided to keep the kringle price until January.</p>
+<span class="tool-label">Tool call: <code>memory_brief()</code></span><pre class="tool"><code>yromem · now 2026-12-03 08:15 (Thu) · 9 memories: 4 current state, 8 active, 0 archived in digests, 1 historical
+Last session: 2026-11-28 16:40 (5 d ago)
+## Current state (valid now)
+- [m_mu2dszk05f4c69] fact ★5 · since 2026-09-15 · maria.business: Maria runs a small bakery, Brødhuset, in Aarhus with two employees
+- [m_mw0fgb402abede] task ★4 · since 2026-11-03 · Hire a weekend baker before Christmas
+- [m_mu2dszk087dde6] preference ★4 · since 2026-09-15 · maria.answer_style: Maria prefers short answers with numbers, no long explanations
+- [m_mw0fgb4033c1d3] fact ★3 · since 2026-11-01 · brodhuset.sourdough_price: Sourdough loaf price at Brødhuset is 52 kr after flour prices rose
+## Timeline, last 14 days (newest first)
+- 2026-11-28 16:40 • episode [m_mx0ktl6o452bf6] Discussed whether to raise the kringle price before Christmas; Maria decided to wait until January
+- 2026-11-28 08:00 • event [m_mx0ktl6o9eb600] Christmas pre-orders opened: 40 orders on the first day, mostly sourdough and kringle</code></pre></div>
+<div class="msg you"><span class="who">Maria</span><p>What did the sourdough cost back in October?</p></div>
+<div class="msg"><span class="who">Claude</span><p>45 kr. It went up to 52 kr on 1 November.</p>
+<span class="tool-label">Tool call: <code>memory_recall({ query: &quot;sourdough price&quot;, as_of: &quot;2026-10-01&quot; })</code></span><pre class="tool"><code>[m_mu2dszk0acf231] fact ★3 · valid 2026-09-15→2026-11-01 ⟂ superseded by m_mw0fgb4033c1d3 · recorded 2026-09-15
+  Sourdough loaf price at Brødhuset is 45 kr
+  subject: brodhuset.sourdough_price · entities: Brødhuset</code></pre></div>
+<div class="msg you"><span class="who">Maria</span><p>And how has that price changed over time?</p></div>
+<div class="msg"><span class="who">Claude</span><p>45 kr from 15 September, replaced by 52 kr on 1 November.</p>
+<span class="tool-label">Tool call: <code>memory_timeline({ query: &quot;sourdough price&quot; })</code></span><pre class="tool"><code>- 2026-09-15 10:00 + fact [m_mu2dszk0acf231] brodhuset.sourdough_price: Sourdough loaf price at Brødhuset is 45 kr
+- 2026-11-01 − fact [m_mu2dszk0acf231] (superseded by m_mw0fgb4033c1d3) brodhuset.sourdough_price: Sourdough loaf price at Brødhuset is 45 kr
+- 2026-11-01 + fact [m_mw0fgb4033c1d3] brodhuset.sourdough_price: Sourdough loaf price at Brødhuset is 52 kr after flour prices rose
+- 2026-11-28 08:00 • event [m_mx0ktl6o9eb600] Christmas pre-orders opened: 40 orders on the first day, mostly sourdough and kringle
+- 2026-11-28 16:40 • episode [m_mx0ktl6o452bf6] Discussed whether to raise the kringle price before Christmas; Maria decided to wait until January</code></pre></div>
+</div>
+
+<h2>The same December chat without yromem</h2>
+<div class="compare">
+<div><h3>Without yromem</h3><p>Claude starts from zero. Maria has to explain the bakery again. Claude does not know about the weekend baker or the pre-orders, and cannot say what the price was in October unless Maria remembers it herself.</p></div>
+<div><h3>With yromem</h3><p>Claude opens with a short brief: today's date, what is true now, open tasks and what happened in the last two weeks. Past prices and decisions are there with their dates.</p></div>
+</div>
+
+<h2>What you saw</h2>
+<ul>
+<li><strong>The brief</strong> at the start of every chat, kept to a token budget so it never fills the conversation.</li>
+<li><strong>Nothing is overwritten.</strong> The old price is closed on 1 November and stays in the timeline.</li>
+<li><strong>"As of" questions</strong>: Claude can look at memory as it was on any date.</li>
+<li><strong>Everything is local.</strong> The memories in the boxes live encrypted in one file on Maria's computer.</li>
+</ul>
+<p><a class="button" href="https://buy.stripe.com/28E6oG0Cu3lb8AXf3bgjC08">Buy yromem · €1</a> <a class="button" href="../">How to install</a></p>
+</div>
+  <footer>
+    <p class="hand big">Johan Schnor</p>
+    <p class="hand small">Building to understand global business systems.</p>
+    <nav>
+      <a href="mailto:contact.offlist@gmail.com">Mail</a>
+      <a href="https://www.linkedin.com/in/johanschnor/" target="_blank" rel="noreferrer">LinkedIn</a>
+      <a href="https://github.com/johanschnor" target="_blank" rel="noreferrer">GitHub</a>
+      <a href="https://mcprush.com/johanschnor" target="_blank" rel="noreferrer">MCP</a>
+    </nav>
+  </footer>
+</main>
+</body>
+</html>

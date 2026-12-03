@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why an AI memory needs a timeline · yromem</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
+<meta name="description" content="A memory that only stores facts goes stale and contradicts itself. Why yromem gives Claude two clocks, closes old facts instead of overwriting them, and keeps everything local.">
+<style>/* Same design as johanschnor.github.io: white, black text, grey body, bold uppercase headings, thin lines. */
+:root{--background:#fff;--foreground:#0a0a0a;--muted-foreground:#737373;--border:#e5e5e5;--soft:#f5f5f5}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--background);color:var(--foreground);font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:56rem;min-height:100vh;margin:0 auto;padding:4rem 1.5rem}
+@media (min-width:640px){main{padding:6rem 3rem}}
+.content{max-width:44rem}
+a{color:inherit;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--border)}
+a:hover,a:focus-visible{text-decoration-color:currentColor}
+.back{display:inline-block;font-size:.875rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;text-decoration:none;margin-bottom:3rem}
+.back:hover{text-decoration:underline}
+.mark{display:flex;align-items:center;gap:.75rem;margin-bottom:1rem}
+.mark img{width:36px;height:36px;border-radius:8px}
+.logo{display:block;width:110px;height:auto;margin-bottom:1.5rem}
+h1{font-size:1.875rem;line-height:2.25rem;font-weight:700;text-transform:uppercase;letter-spacing:-.01em}
+h1 a{text-decoration:none}
+.content>h1{margin-bottom:.75rem}
+h2{font-size:1rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;margin:3rem 0 .75rem}
+h3{font-size:1rem;font-weight:700;margin:2rem 0 .5rem}
+p,li,td{color:var(--muted-foreground)}
+strong,b,th{color:var(--foreground)}
+p+p{margin-top:.75rem}
+ul,ol{padding-left:1.25rem;margin:.75rem 0}
+li{margin:.35rem 0}
+nav.sub{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;font-size:.875rem;margin:1rem 0 2.5rem;padding-bottom:1.25rem;border-bottom:1px solid var(--border)}
+.button{display:inline-block;margin:1.25rem 0 .5rem;padding:.7rem 1.25rem;background:var(--foreground);color:var(--background);font-size:.875rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;text-decoration:none}
+.button:hover{opacity:.85;text-decoration:none}
+code{font-family:ui-monospace,Menlo,monospace;font-size:.875em;background:var(--soft);padding:.1em .35em;overflow-wrap:anywhere;color:var(--foreground)}
+pre{background:var(--soft);border:1px solid var(--border);padding:.75rem 1rem;overflow-x:auto;margin:.75rem 0}
+pre code{background:none;padding:0}
+img:not(.logo):not(.mark img){max-width:100%;height:auto;border:1px solid var(--border);display:block;margin:1.5rem 0}
+hr{border:0;border-top:1px solid var(--border);margin:3rem 0}
+.table-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.9rem;margin:.75rem 0}
+th,td{text-align:left;padding:.5rem .75rem .5rem 0;border-bottom:1px solid var(--border);vertical-align:top}
+.small,.legal{font-size:.875rem;color:var(--muted-foreground)}
+.legal{margin-top:3rem}
+footer{margin-top:7rem;padding-top:1.25rem;border-top:1px solid var(--border)}
+footer p{color:var(--foreground)}
+.hand{font-weight:600}
+.hand.big{font-size:1.5rem;line-height:2rem}
+.hand.small{font-size:1rem;line-height:1.5rem;font-weight:400;color:var(--muted-foreground)}
+footer nav{margin-top:1rem;display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;font-size:.875rem}
+footer nav a{text-decoration:none}
+footer nav a:hover{text-decoration:underline}</style>
+</head>
+<body>
+<main>
+<a class="back" href="../">← yromem</a>
+<div class="content">
+<div class="mark"><img src="../icon.png" alt="" width="36" height="36"><h1>Why an AI memory needs a timeline</h1></div>
+<nav class="sub"><a href="../">yromem</a><a href="../demo/">Demo</a><a href="./">Why a timeline</a><a href="https://buy.stripe.com/28E6oG0Cu3lb8AXf3bgjC08">Buy · €1</a></nav>
+<p class="small">Johan Schnor · December 2026</p>
+
+<p><strong>The simplest memory for an assistant is a list of facts.</strong> "Maria's sourdough costs 45 kr." "Maria works with two employees." It works for a week. Then the price changes, an employee leaves, a plan is cancelled, and the list starts to lie.</p>
+<p>A list of facts has no idea <em>when</em> anything was true. So it can only do two things when the world changes: keep both facts and contradict itself, or overwrite the old one and forget that it ever was. Neither is how people remember. You know the price is 52 kr now, and you also know it was 45 kr in October, and roughly when it changed.</p>
+<p>yromem is a memory for Claude built around that idea: every memory has a place on a timeline.</p>
+
+<h2>Two clocks</h2>
+<p>Every memory in yromem carries two kinds of time.</p>
+<ul>
+<li><strong>When it was true.</strong> The sourdough was 45 kr from 15 September to 1 November. This is the clock of the world.</li>
+<li><strong>When Claude learned it.</strong> Maria told Claude about the new price on 3 November, two days after it changed. This is the clock of the memory itself.</li>
+</ul>
+<p>Databases call this <em>bitemporal</em> data, and accountants have worked this way for centuries: you never erase a ledger line, you post a correction with its own date. Keeping both clocks lets Claude answer three different questions that a flat list mixes up:</p>
+<div class="table-wrap"><table>
+<tr><th>Question</th><th>What yromem looks at</th></tr>
+<tr><td>What is true now?</td><td>Memories that are still open today.</td></tr>
+<tr><td>What was true in October?</td><td>Memories that were open on that date, even if they have since been closed.</td></tr>
+<tr><td>What did I believe in October?</td><td>Only what had been recorded by then, before later corrections.</td></tr>
+</table></div>
+
+<h2>Close, don't overwrite</h2>
+<p>When something changes, yromem does not delete or edit the old memory. It closes it with an end date and points to what replaced it. A fact can also end without a replacement ("the oven test is over"), or be retracted if it was simply wrong. Retracted facts disappear from answers about the past too, but the fact that they were once believed is still in the record.</p>
+<p>When Claude stores something on a topic that already has an open fact, yromem flags the conflict, so Claude has to decide: is this an update, or are both true? That one rule removes most of the contradictions a growing memory collects.</p>
+
+<h2>Grow without filling the chat</h2>
+<p>A memory that grows for a year cannot be pasted into every chat. yromem handles this in two ways.</p>
+<ul>
+<li><strong>A brief with a budget.</strong> At the start of a chat Claude gets the date, what is true now, open tasks and the last two weeks, cut to a fixed size. Everything else is fetched only when a question needs it.</li>
+<li><strong>Digests.</strong> Old events are condensed into a summary per month, written by Claude. The originals are archived, not deleted, and can be expanded again. The timeline keeps its shape; it just gets coarser further back, like your own memory.</li>
+</ul>
+
+<h2>Local, compressed and encrypted</h2>
+<p>A long-term memory is the most personal data an assistant can hold: who you are, what you decided and when. yromem keeps it in one file on your own computer. Each memory is compressed, then encrypted with a key that lives in your Mac's Keychain. Search words are stored only as keyed hashes, so the file does not contain readable text. Every change goes into a hash chain, so a date or a memory that is altered afterwards is detected.</p>
+<p>The trade-off is honest: if you lose the key, the memory is gone. That is why the guide asks you to back it up first.</p>
+
+<h2>What it does not do</h2>
+<ul>
+<li><strong>Search by meaning.</strong> yromem matches words and names, including word endings, but not synonyms. Ask about "car" and it will not find "Tesla" unless the word "car" was saved too. Meaning-based search would need an embedding model, and embeddings leak information about the text, so they would also have to be encrypted.</li>
+<li><strong>Sync.</strong> One user, one computer.</li>
+<li><strong>Decide for itself what matters.</strong> Claude chooses what to save, following instructions that come with the extension. You can always ask it to remember, change or forget something.</li>
+</ul>
+
+<h2>Try it</h2>
+<p>The <a href="../demo/">demo</a> shows three chats from September to December with the real tool output. yromem costs €1, once, and runs in Claude Desktop.</p>
+<p><a class="button" href="https://buy.stripe.com/28E6oG0Cu3lb8AXf3bgjC08">Buy yromem · €1</a> <a class="button" href="../demo/">See the demo</a></p>
+</div>
+  <footer>
+    <p class="hand big">Johan Schnor</p>
+    <p class="hand small">Building to understand global business systems.</p>
+    <nav>
+      <a href="mailto:contact.offlist@gmail.com">Mail</a>
+      <a href="https://www.linkedin.com/in/johanschnor/" target="_blank" rel="noreferrer">LinkedIn</a>
+      <a href="https://github.com/johanschnor" target="_blank" rel="noreferrer">GitHub</a>
+      <a href="https://mcprush.com/johanschnor" target="_blank" rel="noreferrer">MCP</a>
+    </nav>
+  </footer>
+</main>
+</body>
+</html>
