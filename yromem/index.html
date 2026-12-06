@@ -59,13 +59,13 @@ footer nav a:hover{text-decoration:underline}</style>
 <a class="back" href="https://johanschnor.github.io/">← Projects</a>
 <div class="content">
 <div class="mark"><img src="icon.png" alt="" width="36" height="36"><h1>yromem</h1></div>
-<nav class="sub"><a href="demo/">Demo</a><a href="why/">Why a timeline</a><a href="#get-started">Get started</a><a href="#the-key">Back up the key</a><a href="#sync">Several computers</a><a href="#how-it-works">How it works</a><a href="#troubleshooting">Troubleshooting</a></nav>
+<nav class="sub"><a href="demo/">Demo</a><a href="why/">Why a timeline</a><a href="#get-started">Get started</a><a href="#the-key">Back up the key</a><a href="#sync">Several computers</a><a href="#team">Team</a><a href="#how-it-works">How it works</a><a href="#troubleshooting">Troubleshooting</a></nav>
 
 <p><strong>A long-term memory for Claude, with a timeline.</strong> yromem is an extension for Claude Desktop. Claude remembers what you tell it across chats. When something changes, the old version is closed instead of overwritten, so Claude knows both what is true now and what was true before.</p>
 <p>Everything stays on your own computer: compressed, encrypted with your own key and timestamped. Nothing is sent to OFFLIST. If you use more than one computer, yromem can sync through your own iCloud Drive or Dropbox folder, and only encrypted files go there.</p>
 
-<p><strong>Price: €1, once.</strong> No subscription.</p>
-<a class="button" href="https://buy.stripe.com/28E6oG0Cu3lb8AXf3bgjC08">Buy for €1</a> <a class="button" href="demo/">See the demo</a>
+<p><strong>Price: €1, once.</strong> No subscription. <strong>yromem Team: €5, once, for the whole team.</strong></p>
+<a class="button" href="https://buy.stripe.com/28E6oG0Cu3lb8AXf3bgjC08">Buy for €1</a> <a class="button" href="#team">Team: €5</a> <a class="button" href="demo/">See the demo</a>
 
 <h2 id="get-started">Get started</h2>
 <p>You need Claude Desktop on Mac, Windows or Linux and Node.js 22.13 or newer.</p>
@@ -93,6 +93,26 @@ footer nav a:hover{text-decoration:underline}</style>
 <p>The code is shown only in your browser and never passes through Claude. The sync folder only holds the key encrypted with that code, and the file is deleted as soon as it has been used. Camera scanning works in Chrome and Edge. In Safari, type the code, or scan it with your phone and copy it over.</p>
 <p>Memories sync when a chat starts, after every change and every 5 minutes. If two computers change the same memory, both end up with the same result. Ask Claude for <em>"memory status"</em> to see the sync state.</p>
 
+<h2 id="team">yromem Team</h2>
+<p>yromem Team gives Claude a shared team memory next to everyone's personal one. Client facts, decisions, agreements and project status go to the team. Personal preferences and notes stay personal.</p>
+<ul>
+<li><strong>Every team memory shows who added it.</strong> Claude can answer <em>"What did we agree with Novo, and when did it change?"</em> and tell you who wrote it.</li>
+<li><strong>No server.</strong> Your team shares a folder in Dropbox, OneDrive or iCloud Drive. Only encrypted files go there, so neither the cloud service nor OFFLIST can read anything. There is no data processing agreement to sign with us, because we never see the data.</li>
+<li><strong>Invite with a QR code.</strong> No keys to copy.</li>
+<li><strong>When someone leaves,</strong> Claude makes a new team key. The person who left cannot read anything new.</li>
+</ul>
+<p><strong>Price: €5, once, for the whole team.</strong> One licence key for everyone in the team. It includes the personal memory.</p>
+<a class="button" href="https://buy.stripe.com/14AcN4dpg8FvbN95sBgjC09">Buy yromem Team for €5</a>
+<h3>Get your team started</h3>
+<ol>
+<li><strong>Share a folder.</strong> Create a folder your team shares, e.g. <code>yromem-team</code> in Dropbox, OneDrive or iCloud Drive.</li>
+<li><strong>Install on each computer.</strong> Install yromem as above with the team licence key. Pick the shared folder as <strong>Team folder</strong> and type your name in <strong>Your name in the team</strong>.</li>
+<li><strong>Invite.</strong> The first person asks Claude: <em>"Invite a new teammate to the team memory."</em> A page opens with a QR code.</li>
+<li><strong>Join.</strong> The new teammate asks their Claude: <em>"Join the team memory"</em> and scans the code. Make one code per person.</li>
+</ol>
+<p>When someone leaves: ask Claude to <em>"rotate the team key"</em>, remove the person from the shared folder, and invite the others again. They get the whole history back. Anything the person who left had already seen cannot be taken back by any encryption.</p>
+<p>Everyone in the team can read all team memories. There are no permissions per person inside a team. Ask Claude for <em>"team status"</em> to see the team folder, the key generation and the number of computers.</p>
+
 <h2 id="how-it-works">How it works</h2>
 <div class="table-wrap"><table>
 <tr><th>Part</th><th>What it does</th></tr>
@@ -115,10 +135,13 @@ footer nav a:hover{text-decoration:underline}</style>
 <tr><td>master key does not match this database</td><td>The key in your Keychain does not match the database. Use the key you backed up.</td></tr>
 <tr><td>This computer is not paired with the sync folder yet</td><td>Pair it as described under <a href="#sync">several computers</a>.</td></tr>
 <tr><td>No pairing found in the sync folder yet</td><td>Wait a moment until iCloud or Dropbox has synced the folder, then try the code again.</td></tr>
+<tr><td>Team memory needs a yromem team licence</td><td>Paste the team licence key from the purchase of yromem Team in Settings → Extensions → yromem. The personal memory keeps working meanwhile.</td></tr>
+<tr><td>This computer has not joined the team yet</td><td>Ask a teammate to invite you, then ask Claude to join the team memory.</td></tr>
+<tr><td>The team key was changed</td><td>Someone left the team and a new key was made. Ask a teammate for a new invite and join again.</td></tr>
 <tr><td>This computer already has … memories of its own</td><td>Only a computer that has not stored anything yet can join. Show the code on the computer with the memory you want to keep. Write to us if you need to merge two memories.</td></tr>
 </table></div>
 
-<p class="legal">Personal licence: the file must not be shared. Questions: <a href="mailto:contact.offlist@gmail.com">contact.offlist@gmail.com</a></p>
+<p class="legal">Personal licence: the file must not be shared. Team licence: may be used by everyone in one team. Questions: <a href="mailto:contact.offlist@gmail.com">contact.offlist@gmail.com</a></p>
 </div>
   <footer>
     <p class="hand big">Johan Schnor</p>
