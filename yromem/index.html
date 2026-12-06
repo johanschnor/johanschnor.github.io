@@ -59,10 +59,10 @@ footer nav a:hover{text-decoration:underline}</style>
 <a class="back" href="https://johanschnor.github.io/">← Projects</a>
 <div class="content">
 <div class="mark"><img src="icon.png" alt="" width="36" height="36"><h1>yromem</h1></div>
-<nav class="sub"><a href="demo/">Demo</a><a href="why/">Why a timeline</a><a href="#get-started">Get started</a><a href="#the-key">Back up the key</a><a href="#how-it-works">How it works</a><a href="#troubleshooting">Troubleshooting</a></nav>
+<nav class="sub"><a href="demo/">Demo</a><a href="why/">Why a timeline</a><a href="#get-started">Get started</a><a href="#the-key">Back up the key</a><a href="#sync">Several computers</a><a href="#how-it-works">How it works</a><a href="#troubleshooting">Troubleshooting</a></nav>
 
 <p><strong>A long-term memory for Claude, with a timeline.</strong> yromem is an extension for Claude Desktop. Claude remembers what you tell it across chats. When something changes, the old version is closed instead of overwritten, so Claude knows both what is true now and what was true before.</p>
-<p>Everything stays on your own computer: compressed, encrypted with your own key and timestamped. Nothing is sent to OFFLIST.</p>
+<p>Everything stays on your own computer: compressed, encrypted with your own key and timestamped. Nothing is sent to OFFLIST. If you use more than one computer, yromem can sync through your own iCloud Drive or Dropbox folder, and only encrypted files go there.</p>
 
 <p><strong>Price: €1, once.</strong> No subscription.</p>
 <a class="button" href="https://buy.stripe.com/28E6oG0Cu3lb8AXf3bgjC08">Buy for €1</a> <a class="button" href="demo/">See the demo</a>
@@ -73,7 +73,7 @@ footer nav a:hover{text-decoration:underline}</style>
 <li><strong>Check Node.js.</strong> Type <code>node -v</code> in a terminal. If it shows less than v22.13, get the latest LTS from <a href="https://nodejs.org">nodejs.org</a>.</li>
 <li><strong>Buy.</strong> Right after payment you get the file <code>yromem-….mcpb</code> and a personal licence key (starts with <code>OFL1.</code>). Both also come by email.</li>
 <li><strong>Install.</strong> Double-click the file. Claude Desktop opens the extension. If it does not, go to <strong>Settings → Extensions → Advanced settings → Install extension</strong>.</li>
-<li><strong>Paste the licence key</strong> into the field <strong>Licence key</strong>. The folder can stay empty (then <code>~/.yromem</code> is used). Click <strong>Install</strong>.</li>
+<li><strong>Paste the licence key</strong> into the field <strong>Licence key</strong>. The other fields can stay empty: <strong>Memory folder</strong> then uses <code>~/.yromem</code>, and <strong>Sync folder</strong> is only for <a href="#sync">several computers</a>. Click <strong>Install</strong>.</li>
 <li><strong>Use it.</strong> Start a new chat and tell Claude something about yourself. In a later chat, ask <em>"What do you remember about me?"</em></li>
 </ol>
 <p>When the extension is on, Claude reads a short brief at the start of every chat. Turn it off in the connector menu, and nothing is read or saved.</p>
@@ -82,6 +82,16 @@ footer nav a:hover{text-decoration:underline}</style>
 <p>The first time yromem runs, it creates a 256-bit encryption key. On Mac it is stored in your Keychain, on Windows and Linux in <code>~/.yromem/master.key</code>. <strong>Without the key the memory cannot be read, and nobody can recover it.</strong> Save it in your password manager:</p>
 <pre><code>security find-generic-password -s yromem -a master-key -w</code></pre>
 <p>If you change computers, copy the folder <code>~/.yromem</code> and use the same key.</p>
+
+<h2 id="sync">Use it on several computers</h2>
+<p>From version 1.1.0, yromem can keep the same memory on several computers. It uses a folder that you already sync with iCloud Drive, Dropbox or OneDrive. There is no yromem server. Each computer only writes encrypted files to its own subfolder, so the cloud service cannot read anything and never makes conflict copies.</p>
+<ol>
+<li><strong>Pick a Sync folder on both computers.</strong> Create a folder, for example <code>yromem-sync</code> in iCloud Drive. On each computer, open <strong>Settings → Extensions → yromem</strong> and pick that folder as <strong>Sync folder</strong>.</li>
+<li><strong>On the computer that has your memory</strong>, ask Claude: <em>"Pair a new computer with yromem."</em> A page opens in your browser with a QR code and a one-time code. It is valid for 10 minutes.</li>
+<li><strong>On the new computer</strong>, ask Claude: <em>"Join my yromem memory."</em> A page opens. Click <strong>Scan with camera</strong> and hold it up to the QR code, or type the 16-character code. The memory arrives within seconds.</li>
+</ol>
+<p>The code is shown only in your browser and never passes through Claude. The sync folder only holds the key encrypted with that code, and the file is deleted as soon as it has been used. Camera scanning works in Chrome and Edge. In Safari, type the code, or scan it with your phone and copy it over.</p>
+<p>Memories sync when a chat starts, after every change and every 5 minutes. If two computers change the same memory, both end up with the same result. Ask Claude for <em>"memory status"</em> to see the sync state.</p>
 
 <h2 id="how-it-works">How it works</h2>
 <div class="table-wrap"><table>
@@ -103,6 +113,9 @@ footer nav a:hover{text-decoration:underline}</style>
 <tr><td>The licence key is for another product</td><td>You pasted the key for another OFFLIST extension. Use the key from the purchase of yromem.</td></tr>
 <tr><td>yromem needs Node.js 22.13 or newer</td><td>Install the latest LTS from nodejs.org and restart Claude Desktop.</td></tr>
 <tr><td>master key does not match this database</td><td>The key in your Keychain does not match the database. Use the key you backed up.</td></tr>
+<tr><td>This computer is not paired with the sync folder yet</td><td>Pair it as described under <a href="#sync">several computers</a>.</td></tr>
+<tr><td>No pairing found in the sync folder yet</td><td>Wait a moment until iCloud or Dropbox has synced the folder, then try the code again.</td></tr>
+<tr><td>This computer already has … memories of its own</td><td>Only a computer that has not stored anything yet can join. Show the code on the computer with the memory you want to keep. Write to us if you need to merge two memories.</td></tr>
 </table></div>
 
 <p class="legal">Personal licence: the file must not be shared. Questions: <a href="mailto:contact.offlist@gmail.com">contact.offlist@gmail.com</a></p>
