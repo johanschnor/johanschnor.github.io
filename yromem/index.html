@@ -59,7 +59,7 @@ footer nav a:hover{text-decoration:underline}</style>
 <a class="back" href="https://johanschnor.github.io/">← Projects</a>
 <div class="content">
 <div class="mark"><img src="icon.png" alt="" width="36" height="36"><h1>yromem</h1></div>
-<nav class="sub"><a href="demo/">Demo</a><a href="why/">Why a timeline</a><a href="#get-started">Get started</a><a href="#the-key">Back up the key</a><a href="#sync">Several computers</a><a href="#team">Team</a><a href="#how-it-works">How it works</a><a href="#troubleshooting">Troubleshooting</a></nav>
+<nav class="sub"><a href="demo/">Demo</a><a href="why/">Why a timeline</a><a href="#get-started">Get started</a><a href="#the-key">Back up the key</a><a href="#sync">Several computers</a><a href="#team">Team</a><a href="#codex-cursor">Codex &amp; Cursor</a><a href="#how-it-works">How it works</a><a href="#troubleshooting">Troubleshooting</a></nav>
 
 <p><strong>A long-term memory for Claude, with a timeline.</strong> yromem is an extension for Claude Desktop. Claude remembers what you tell it across chats. When something changes, the old version is closed instead of overwritten, so Claude knows both what is true now and what was true before.</p>
 <p>Everything stays on your own computer: compressed, encrypted with your own key and timestamped. Nothing is sent to OFFLIST. If you use more than one computer, yromem can sync through your own iCloud Drive or Dropbox folder, and only encrypted files go there.</p>
@@ -69,7 +69,7 @@ footer nav a:hover{text-decoration:underline}</style>
 <p><a href="https://mcprush.com/to/yromem-mcp?ref=badge"><img src="https://mcprush.com/badge/yromem-mcp/card.svg" alt="yromem MCP server on mcprush"></a></p>
 
 <h2 id="get-started">Get started</h2>
-<p>You need Claude Desktop on Mac, Windows or Linux and Node.js 22.13 or newer.</p>
+<p>You need Claude Desktop on Mac, Windows or Linux and Node.js 22.13 or newer. Using Codex or Cursor? See <a href="#codex-cursor">Codex, Cursor and other AI apps</a>.</p>
 <ol>
 <li><strong>Check Node.js.</strong> Type <code>node -v</code> in a terminal. If it shows less than v22.13, get the latest LTS from <a href="https://nodejs.org">nodejs.org</a>.</li>
 <li><strong>Buy.</strong> Right after payment you get the file <code>yromem-….mcpb</code> and a personal licence key (starts with <code>OFL1.</code>). Both also come by email.</li>
@@ -113,6 +113,20 @@ footer nav a:hover{text-decoration:underline}</style>
 </ol>
 <p>When someone leaves: ask Claude to <em>"rotate the team key"</em>, remove the person from the shared folder, and invite the others again. They get the whole history back. Anything the person who left had already seen cannot be taken back by any encryption.</p>
 <p>Everyone in the team can read all team memories. There are no permissions per person inside a team. Ask Claude for <em>"team status"</em> to see the team folder, the key generation and the number of computers.</p>
+
+<h2 id="codex-cursor">Codex, Cursor and other AI apps</h2>
+<p>yromem also works in OpenAI Codex and Cursor, with the same licence. On one computer, all your AI apps share one memory: what you tell Claude, Codex knows too. Team memory works across apps, so one teammate can use Claude and another Codex.</p>
+<ol>
+<li><strong>Unpack the file you bought</strong> (it is a zip file). In a terminal:
+<pre><code>mkdir -p ~/.yromem/app &amp;&amp; tar -xf ~/Downloads/yromem-1.3.0.mcpb -C ~/.yromem/app</code></pre>
+On Windows (PowerShell): <code>mkdir $HOME\.yromem\app; tar -xf $HOME\Downloads\yromem-1.3.0.mcpb -C $HOME\.yromem\app</code></li>
+<li><strong>Connect it.</strong> It asks for your licence key the first time:
+<pre><code>node ~/.yromem/app/src/cli.js setup codex
+node ~/.yromem/app/src/cli.js setup cursor</code></pre>
+For team memory, add <code>--team &lt;shared folder&gt; --name &lt;your name&gt;</code>. For your own computers, add <code>--sync &lt;folder&gt;</code>.</li>
+<li><strong>Restart the app.</strong> In Cursor, also paste the memory rules from <code>~/.yromem/cursor-rule.md</code> into <strong>Cursor Settings → Rules → User Rules</strong>, so Cursor reads the memory at the start of each chat. Codex gets the rules automatically.</li>
+</ol>
+<p>Setup only adds a marked yromem section to Codex's <code>~/.codex/config.toml</code> and <code>AGENTS.md</code>, or to Cursor's <code>~/.cursor/mcp.json</code>, and keeps a copy of the original file. <code>setup status</code> shows what is connected; <code>--remove</code> takes it out again. Invite and join work as in Claude: ask the AI to <em>"invite a new teammate"</em> or <em>"join the team memory"</em>.</p>
 
 <h2 id="how-it-works">How it works</h2>
 <div class="table-wrap"><table>
