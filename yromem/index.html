@@ -118,8 +118,8 @@ footer nav a:hover{text-decoration:underline}</style>
 <p>yromem also works in OpenAI Codex and Cursor, with the same licence. On one computer, all your AI apps share one memory: what you tell Claude, Codex knows too. Team memory works across apps, so one teammate can use Claude and another Codex.</p>
 <ol>
 <li><strong>Unpack the file you bought</strong> (it is a zip file). In a terminal:
-<pre><code>mkdir -p ~/.yromem/app &amp;&amp; tar -xf ~/Downloads/yromem-1.6.0.mcpb -C ~/.yromem/app</code></pre>
-On Windows (PowerShell): <code>mkdir $HOME\.yromem\app; tar -xf $HOME\Downloads\yromem-1.6.0.mcpb -C $HOME\.yromem\app</code></li>
+<pre><code>mkdir -p ~/.yromem/app &amp;&amp; tar -xf ~/Downloads/yromem-1.7.0.mcpb -C ~/.yromem/app</code></pre>
+On Windows (PowerShell): <code>mkdir $HOME\.yromem\app; tar -xf $HOME\Downloads\yromem-1.7.0.mcpb -C $HOME\.yromem\app</code></li>
 <li><strong>Connect it.</strong> It asks for your licence key the first time:
 <pre><code>node ~/.yromem/app/src/cli.js setup codex
 node ~/.yromem/app/src/cli.js setup cursor</code></pre>
@@ -127,6 +127,20 @@ For team memory, add <code>--team &lt;shared folder&gt; --name &lt;your name&gt;
 <li><strong>Restart the app.</strong> In Cursor, also paste the memory rules from <code>~/.yromem/cursor-rule.md</code> into <strong>Cursor Settings → Rules → User Rules</strong>, so Cursor reads the memory at the start of each chat. Codex gets the rules automatically.</li>
 </ol>
 <p>Setup only adds a marked yromem section to Codex's <code>~/.codex/config.toml</code> and <code>AGENTS.md</code>, or to Cursor's <code>~/.cursor/mcp.json</code>, and keeps a copy of the original file. <code>setup status</code> shows what is connected; <code>--remove</code> takes it out again. Invite and join work as in Claude: ask the AI to <em>"invite a new teammate"</em> or <em>"join the team memory"</em>.</p>
+
+<h3 id="reminders">Reminders</h3>
+<p>Tell your AI about a deadline, an appointment or a birthday, and it reminds you in good time. Every conversation starts with what is coming up:</p>
+<pre><code>- OVERDUE by 2 days: Call the accountant about the annual report
+- today: Meeting with the bank at 15:00
+- tomorrow: Ida's birthday (7 years) · every year
+- in 3 days: Send invoice 1042 to Novo
+- open for 6 weeks: Clear out the basement (still relevant?)</code></pre>
+<ul>
+<li><strong>Dates</strong> appear from 14 days before. Overdue tasks stay until they are done.</li>
+<li><strong>Birthdays and anniversaries</strong> come back every year, with the number of years.</li>
+<li><strong>Forgotten tasks</strong> that have been open for weeks are brought up, so they get done or closed.</li>
+<li>Your AI mentions the ones that matter when it fits, not the whole list. Team memory has its own reminders.</li>
+</ul>
 
 <h3 id="overview">See and correct your memory</h3>
 <p>Ask your AI to <em>"show me my memory"</em>. A page opens in your browser, served only by your own computer, where you can:</p>
