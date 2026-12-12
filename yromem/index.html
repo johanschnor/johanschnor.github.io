@@ -6,7 +6,7 @@
 <title>yromem</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
-<meta name="description" content="yromem: one memory across all your AI chats. Remembers what you talked about and uses it in every new chat. Local or your cloud folder, encrypted and compressed. €1, once.">
+<meta name="description" content="yromem: one memory across all your AI chats. Remembers what you talked about and uses it in every new chat. Local or your cloud folder, encrypted and compressed. Free and open source.">
 <style>/* Same design as johanschnor.github.io: white, black text, grey body, bold uppercase headings, thin lines. */
 :root{--background:#fff;--foreground:#0a0a0a;--muted-foreground:#737373;--border:#e5e5e5;--soft:#f5f5f5}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -69,17 +69,17 @@ footer nav a:hover{text-decoration:underline}</style>
 <li><strong>Codex and Cursor</strong>: share the same memory.</li>
 </ul>
 <p>Kept in a local folder on your computer, and if you like synced between your computers through your own cloud storage (iCloud Drive, Dropbox, OneDrive). Always encrypted and compressed: nothing is sent to OFFLIST, and no server can read it. When something changes, the old version is closed instead of overwritten, so Claude knows both what is true now and what was true before.</p>
-<p><strong>Price: €1, once.</strong> No subscription. <strong>yromem Team: €5, once, for the whole team.</strong></p>
-<a class="button" href="https://buy.stripe.com/28E6oG0Cu3lb8AXf3bgjC08">Buy for €1</a> <a class="button" href="#team">Team: €5</a> <a class="button" href="demo/">See the demo</a>
+<p><strong>Free and open source (MIT)</strong>, team memory included. No account, no licence key.</p>
+<a class="button" href="https://github.com/johanschnor/yromem/releases/latest/download/yromem.mcpb">Download yromem</a> <a class="button" href="https://github.com/johanschnor/yromem">Source on GitHub</a> <a class="button" href="demo/">See the demo</a>
 <p><a href="https://mcprush.com/to/yromem-mcp?ref=badge"><img src="https://mcprush.com/badge/yromem-mcp/card.svg" alt="yromem MCP server on mcprush"></a></p>
 
 <h2 id="get-started">Get started</h2>
 <p>You need Claude Desktop on Mac, Windows or Linux and Node.js 22.13 or newer. Using Codex or Cursor? See <a href="#codex-cursor">Codex, Cursor and other AI apps</a>.</p>
 <ol>
 <li><strong>Check Node.js.</strong> Type <code>node -v</code> in a terminal. If it shows less than v22.13, get the latest LTS from <a href="https://nodejs.org">nodejs.org</a>.</li>
-<li><strong>Buy.</strong> Right after payment you get the file <code>yromem-….mcpb</code> and a personal licence key (starts with <code>OFL1.</code>). Both also come by email.</li>
+<li><strong>Download</strong> <a href="https://github.com/johanschnor/yromem/releases/latest/download/yromem.mcpb"><code>yromem.mcpb</code></a>.</li>
 <li><strong>Install.</strong> Double-click the file. Claude Desktop opens the extension. If it does not, go to <strong>Settings → Extensions → Advanced settings → Install extension</strong>.</li>
-<li><strong>Paste the licence key</strong> into the field <strong>Licence key</strong>. The other fields can stay empty: <strong>Memory folder</strong> then uses <code>~/.yromem</code>, and <strong>Sync folder</strong> is only for <a href="#sync">several computers</a>. Click <strong>Install</strong>.</li>
+<li><strong>Click Install.</strong> The fields can stay empty: <strong>Memory folder</strong> then uses <code>~/.yromem</code>, and <strong>Sync folder</strong> is only for <a href="#sync">several computers</a>.</li>
 <li><strong>Use it.</strong> Start a new chat and tell Claude something about yourself. In a later chat, ask <em>"What do you remember about me?"</em></li>
 </ol>
 <p>When the extension is on, Claude reads a short brief at the start of every chat. Turn it off in the connector menu, and nothing is read or saved.</p>
@@ -107,12 +107,11 @@ footer nav a:hover{text-decoration:underline}</style>
 <li><strong>Invite with a QR code.</strong> No keys to copy.</li>
 <li><strong>When someone leaves,</strong> Claude makes a new team key. The person who left cannot read anything new.</li>
 </ul>
-<p><strong>Price: €5, once, for the whole team.</strong> One licence key for everyone in the team. It includes the personal memory.</p>
-<a class="button" href="https://buy.stripe.com/14AcN4dpg8FvbN95sBgjC09">Buy yromem Team for €5</a>
+<p><strong>Free, like the rest of yromem.</strong> Everyone in the team just installs yromem.</p>
 <h3>Get your team started</h3>
 <ol>
 <li><strong>Share a folder.</strong> Create a folder your team shares, e.g. <code>yromem-team</code> in Dropbox, OneDrive or iCloud Drive.</li>
-<li><strong>Install on each computer.</strong> Install yromem as above with the team licence key. Pick the shared folder as <strong>Team folder</strong> and type your name in <strong>Your name in the team</strong>.</li>
+<li><strong>Install on each computer.</strong> Install yromem as above. Pick the shared folder as <strong>Team folder</strong> and type your name in <strong>Your name in the team</strong>.</li>
 <li><strong>Invite.</strong> The first person asks Claude: <em>"Invite a new teammate to the team memory."</em> A page opens with a QR code.</li>
 <li><strong>Join.</strong> The new teammate asks their Claude: <em>"Join the team memory"</em> and scans the code. Make one code per person.</li>
 </ol>
@@ -120,12 +119,12 @@ footer nav a:hover{text-decoration:underline}</style>
 <p>Everyone in the team can read all team memories. There are no permissions per person inside a team. Ask Claude for <em>"team status"</em> to see the team folder, the key generation and the number of computers.</p>
 
 <h2 id="codex-cursor">Codex, Cursor and other AI apps</h2>
-<p>yromem also works in OpenAI Codex and Cursor, with the same licence. On one computer, all your AI apps share one memory: what you tell Claude, Codex knows too. Team memory works across apps, so one teammate can use Claude and another Codex.</p>
+<p>yromem also works in OpenAI Codex and Cursor. On one computer, all your AI apps share one memory: what you tell Claude, Codex knows too. Team memory works across apps, so one teammate can use Claude and another Codex.</p>
 <ol>
-<li><strong>Unpack the file you bought</strong> (it is a zip file). In a terminal:
-<pre><code>mkdir -p ~/.yromem/app &amp;&amp; tar -xf ~/Downloads/yromem-1.17.3.mcpb -C ~/.yromem/app</code></pre>
-On Windows (PowerShell): <code>mkdir $HOME\.yromem\app; tar -xf $HOME\Downloads\yromem-1.17.3.mcpb -C $HOME\.yromem\app</code></li>
-<li><strong>Connect it.</strong> It asks for your licence key the first time:
+<li><strong>Download <a href="https://github.com/johanschnor/yromem/releases/latest/download/yromem.mcpb"><code>yromem.mcpb</code></a> and unpack it</strong> (it is a zip file). In a terminal:
+<pre><code>mkdir -p ~/.yromem/app &amp;&amp; tar -xf ~/Downloads/yromem.mcpb -C ~/.yromem/app</code></pre>
+On Windows (PowerShell): <code>mkdir $HOME\.yromem\app; tar -xf $HOME\Downloads\yromem.mcpb -C $HOME\.yromem\app</code></li>
+<li><strong>Connect it:</strong>
 <pre><code>node ~/.yromem/app/src/cli.js setup codex
 node ~/.yromem/app/src/cli.js setup cursor</code></pre>
 For team memory, add <code>--team &lt;shared folder&gt; --name &lt;your name&gt;</code>. For your own computers, add <code>--sync &lt;folder&gt;</code>.</li>
@@ -143,7 +142,7 @@ For team memory, add <code>--team &lt;shared folder&gt; --name &lt;your name&gt;
 <p>If yromem was set up with an empty memory folder while your memories are in <code>~/.yromem</code>, or two copies of yromem run in the same app, your AI tells you and explains the fix. When installing, leave "Memory folder" empty.</p>
 
 <h3 id="updates">Tells you when there is a new version</h3>
-<p>Once a day yromem checks a small public file for the newest version number; nothing about you or your memory is sent. When a new version is out, your AI mentions it once. Update with the download link in your purchase email: it always gives the newest version, and your settings and memories stay.</p>
+<p>Once a day yromem checks a small public file for the newest version number; nothing about you or your memory is sent. When a new version is out, your AI mentions it once. Update by downloading <a href="https://github.com/johanschnor/yromem/releases/latest/download/yromem.mcpb">the newest yromem.mcpb</a> and double-clicking it; your settings and memories stay.</p>
 
 <h3 id="secrets">Secrets are never stored</h3>
 <p>yromem refuses to store anything that looks like a password, PIN code, API key, card number, CPR number or bank account number, even if your AI tries. Your AI is told it was not saved and can remember <em>where</em> you keep it instead, like <em>"the Wi-Fi password is in 1Password"</em>. Anything like that stored earlier is found and your AI asks whether to erase it.</p>
@@ -236,19 +235,16 @@ For team memory, add <code>--team &lt;shared folder&gt; --name &lt;your name&gt;
 <h2 id="troubleshooting">Troubleshooting</h2>
 <div class="table-wrap"><table>
 <tr><th>Message</th><th>What to do</th></tr>
-<tr><td>There is no licence key</td><td>Paste the key from the purchase email under Settings → Extensions → yromem.</td></tr>
-<tr><td>The licence key is for another product</td><td>You pasted the key for another OFFLIST extension. Use the key from the purchase of yromem.</td></tr>
 <tr><td>yromem needs Node.js 22.13 or newer</td><td>Install the latest LTS from nodejs.org and restart Claude Desktop.</td></tr>
 <tr><td>master key does not match this database</td><td>The key in your Keychain does not match the database. Use the key you backed up.</td></tr>
 <tr><td>This computer is not paired with the sync folder yet</td><td>Pair it as described under <a href="#sync">several computers</a>.</td></tr>
 <tr><td>No pairing found in the sync folder yet</td><td>Wait a moment until iCloud or Dropbox has synced the folder, then try the code again.</td></tr>
-<tr><td>Team memory needs a yromem team licence</td><td>Paste the team licence key from the purchase of yromem Team in Settings → Extensions → yromem. The personal memory keeps working meanwhile.</td></tr>
 <tr><td>This computer has not joined the team yet</td><td>Ask a teammate to invite you, then ask Claude to join the team memory.</td></tr>
 <tr><td>The team key was changed</td><td>Someone left the team and a new key was made. Ask a teammate for a new invite and join again.</td></tr>
 <tr><td>This computer already has … memories of its own</td><td>Only a computer that has not stored anything yet can join. Show the code on the computer with the memory you want to keep. Write to us if you need to merge two memories.</td></tr>
 </table></div>
 
-<p class="legal">Personal licence: the file must not be shared. Team licence: may be used by everyone in one team. Questions: <a href="mailto:contact.offlist@gmail.com">contact.offlist@gmail.com</a></p>
+<p class="legal">yromem is free and open source under the MIT licence: <a href="https://github.com/johanschnor/yromem">github.com/johanschnor/yromem</a>. Questions: <a href="mailto:contact.offlist@gmail.com">contact.offlist@gmail.com</a></p>
 </div>
   <footer>
     <p class="hand big">Johan Schnor</p>
