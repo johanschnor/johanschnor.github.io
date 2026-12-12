@@ -118,8 +118,8 @@ footer nav a:hover{text-decoration:underline}</style>
 <p>yromem also works in OpenAI Codex and Cursor, with the same licence. On one computer, all your AI apps share one memory: what you tell Claude, Codex knows too. Team memory works across apps, so one teammate can use Claude and another Codex.</p>
 <ol>
 <li><strong>Unpack the file you bought</strong> (it is a zip file). In a terminal:
-<pre><code>mkdir -p ~/.yromem/app &amp;&amp; tar -xf ~/Downloads/yromem-1.14.0.mcpb -C ~/.yromem/app</code></pre>
-On Windows (PowerShell): <code>mkdir $HOME\.yromem\app; tar -xf $HOME\Downloads\yromem-1.14.0.mcpb -C $HOME\.yromem\app</code></li>
+<pre><code>mkdir -p ~/.yromem/app &amp;&amp; tar -xf ~/Downloads/yromem-1.15.0.mcpb -C ~/.yromem/app</code></pre>
+On Windows (PowerShell): <code>mkdir $HOME\.yromem\app; tar -xf $HOME\Downloads\yromem-1.15.0.mcpb -C $HOME\.yromem\app</code></li>
 <li><strong>Connect it.</strong> It asks for your licence key the first time:
 <pre><code>node ~/.yromem/app/src/cli.js setup codex
 node ~/.yromem/app/src/cli.js setup cursor</code></pre>
@@ -127,6 +127,9 @@ For team memory, add <code>--team &lt;shared folder&gt; --name &lt;your name&gt;
 <li><strong>Restart the app.</strong> In Cursor, also paste the memory rules from <code>~/.yromem/cursor-rule.md</code> into <strong>Cursor Settings → Rules → User Rules</strong>, so Cursor reads the memory at the start of each chat. Codex gets the rules automatically.</li>
 </ol>
 <p>Setup only adds a marked yromem section to Codex's <code>~/.codex/config.toml</code> and <code>AGENTS.md</code>, or to Cursor's <code>~/.cursor/mcp.json</code>, and keeps a copy of the original file. <code>setup status</code> shows what is connected; <code>--remove</code> takes it out again. Invite and join work as in Claude: ask the AI to <em>"invite a new teammate"</em> or <em>"join the team memory"</em>.</p>
+
+<h3 id="export">Take your memories with you</h3>
+<p>Ask Claude to export your memories, and yromem writes them as plain Markdown files: what is true now, a timeline, the history, and a note per person or thing, linked so the folder opens in Obsidian. You are never locked in.</p>
 
 <h3 id="setup-check">Catches a wrong setup</h3>
 <p>If yromem was set up with an empty memory folder while your memories are in <code>~/.yromem</code>, or two copies of yromem run in the same app, your AI tells you and explains the fix. When installing, leave "Memory folder" empty.</p>
