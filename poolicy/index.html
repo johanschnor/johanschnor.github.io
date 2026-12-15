@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>poolicy</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
+<meta name="description" content="poolicy: a deterministic barrier between AI agents, sensitive data and production actions. An MCP server that hides personal data, enforces limits, asks a human and keeps an audit log. Free and open source.">
+<style>/* Same design as johanschnor.github.io: white, black text, grey body, bold uppercase headings, thin lines. */
+:root{--background:#fff;--foreground:#0a0a0a;--muted-foreground:#737373;--border:#e5e5e5;--soft:#f5f5f5}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--background);color:var(--foreground);font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:56rem;min-height:100vh;margin:0 auto;padding:4rem 1.5rem}
+@media (min-width:640px){main{padding:6rem 3rem}}
+.content{max-width:44rem}
+a{color:inherit;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--border)}
+a:hover,a:focus-visible{text-decoration-color:currentColor}
+.back{display:inline-block;font-size:.875rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;text-decoration:none;margin-bottom:3rem}
+.back:hover{text-decoration:underline}
+.mark{display:flex;align-items:center;gap:.75rem;margin-bottom:1rem}
+.mark img{width:36px;height:36px;border-radius:8px}
+.logo{display:block;width:110px;height:auto;margin-bottom:1.5rem}
+h1{font-size:1.875rem;line-height:2.25rem;font-weight:700;text-transform:uppercase;letter-spacing:-.01em}
+h1 a{text-decoration:none}
+.content>h1{margin-bottom:.75rem}
+h2{font-size:1rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;margin:3rem 0 .75rem}
+h3{font-size:1rem;font-weight:700;margin:2rem 0 .5rem}
+p,li,td{color:var(--muted-foreground)}
+strong,b,th{color:var(--foreground)}
+p+p{margin-top:.75rem}
+ul,ol{padding-left:1.25rem;margin:.75rem 0}
+li{margin:.35rem 0}
+nav.sub{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;font-size:.875rem;margin:1rem 0 2.5rem;padding-bottom:1.25rem;border-bottom:1px solid var(--border)}
+.button{display:inline-block;margin:1.25rem 0 .5rem;padding:.7rem 1.25rem;background:var(--foreground);color:var(--background);font-size:.875rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;text-decoration:none}
+.button:hover{opacity:.85;text-decoration:none}
+code{font-family:ui-monospace,Menlo,monospace;font-size:.875em;background:var(--soft);padding:.1em .35em;overflow-wrap:anywhere;color:var(--foreground)}
+pre{background:var(--soft);border:1px solid var(--border);padding:.75rem 1rem;overflow-x:auto;margin:.75rem 0}
+pre code{background:none;padding:0}
+img:not(.logo):not(.mark img){max-width:100%;height:auto;border:1px solid var(--border);display:block;margin:1.5rem 0}
+hr{border:0;border-top:1px solid var(--border);margin:3rem 0}
+.table-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.9rem;margin:.75rem 0}
+th,td{text-align:left;padding:.5rem .75rem .5rem 0;border-bottom:1px solid var(--border);vertical-align:top}
+.small,.legal{font-size:.875rem;color:var(--muted-foreground)}
+.legal{margin-top:3rem}
+footer{margin-top:7rem;padding-top:1.25rem;border-top:1px solid var(--border)}
+footer p{color:var(--foreground)}
+.hand{font-weight:600}
+.hand.big{font-size:1.5rem;line-height:2rem}
+.hand.small{font-size:1rem;line-height:1.5rem;font-weight:400;color:var(--muted-foreground)}
+footer nav{margin-top:1rem;display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;font-size:.875rem}
+footer nav a{text-decoration:none}
+footer nav a:hover{text-decoration:underline}</style>
+</head>
+<body>
+<main>
+<a class="back" href="https://johanschnor.github.io/">← Projects</a>
+<div class="content">
+<h1>poolicy</h1>
+<nav class="sub"><a href="#download">Download</a><a href="#what-it-does">What it does</a><a href="#how-it-works">How it works</a><a href="#connectors">Connectors</a><a href="#approvals">Approvals</a><a href="#running-it">Running it</a><a href="#limits">Limits</a></nav>
+
+<p><strong>A deterministic barrier between an AI agent, sensitive data and production actions.</strong> poolicy is an MCP server that sits between your agent (Claude Code, Claude Desktop, Codex, Cursor and others) and the company's systems. The agent works through poolicy's tools, and poolicy decides what it may see and do, with fixed rules rather than a model's judgment.</p>
+<ul>
+<li>The model sees <code>[[CPR_1]]</code> and <code>[[NAME_1]]</code>, never the real CPR number or name.</li>
+<li>The agent can only touch the case it was given, chosen by a human, not by the agent.</li>
+<li>Everything over a limit waits for a human, and the biggest actions need two.</li>
+<li>Every step is written to an append-only audit log with a hash chain.</li>
+</ul>
+<p><strong>Free and open source (MIT).</strong> Python standard library only; database encryption also uses the <code>cryptography</code> package.</p>
+<a class="button" href="https://pypi.org/project/poolicy/">Get it on PyPI</a> <a class="button" href="https://github.com/johanschnor/poolicy">Source on GitHub</a>
+
+<h2 id="download">Download</h2>
+<p>You need Python 3.11 or newer.</p>
+<pre><code>pip install poolicy</code></pre>
+<p>With database encryption:</p>
+<pre><code>pip install "poolicy[crypto]"</code></pre>
+<p>This gives the commands <code>poolicy-mcp</code>, <code>poolicy-mcp-http</code>, <code>poolicy-admin</code>, <code>poolicy-dashboard</code>, <code>poolicy-slack</code>, <code>poolicy-model-proxy</code> and <code>poolicy-claim-hook</code>. You can also <a href="https://github.com/johanschnor/poolicy/archive/refs/heads/main.zip">download the source as a ZIP</a>, or find poolicy in the <a href="https://registry.modelcontextprotocol.io/v0/servers?search=poolicy">MCP registry</a> as <code>io.github.johanschnor/poolicy</code>.</p>
+<p>Try it with sample data, then connect Claude Code:</p>
+<pre><code>poolicy-admin --db ~/poolicy-data/poolicy.db init --sample
+poolicy-admin --db ~/poolicy-data/poolicy.db open-case CASE-1 --customer CUST-9 --orders ORD-101 ORD-104
+claude mcp add poolicy -- poolicy-mcp --db $HOME/poolicy-data/poolicy.db --case CASE-1</code></pre>
+<p>The full setup, for Codex, Claude Desktop and a shared server too, is in the <a href="https://github.com/johanschnor/poolicy#readme">README</a>.</p>
+
+<h2 id="what-it-does">What it does</h2>
+<p><strong>Hides personal data</strong></p>
+<ul>
+<li>Names, emails, phone numbers, addresses, CPR numbers, payment cards and health terms become placeholders before the agent sees them. Names in free text are found in Danish and English with no extra packages.</li>
+<li>A separate proxy in front of the model API hides personal data in every prompt a program sends, and puts the real values back in the answer.</li>
+</ul>
+<p><strong>Enforces limits</strong></p>
+<ul>
+<li>The rules are a pure function over versioned configuration in <code>policy.json</code>: caps per action and per case, allowed tools, and what needs approval.</li>
+<li>Every write action gets a dry run, duplicate protection and fail-closed behaviour. A refund always goes to the original payment method.</li>
+<li>Text from the systems, such as mails, is scanned for attempts to steer the agent. On a hit, the case's write actions need approval.</li>
+</ul>
+<p><strong>Keeps a human in charge</strong></p>
+<ul>
+<li>Actions over a limit go to an approval queue. Rules are checked again at approval, and whoever asked for an action cannot approve it.</li>
+<li><strong>Four eyes:</strong> the biggest actions, e.g. refunds over DKK 10,000 or bookings in e-conomic, need two different approvers.</li>
+<li><strong>False claims:</strong> a reply like <em>"I have refunded DKK 6,000"</em> is caught when the money is only waiting for approval, through a <code>check_reply</code> tool, a block on drafts and a stop hook for Claude Code.</li>
+</ul>
+
+<h2 id="how-it-works">How it works</h2>
+<ol>
+<li><strong>A human opens a case</strong> with its limits: which customer, orders, mail folder or rows the agent may see.</li>
+<li><strong>The agent connects</strong> to poolicy as an MCP server, locally or over HTTP with login, and gets only tools for that case.</li>
+<li><strong>poolicy checks every call:</strong> the data comes back with placeholders, and actions are either done, blocked with a reason the model can correct itself from, or queued.</li>
+<li><strong>A human approves</strong> in the terminal, a web dashboard or Slack.</li>
+<li><strong>Everything is logged</strong> in an audit log that shows if anything was changed afterwards.</li>
+</ol>
+
+<h2 id="connectors">Connectors</h2>
+<div class="table-wrap"><table><thead><tr><th>System</th><th>Tools</th><th>Note</th></tr></thead><tbody>
+<tr><td>Shopify</td><td>Look up orders, refund</td><td>All refund rules apply; the money always goes to the original payment</td></tr>
+<tr><td>Mail (IMAP)</td><td>List and read mails, draft a reply</td><td>Replies are only saved as drafts to the original sender</td></tr>
+<tr><td>SQL databases</td><td>Describe tables, query a table</td><td>No raw SQL; each column is plain, a placeholder or denied. Read-only</td></tr>
+<tr><td>e-conomic</td><td>Customers, invoices, book a draft invoice</td><td>Booking cannot be undone and always needs approval</td></tr>
+</tbody></table></div>
+<p>All connectors go through the same layer, so the same rules apply: a double allowlist, hidden personal data, the case's limits and the approval queue. Secrets are read from environment variables and never written in a file.</p>
+
+<h2 id="approvals">Approvals</h2>
+<ul>
+<li><strong>Terminal:</strong> <code>poolicy-admin pending</code>, <code>approve</code> and <code>reject</code>.</li>
+<li><strong>Web dashboard:</strong> the queue with all details, for users with the approver role. The person whose agent asked gets no buttons on that ticket.</li>
+<li><strong>Slack:</strong> every ticket in a channel with Approve and Reject. Only listed approvers can click, and Slack sees no customer names or emails.</li>
+</ul>
+
+<h2 id="running-it">Running it</h2>
+<p><strong>On your own computer:</strong> one SQLite file holds orders, cases and the approval queue, so you can approve from another terminal while the agent runs.</p>
+<p><strong>On a shared internal machine:</strong> one script installs poolicy on Linux with systemd. Every employee's agent connects over HTTPS with OAuth 2.1 login or an API token, and there is one shared queue and one audit log. The database and backups are encrypted with AES-256-GCM, the services run hardened as their own user, and <code>poolicy-admin doctor</code> checks the setup. Nothing is in the cloud, and the existing systems stay where they are.</p>
+
+<h2 id="limits">Limits</h2>
+<ul>
+<li>The barrier only holds if poolicy is the agent's only path to the data. Agents with a shell, like Claude Code and Codex, can read files you can read, so keep the database somewhere they cannot reach, or run poolicy on another machine.</li>
+<li>A rare first name on its own in free text can slip through name detection.</li>
+<li>The model API proxy passes streaming through unchanged and cannot read text in images.</li>
+<li>Payments in the sample setup are only booked in the database; a real provider is plugged in with a class of your own.</li>
+</ul>
+<p class="legal">Questions: <a href="mailto:contact.offlist@gmail.com?subject=poolicy">contact.offlist@gmail.com</a></p>
+</div>
+  <footer>
+    <p class="hand big">Johan Schnor</p>
+    <p class="hand small">Building to understand global business systems.</p>
+    <nav>
+      <a href="mailto:contact.offlist@gmail.com">Mail</a>
+      <a href="https://www.linkedin.com/in/johanschnor/" target="_blank" rel="noreferrer">LinkedIn</a>
+      <a href="https://github.com/johanschnor" target="_blank" rel="noreferrer">GitHub</a>
+      <a href="https://mcprush.com/johanschnor" target="_blank" rel="noreferrer">MCP</a>
+    </nav>
+  </footer>
+</main>
+</body>
+</html>
