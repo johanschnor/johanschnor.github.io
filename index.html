@@ -110,9 +110,7 @@
 </noscript>
 
 <script>
-// EOPS: one Stripe Payment Link per currency. client_reference_id tells the download page which ERP was bought.
 // Danish browsers get the link in kroner, everyone else the one in euro.
-const KOEB = erp => (/^da\b/i.test(navigator.language || "") ? "https://buy.stripe.com/3cI14m3OG3lb04rf3bgjC06" : "https://buy.stripe.com/28E28q5WOcVL6sPf3bgjC07") + "?client_reference_id=" + erp;
 const PROJECTS = [
   { id:"offlist", name:"Offlist", meta:"Web app · 2026",
     desc:"See what your energy use really means. Your power use and climate footprint, year after year.",
@@ -138,8 +136,8 @@ const PROJECTS = [
     desc:"A deterministic barrier between AI agents, sensitive data and production actions. Hides personal data, enforces limits, asks a human and keeps an audit log. Free and open source (MIT).",
     files:[["Info","poolicy/","PAGE"],["Download on PyPI","https://pypi.org/project/poolicy/","WEB"],["Source ZIP","https://github.com/johanschnor/poolicy/archive/refs/heads/main.zip","ZIP"],["Source on GitHub","https://github.com/johanschnor/poolicy","GIT"]] },
   { id:"eops", name:"EOPS", meta:"Odoo · Business Central · Monitor ERP · 2026",
-    desc:"Energy-Optimized Production Scheduling. Reschedules production orders to the lowest-cost, lowest-carbon hours while enforcing every lead time and due date. For Odoo, Business Central and Monitor ERP. Bought once for €9 / 69 kr incl. VAT, runs on your own server.",
-    files:[["Buy EOPS for Odoo · €9 / 69 kr",KOEB("odoo"),"ZIP"],["Buy EOPS for Business Central · €9 / 69 kr",KOEB("bc"),"ZIP"],["Buy EOPS for Monitor ERP · €9 / 69 kr",KOEB("monitor"),"ZIP"],["Info","eops/","PAGE"]] },
+    desc:"Energy-Optimized Production Scheduling. Reschedules production orders to the lowest-cost, lowest-carbon hours while enforcing every lead time and due date, with hourly day-ahead price and CO₂ for every EU price zone. For Odoo, Business Central and Monitor ERP. Free to use, runs on your own server.",
+    files:[["Info","eops/","PAGE"],["Download on PyPI","https://pypi.org/project/eops-server/","WEB"],["Source ZIP","https://github.com/johanschnor/eops-server/archive/refs/heads/main.zip","ZIP"],["Source on GitHub","https://github.com/johanschnor/eops-server","GIT"]] },
   { id:"contact", name:"Johan Schnor", meta:"Contact",
     desc:"Building to understand global business systems.",
     files:[["Mail","mailto:contact.offlist@gmail.com","MAIL"],["LinkedIn","https://www.linkedin.com/in/johanschnor/","WEB"],["GitHub","https://github.com/johanschnor","GIT"],["MCP","https://mcprush.com/johanschnor","MCP"]] },

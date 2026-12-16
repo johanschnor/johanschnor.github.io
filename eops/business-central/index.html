@@ -62,23 +62,22 @@ footer nav a:hover{text-decoration:underline}.nums{display:grid;grid-template-co
 <nav class="sub"><a href="../../eops/">About EOPS</a><a href="../../eops/odoo/">Odoo</a><a href="../../eops/business-central/">Business Central</a><a href="../../eops/monitor/">Monitor ERP</a><a href="../../eops/info/">Info</a></nav>
 <h1>EOPS for Business Central</h1>
 <p>The extension reads the planner's production orders in Microsoft Dynamics 365 Business Central. The proposals are ready every weekday at 13:45 in the EOPS part on the production planner's Role Center and on the page <em>Move Suggestions</em>. <strong>Accept</strong> moves the order and recalculates it. For Business Central, EOPS can also split a long order.</p>
-<p class="small">The extension is built and tested against Microsoft's rules for AppSource but not yet installed at a customer. Buy it and try it in a sandbox environment first.</p>
-<h2 id="koeb">Buy</h2>
-<p><strong>€9 or DKK 69 incl. VAT, once.</strong> No subscription. You pay by card and immediately get one file, <code>EOPS-Business-Central.zip</code>, with the Business Central extension (<code>.app</code>), the Business Central instructions and your licence. The link also comes by email.</p>
-<p><a class="button" href="https://buy.stripe.com/28E28q5WOcVL6sPf3bgjC07?client_reference_id=bc">Buy · €9</a> &nbsp; <a class="button" href="https://buy.stripe.com/3cI14m3OG3lb04rf3bgjC06?client_reference_id=bc">Buy · DKK 69</a></p>
-<p class="small">You need the company name (it is written in the licence) and preferably your company registration (CVR) or VAT number. By buying you accept the <a href="../vilkaar/">terms</a>.</p>
+<p class="small">The extension is built and tested against Microsoft's rules for AppSource but not yet installed at a customer. Try it in a sandbox environment first.</p>
+<h2 id="koeb">Get it</h2>
+<p><strong>Free.</strong> No subscription, no licence key. The extension's source is in <a href="https://github.com/johanschnor/eops-server/tree/main/erp/business-central"><code>erp/business-central</code></a> in the EOPS repository on GitHub, and the server is on PyPI. Free to use under the <a href="https://github.com/johanschnor/eops-server/blob/main/LICENSE">PolyForm Shield License</a>, also in your own production.</p>
+<p><a class="button" href="https://github.com/johanschnor/eops-server">EOPS on GitHub</a> &nbsp; <a class="button" href="https://pypi.org/project/eops-server/">EOPS on PyPI</a></p>
 
 <h2>Guide</h2>
 <p>Three parts. The first and second are required, the third is optional. Help with error messages is on the <a href="../hjaelp/">help page</a>.</p>
 <h2 id="server">1. The EOPS server in your own Azure</h2>
-<p>Business Central online runs at Microsoft and can only call a server that is reachable over the internet with HTTPS. So the EOPS server runs as a <em>Container App</em> in your own Azure. The server is the public Docker image <code>ghcr.io/johanschnor/eops</code>, which Azure pulls without logging in, and you get your licence when you buy.</p>
+<p>Business Central online runs at Microsoft and can only call a server that is reachable over the internet with HTTPS. So the EOPS server runs as a <em>Container App</em> in your own Azure. The server is the free, public Docker image <code>ghcr.io/johanschnor/eops-server</code>, which Azure pulls without logging in.</p>
 <ol>
 <li>Create a resource group, a file share for EOPS's data and a Container Apps environment with the Azure CLI.</li>
 <li>Make your own API key (at least 32 characters). It is shared between the server and Business Central.</li>
-<li>Start the server from the EOPS image with the key and the licence as secrets. The container must always run (one replica).</li>
-<li>Check that <code>https://&lt;your address&gt;/healthz</code> answers <code>"status":"ok"</code> with your company's name.</li>
+<li>Start the server from the EOPS image with the key as a secret. The container must always run (one replica).</li>
+<li>Check that <code>https://&lt;your address&gt;/healthz</code> answers <code>"status":"ok"</code>.</li>
 </ol>
-<p>The Business Central instructions are in the zip file from the purchase, and we send the step-by-step Azure guide with all commands on request. The server keeps price history and the line factors it has learned from the electricity meter in its own file share. The first fetch takes up to half a minute, the next ones a few seconds.</p>
+<p>The Business Central instructions are in the repository, and we send the step-by-step Azure guide with all commands on request. The server keeps price history and the line factors it has learned from the electricity meter in its own file share. The first fetch takes up to half a minute, the next ones a few seconds.</p>
 
 <h2 id="bc">2. The extension in Business Central</h2>
 <ol>

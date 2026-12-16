@@ -64,18 +64,17 @@ footer nav a:hover{text-decoration:underline}.nums{display:grid;grid-template-co
 <p>The module <code>eops_planning</code> reads your production orders, bills of materials, operations and work centers in Odoo and sends them to your own EOPS server. The planner gets concrete proposals back under <em>Manufacturing → Operations → Move Suggestions (EOPS)</em>. <strong>Accept</strong> moves the production order and reschedules its work orders from the new start.</p>
 <p class="small">Built for and tried in Odoo 18 (the module's tests, Danish language, fetching from an EOPS server, Accept and Reject). Odoo 17 and 19 are not tested. For Odoo, EOPS proposes moves and swaps, not splits.</p>
 
-<h2 id="koeb">Buy</h2>
-<p><strong>€9 or DKK 69 incl. VAT, once.</strong> No subscription. You pay by card and immediately get one file, <code>EOPS-Odoo.zip</code>, with the Odoo module, the Odoo instructions and your licence. The link also comes by email.</p>
-<p><a class="button" href="https://buy.stripe.com/28E28q5WOcVL6sPf3bgjC07?client_reference_id=odoo">Buy · €9</a> &nbsp; <a class="button" href="https://buy.stripe.com/3cI14m3OG3lb04rf3bgjC06?client_reference_id=odoo">Buy · DKK 69</a></p>
-<p class="small">You need the company name (it is written in the licence) and preferably your company registration (CVR) or VAT number. By buying you accept the <a href="../vilkaar/">terms</a>.</p>
+<h2 id="koeb">Get it</h2>
+<p><strong>Free.</strong> No subscription, no licence key. The Odoo module is in <a href="https://github.com/johanschnor/eops-server/tree/main/erp/odoo"><code>erp/odoo</code></a> in the EOPS repository on GitHub, and the server is on PyPI. Free to use under the <a href="https://github.com/johanschnor/eops-server/blob/main/LICENSE">PolyForm Shield License</a>, also in your own production.</p>
+<p><a class="button" href="https://github.com/johanschnor/eops-server">EOPS on GitHub</a> &nbsp; <a class="button" href="https://pypi.org/project/eops-server/">EOPS on PyPI</a></p>
 
 <h2 id="server">The EOPS server</h2>
-<p>The EOPS server is a ready-made Docker image, <code>ghcr.io/johanschnor/eops</code>: a packaged copy of the server program with everything it needs, which you start with one command on your own machine or in your own cloud. The image is public, so you pull it without logging in, and it only works with your licence.</p>
+<p>The EOPS server is free and runs on your own machine or in your own cloud: <code>pip install eops-server</code> (Python 3.10 or newer) or the public Docker image <code>ghcr.io/johanschnor/eops-server</code>, which you pull without logging in.</p>
 <ol>
-<li>Start the image with port 8080 and the environment variables <code>EOPS_LICENS</code> (your licence, starting with <code>EOPS1.</code>), <code>EOPS_API_NOEGLE</code> (a long, random key you choose yourself) and <code>EOPS_DATA_DIR</code> (a folder that is kept across restarts).</li>
-<li>Check that <code>https://&lt;your address&gt;/healthz</code> answers <code>"status":"ok"</code> with your company's name.</li>
+<li>Start it with port 8080 and the environment variables <code>EOPS_API_NOEGLE</code> (a long, random key you choose yourself; <code>eops-server --ny-noegle</code> makes one) and <code>EOPS_DATA_DIR</code> (a folder that is kept across restarts).</li>
+<li>Check that <code>https://&lt;your address&gt;/healthz</code> answers <code>"status":"ok"</code>.</li>
 </ol>
-<p class="small">Denmark needs no key for power prices. Sweden, Norway, Finland, the Baltics, Spain, Portugal and Greece need a free ENTSO-E key (<code>ENTSOE_API_TOKEN</code>). With an Eloverblik key (<code>ELOVERBLIK_TOKEN</code>), EOPS learns the lines' real consumption from the electricity meter.</p>
+<p class="small">Power prices and CO₂ need no key anywhere in Denmark, the EU, Norway or Switzerland, except Ireland, which needs a free ENTSO-E key (<code>ENTSOE_API_TOKEN</code>). With an Eloverblik key (<code>ELOVERBLIK_TOKEN</code>), EOPS learns the lines' real consumption from the electricity meter.</p>
 
 <h2 id="modul">The Odoo module</h2>
 <ol>
