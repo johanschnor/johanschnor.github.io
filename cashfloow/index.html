@@ -59,7 +59,7 @@ footer nav a:hover{text-decoration:underline}</style>
 <a class="back" href="https://johanschnor.github.io/">← Projects</a>
 <div class="content">
 <div class="mark"><img src="icon.png" alt="" width="36" height="36"><h1>Cashfloow</h1></div>
-<nav class="sub"><a href="#get-started">Get started</a><a href="#what-you-can-ask">What you can ask</a><a href="#help-shape">Feedback</a><a href="#links">GitHub, npm and MCP</a><a href="../cashfloow-billy/">For Billy</a></nav>
+<nav class="sub"><a href="#get-started">Get started</a><a href="#what-you-can-ask">What you can ask</a><a href="#privacy">Privacy mode</a><a href="#help-shape">Feedback</a><a href="#links">GitHub, npm and MCP</a><a href="../cashfloow-billy/">For Billy</a></nav>
 
 <p><strong>Ask Claude about your company's cash, straight from e-conomic.</strong> Cashfloow gives Claude finished analyses instead of raw bookkeeping: when cash is lowest over the next 13 weeks, which customers tie up money and are getting slower to pay, sales forecasts, what looks wrong, and what to reorder.</p>
 <ul>
@@ -67,6 +67,7 @@ footer nav a:hover{text-decoration:underline}</style>
 <li><strong>Runs on your computer</strong> with your own e-conomic tokens. Read-only: nothing is ever written to e-conomic.</li>
 <li><strong>Try it without accounts</strong> on a made-up sample company with 36 months of data.</li>
 <li><strong>English or Danish</strong> tools and answers.</li>
+<li><strong>Privacy mode:</strong> private customers' names and personal data reach Claude as codes, built on <a href="../poolicy/">poolicy</a>.</li>
 </ul>
 <a class="button" href="https://github.com/johanschnor/cashfloow/releases/latest">Get Cashfloow for e-conomic</a>
 <p><a href="https://glama.ai/mcp/servers/johanschnor/cashfloow"><img src="https://glama.ai/mcp/servers/johanschnor/cashfloow/badges/card.svg" alt="Cashfloow MCP server on Glama"></a></p>
@@ -101,6 +102,17 @@ footer nav a:hover{text-decoration:underline}</style>
 <tr><td>"Does anything look wrong?"</td><td>Possible duplicate invoices, unusual amounts and unusually late payments.</td></tr>
 <tr><td>"What should we reorder?"</td><td>Safety stock, reorder point and order quantity per product.</td></tr>
 </table></div>
+
+<h2 id="privacy">Privacy mode</h2>
+<p>When Cashfloow reads your accounts, the answers go to Claude, and so to the AI provider behind it. Customers and suppliers who are private persons are personal data under GDPR. With privacy mode on, they stay on your computer:</p>
+<ul>
+<li><strong>Private persons become codes.</strong> A customer with no CVR number and a person's name reaches Claude as <code>[[PERSON_1]]</code>. Companies keep their names, so the answers stay readable.</li>
+<li><strong>Email, phone, CPR, card, IBAN and account numbers</strong> in any answer become codes too.</li>
+<li><strong>The codes still work.</strong> Ask about <code>[[PERSON_1]]</code>, and Cashfloow looks up the real customer on your computer. A code Claude makes up is refused.</li>
+<li><strong>A local log</strong> shows every call: when, which tool and how many values were hidden, never the values. Each entry is chained to the one before, so a changed or deleted entry shows. Ask Claude <em>"Is privacy mode on, and what have you been shown?"</em></li>
+</ul>
+<p>Tick <strong>Privacy mode</strong> in the extension's settings in Claude Desktop, or set <code>CASHFLOOW_PRIVACY=on</code>. It is off by default. The sample company has a private customer, so you can try it without your own accounts.</p>
+<p class="small">The codes and the log come from <a href="../poolicy/">poolicy</a>, a barrier between AI agents and sensitive data, in Python and JavaScript (<code>npm install poolicy</code>). Name detection is a heuristic: it would rather hide too much than too little.</p>
 
 <h2 id="links">GitHub, npm and MCP</h2>
 <ul>

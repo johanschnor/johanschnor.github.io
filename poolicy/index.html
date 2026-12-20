@@ -59,7 +59,7 @@ footer nav a:hover{text-decoration:underline}</style>
 <a class="back" href="https://johanschnor.github.io/">← Projects</a>
 <div class="content">
 <h1>poolicy</h1>
-<nav class="sub"><a href="#download">Download</a><a href="#what-it-does">What it does</a><a href="#how-it-works">How it works</a><a href="#connectors">Connectors</a><a href="#approvals">Approvals</a><a href="#running-it">Running it</a><a href="#limits">Limits</a></nav>
+<nav class="sub"><a href="#download">Download</a><a href="#javascript">JavaScript</a><a href="#what-it-does">What it does</a><a href="#how-it-works">How it works</a><a href="#connectors">Connectors</a><a href="#approvals">Approvals</a><a href="#running-it">Running it</a><a href="#limits">Limits</a></nav>
 
 <p><strong>A deterministic barrier between an AI agent, sensitive data and production actions.</strong> poolicy is an MCP server that sits between your agent (Claude Code, Claude Desktop, Codex, Cursor and others) and the company's systems. The agent works through poolicy's tools, and poolicy decides what it may see and do, with fixed rules rather than a model's judgment.</p>
 <ul>
@@ -67,6 +67,7 @@ footer nav a:hover{text-decoration:underline}</style>
 <li>The agent can only touch the case it was given, chosen by a human, not by the agent.</li>
 <li>Everything over a limit waits for a human, and the biggest actions need two.</li>
 <li>Every step is written to an append-only audit log with a hash chain.</li>
+<li>The core is also a <a href="#javascript">JavaScript package</a> for Node.js, used in <a href="../cashfloow/">Cashfloow</a>.</li>
 </ul>
 <p><strong>Free and open source (MIT).</strong> Python standard library only; database encryption also uses the <code>cryptography</code> package.</p>
 <a class="button" href="https://pypi.org/project/poolicy/">Get it on PyPI</a> <a class="button" href="https://github.com/johanschnor/poolicy">Source on GitHub</a>
@@ -83,6 +84,20 @@ footer nav a:hover{text-decoration:underline}</style>
 poolicy-admin --db ~/poolicy-data/poolicy.db open-case CASE-1 --customer CUST-9 --orders ORD-101 ORD-104
 claude mcp add poolicy -- poolicy-mcp --db $HOME/poolicy-data/poolicy.db --case CASE-1</code></pre>
 <p>The full setup, for Codex, Claude Desktop and a shared server too, is in the <a href="https://github.com/johanschnor/poolicy#readme">README</a>.</p>
+
+<h2 id="javascript">JavaScript</h2>
+<p>The core of poolicy is also on npm, for Node.js 18 or newer, with no dependencies:</p>
+<pre><code>npm install poolicy</code></pre>
+<pre><code>import { Vault } from "poolicy";
+
+const vault = new Vault("case-1", { detectNames: true, detectProse: true });
+vault.register("Mette Kragh", "PERSON");
+vault.redact("Mette Kragh skrev fra mette@example.dk: jeg er sygemeldt.");
+// "[[PERSON_1]] skrev fra [[EMAIL_1]]: jeg er [[HEALTH_1]]."
+vault.resolve("Send a reminder to [[PERSON_1]]");  // the real name, on your side only</code></pre>
+<p>It has the same rules as the Python package: hiding CPR numbers, cards, emails, phone numbers, IBAN, names, addresses and health terms, the audit log with a hash chain, scanning for attempts to steer the agent, false claims and the refund rules. A log written by one can be verified by the other. The proxy, the MCP servers and the approvals are in the Python package.</p>
+<p><strong>Used in <a href="../cashfloow/">Cashfloow</a>,</strong> where privacy mode keeps private customers' names and personal data out of what Claude sees when it analyses e-conomic accounts.</p>
+<a class="button" href="https://www.npmjs.com/package/poolicy">poolicy on npm</a> <a class="button" href="https://github.com/johanschnor/poolicy/tree/main/js#readme">JavaScript README</a>
 
 <h2 id="what-it-does">What it does</h2>
 <p><strong>Hides personal data</strong></p>
