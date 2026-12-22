@@ -72,12 +72,26 @@ const klik = (id, f) => $(id).addEventListener("click", (e) => { const b = e.tar
 klik("sprog", (v) => { saetSprog(v); history.replaceState(null, "", `?lang=${v}${location.hash}`); });
 klik("omraade", saetOmraade);
 klik("tema", saetTema);
+// Scripts hentes på forhånd: Safari tillader kun at kopiere lige i det øjeblik, man trykker.
+const scripts = {};
+document.querySelectorAll(".script").forEach(async (b) => {
+  try { const r = await fetch(b.dataset.fil); if (r.ok) scripts[b.dataset.fil] = await r.text(); } catch { /* så åbnes filen i stedet */ }
+});
 document.querySelectorAll(".kopi").forEach((b) => b.addEventListener("click", async () => {
-  const yaml = `${b.dataset.yaml}\nomraade: ${omraade}\n`;
+  const { fil, yaml } = b.dataset;
+  const tekst = fil ? scripts[fil] : `${yaml}\nomraade: ${omraade}\n`;
+  if (b.disabled) return;
   const foer = b.innerHTML;
-  try { await navigator.clipboard.writeText(yaml); b.textContent = sprog === "da" ? "Kopieret" : "Copied"; }
-  catch { b.textContent = b.dataset.yaml; }
-  setTimeout(() => { b.innerHTML = foer; }, 2500);
+  try {
+    if (!tekst) throw new Error("ikke hentet");
+    await navigator.clipboard.writeText(tekst);
+    b.textContent = sprog === "da" ? "Kopieret" : "Copied";
+  } catch {
+    if (fil) { location.href = fil; return; }
+    b.textContent = yaml;
+  }
+  b.disabled = true;
+  setTimeout(() => { b.innerHTML = foer; b.disabled = false; }, 2500);
 }));
 
 saetOmraade(omraade);
