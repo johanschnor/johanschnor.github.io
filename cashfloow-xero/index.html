@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cashfloow for Xero</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
+<meta name="description" content="Cashfloow for Xero: ask Claude about cash, customers who tie up money and VAT deadlines from your books in Xero. Free and open source.">
+<style>/* Same design as johanschnor.github.io: white, black text, grey body, bold uppercase headings, thin lines. */
+:root{--background:#fff;--foreground:#0a0a0a;--muted-foreground:#737373;--border:#e5e5e5;--soft:#f5f5f5}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--background);color:var(--foreground);font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:56rem;min-height:100vh;margin:0 auto;padding:4rem 1.5rem}
+@media (min-width:640px){main{padding:6rem 3rem}}
+.content{max-width:44rem}
+a{color:inherit;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--border)}
+a:hover,a:focus-visible{text-decoration-color:currentColor}
+.back{display:inline-block;font-size:.875rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;text-decoration:none;margin-bottom:3rem}
+.back:hover{text-decoration:underline}
+.mark{display:flex;align-items:center;gap:.75rem;margin-bottom:1rem}
+.mark img{width:36px;height:36px;border-radius:8px}
+.logo{display:block;width:110px;height:auto;margin-bottom:1.5rem}
+h1{font-size:1.875rem;line-height:2.25rem;font-weight:700;text-transform:uppercase;letter-spacing:-.01em}
+h1 a{text-decoration:none}
+.content>h1{margin-bottom:.75rem}
+h2{font-size:1rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;margin:3rem 0 .75rem}
+h3{font-size:1rem;font-weight:700;margin:2rem 0 .5rem}
+p,li,td{color:var(--muted-foreground)}
+strong,b,th{color:var(--foreground)}
+p+p{margin-top:.75rem}
+ul,ol{padding-left:1.25rem;margin:.75rem 0}
+li{margin:.35rem 0}
+nav.sub{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;font-size:.875rem;margin:1rem 0 2.5rem;padding-bottom:1.25rem;border-bottom:1px solid var(--border)}
+.button{display:inline-block;margin:1.25rem 0 .5rem;padding:.7rem 1.25rem;background:var(--foreground);color:var(--background);font-size:.875rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;text-decoration:none}
+.button:hover{opacity:.85;text-decoration:none}
+code{font-family:ui-monospace,Menlo,monospace;font-size:.875em;background:var(--soft);padding:.1em .35em;overflow-wrap:anywhere;color:var(--foreground)}
+pre{background:var(--soft);border:1px solid var(--border);padding:.75rem 1rem;overflow-x:auto;margin:.75rem 0}
+pre code{background:none;padding:0}
+img:not(.logo):not(.mark img){max-width:100%;height:auto;border:1px solid var(--border);display:block;margin:1.5rem 0}
+hr{border:0;border-top:1px solid var(--border);margin:3rem 0}
+.table-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.9rem;margin:.75rem 0}
+th,td{text-align:left;padding:.5rem .75rem .5rem 0;border-bottom:1px solid var(--border);vertical-align:top}
+.small,.legal{font-size:.875rem;color:var(--muted-foreground)}
+.legal{margin-top:3rem}
+footer{margin-top:7rem;padding-top:1.25rem;border-top:1px solid var(--border)}
+footer p{color:var(--foreground)}
+.hand{font-weight:600}
+.hand.big{font-size:1.5rem;line-height:2rem}
+.hand.small{font-size:1rem;line-height:1.5rem;font-weight:400;color:var(--muted-foreground)}
+footer nav{margin-top:1rem;display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;font-size:.875rem}
+footer nav a{text-decoration:none}
+footer nav a:hover{text-decoration:underline}</style>
+</head>
+<body>
+<main>
+<a class="back" href="https://johanschnor.github.io/">← Projects</a>
+<div class="content">
+<div class="mark"><img src="icon.png" alt="" width="36" height="36"><h1>Cashfloow for Xero</h1></div>
+<nav class="sub"><a href="#get-started">Get started</a><a href="#what-you-can-ask">Questions</a><a href="#how-it-works">How it works</a><a href="https://github.com/johanschnor/cashfloow-xero">Source on GitHub</a></nav>
+
+<p><strong>Ask Claude about your company's money, straight from your books in Xero.</strong> Cashfloow for Xero is an extension for Claude Desktop. It gives Claude finished analyses instead of raw bookkeeping: when cash is lowest over the next 13 weeks, which customers tie up cash, and what looks wrong.</p>
+<p>It works together with Xero's own connector in Claude, needs no keys and never writes anything anywhere.</p>
+
+<p><strong>Free and open source (MIT).</strong></p>
+<a class="button" href="https://github.com/johanschnor/cashfloow-xero/releases/latest/download/cashfloow-xero-1.0.0.mcpb">Download for Claude Desktop</a>
+
+<h2 id="get-started">Get started</h2>
+<p>You need Claude Desktop on Mac or Windows and an organisation in Xero.</p>
+<ol>
+<li><strong>Connect Xero.</strong> In Claude, go to <strong>Settings → Connectors</strong> and connect <strong>Xero</strong>. You log in to Xero and choose the organisation there.</li>
+<li><strong>Install.</strong> <a href="https://github.com/johanschnor/cashfloow-xero/releases/latest/download/cashfloow-xero-1.0.0.mcpb">Download</a> the file <code>cashfloow-xero-1.0.0.mcpb</code> and double-click it. Claude Desktop opens the extension. If it does not, go to <strong>Settings → Extensions → Advanced settings → Install extension</strong>.</li>
+<li><strong>Ask.</strong> Start a new chat with both Xero and Cashfloow for Xero turned on, and write e.g. <em>"Give me a 13-week cash forecast for my Xero organisation."</em></li>
+</ol>
+<p>Claude reads invoices, bills and the aged reports page by page, so the first answer takes a minute. Without Xero you can try everything on a made-up sample company.</p>
+
+<h2 id="what-you-can-ask">What you can ask</h2>
+<div class="table-wrap"><table>
+<tr><th>Question</th><th>What Claude gets</th></tr>
+<tr><td>"Will we run out of money before summer?"</td><td>Bank balance week by week 13 weeks ahead, the lowest week and why, with customers, suppliers, costs without a bill and VAT.</td></tr>
+<tr><td>"How certain is the forecast?"</td><td>The probability of going below a limit, from thousands of simulated paths.</td></tr>
+<tr><td>"Who is tying up our cash?"</td><td>Customers with overdue invoices, how late they usually pay, and whether they have become slower.</td></tr>
+<tr><td>"Are we paying suppliers too early?"</td><td>How many days before or after the due date you pay each supplier.</td></tr>
+<tr><td>"What will we sell in the coming months?"</td><td>Sales forecast month by month with uncertainty, chosen among several models after a test on your own figures.</td></tr>
+<tr><td>"Does anything look wrong?"</td><td>Possible duplicate invoices, unusual amounts and invoices that are later than the customer usually pays.</td></tr>
+</table></div>
+
+<h2 id="how-it-works">How it works</h2>
+<ul>
+<li><strong>Two connectors.</strong> Cashfloow for Xero has no access to Xero itself. Claude reads your books with Xero's connector and passes them on page by page.</li>
+<li><strong>Everything is checked.</strong> Rows that do not add up are refused. Claude cannot get an answer while a page is missing. The open invoices and bills must add up to Xero's own totals to the cent.</li>
+<li><strong>Cash balance and costs.</strong> The cash balance and the expenses from Xero's profit and loss are optional. Without the cash balance the forecast starts at 0. Without the profit and loss, wages and other costs without a bill are left out. The answer says so. Xero does not provide either of them for its demo company.</li>
+<li><strong>Currency.</strong> Amounts are in the organisation's base currency. Documents in other currencies are converted with Xero's own rate.</li>
+</ul>
+
+<h2>VAT and GST</h2>
+<div class="table-wrap"><table>
+<tr><th>Country</th><th>Cycle</th><th>Due</th></tr>
+<tr><td>United Kingdom</td><td>Quarterly (staggers can be set)</td><td>1 month and 7 days after the period</td></tr>
+<tr><td>Australia</td><td>Quarterly BAS</td><td>The 28th of the next month; October–December on 28 February</td></tr>
+<tr><td>New Zealand</td><td>Two-monthly (category A or B)</td><td>The 28th; March period 7 May, November period 15 January</td></tr>
+<tr><td>Ireland</td><td>Two-monthly</td><td>The 23rd of the next month</td></tr>
+</table></div>
+<p>The amount is the tax on sales minus the tax on purchases in the period (accrual basis). Other countries get no VAT in the forecast, and the answer says so.</p>
+
+<h2>Your data</h2>
+<ul>
+<li>Cashfloow runs on your computer. Data only goes between Xero, Claude and your computer. Nothing is sent to me.</li>
+<li>The extension only reads what Claude passes to it. It cannot create, change or delete anything in Xero.</li>
+<li>To stop, remove the extension in Claude Desktop, or disconnect Xero under Settings → Connectors.</li>
+</ul>
+
+<p class="legal">Cashfloow for Xero builds on <a href="https://github.com/johanschnor/cashfloow">Cashfloow</a>, which is open source. Not affiliated with, endorsed by or developed by Xero. Questions: <a href="mailto:contact.offlist@gmail.com">contact.offlist@gmail.com</a></p>
+</div>
+  <footer>
+    <p class="hand big">Johan Schnor</p>
+    <p class="hand small">Building to understand global business systems.</p>
+    <nav>
+      <a href="mailto:contact.offlist@gmail.com">Mail</a>
+      <a href="https://www.linkedin.com/in/johanschnor/" target="_blank" rel="noreferrer">LinkedIn</a>
+      <a href="https://github.com/johanschnor" target="_blank" rel="noreferrer">GitHub</a>
+      <a href="https://mcprush.com/johanschnor" target="_blank" rel="noreferrer">MCP</a>
+    </nav>
+  </footer>
+</main>
+</body>
+</html>
