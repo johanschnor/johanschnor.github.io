@@ -76,6 +76,7 @@ button:focus-visible{outline:2px solid #16a34a;outline-offset:2px}
 .knapper{display:flex;flex-wrap:wrap;gap:0 .75rem}
 @media (min-width:700px){.modul{grid-template-columns:1fr 22rem;gap:2rem}}
 @media (max-width:480px){.moduler{padding:1rem}}
+.vaelg{display:block;margin:.75rem 0;font-size:.95rem;color:var(--primary-text-color)}.vaelg select{font:inherit;color:inherit;background:var(--card-background-color);border:1px solid var(--divider-color);padding:.3rem .5rem;margin-left:.35rem;max-width:100%}
 </style>
 <script>
 // Dansk til danske browsere, engelsk til alle andre. ?lang=en eller ?lang=da vælger selv.
@@ -88,8 +89,8 @@ document.documentElement.lang = new URLSearchParams(location.search).get("lang")
 <div class="valg" id="sprog" role="group" aria-label="Sprog / Language"><button type="button" data-v="da">Dansk</button><button type="button" data-v="en">English</button></div></div>
 <div class="content">
 <h1>Energimoduler</h1>
-<nav class="sub"><a href="#moduler"><span lang="da">Prøv modulerne</span><span lang="en">Try the modules</span></a><a href="#bil"><span lang="da">Din elbil</span><span lang="en">Your car</span></a><a href="#installation"><span lang="da">Installation</span><span lang="en">Installation</span></a><a href="#iphone">iPhone</a><a href="#pris"><span lang="da">Hvad er med i prisen?</span><span lang="en">What the price covers</span></a><a href="#sensorer"><span lang="da">Sensorer</span><span lang="en">Sensors</span></a></nav>
-<p lang="da"><strong>Dagens elpris og CO₂ på dit eget dashboard.</strong> Små moduler til Home Assistant og iPhone, der viser, hvornår strømmen i Danmark er billig og grøn, hvor den kommer fra, og hvad din elbil har ladet.</p><p lang="en"><strong>Today’s power price and CO₂ on your own dashboard.</strong> Small modules for Home Assistant and iPhone that show when power in Denmark is cheap and green, where it comes from, and what your electric car has charged.</p>
+<nav class="sub"><a href="#moduler"><span lang="da">Prøv modulerne</span><span lang="en">Try the modules</span></a><a href="#bil"><span lang="da">Din elbil</span><span lang="en">Your car</span></a><a href="#hus"><span lang="da">Husstanden</span><span lang="en">Your home</span></a><a href="#danmark"><span lang="da">Kommune og Danmark</span><span lang="en">Municipality and Denmark</span></a><a href="#installation"><span lang="da">Installation</span><span lang="en">Installation</span></a><a href="#iphone">iPhone</a><a href="#pris"><span lang="da">Hvad er med i prisen?</span><span lang="en">What the price covers</span></a><a href="#sensorer"><span lang="da">Sensorer</span><span lang="en">Sensors</span></a></nav>
+<p lang="da"><strong>Dagens elpris og CO₂ på dit eget dashboard.</strong> Små moduler til Home Assistant og iPhone, der viser, hvornår strømmen i Danmark er billig og grøn, hvor den kommer fra, og hvad din elbil og dit hjem bruger.</p><p lang="en"><strong>Today’s power price and CO₂ on your own dashboard.</strong> Small modules for Home Assistant and iPhone that show when power in Denmark is cheap and green, where it comes from, and what your electric car and home use.</p>
 <p lang="da">Tallene hentes direkte fra Energinet til din egen Home Assistant eller telefon. Du skal ikke bruge en konto eller en nøgle.</p><p lang="en">The figures go straight from Energinet to your own Home Assistant or phone. You do not need an account or a key.</p>
 <p lang="da"><strong>Gratis og åben kildekode (MIT).</strong></p><p lang="en"><strong>Free and open source (MIT).</strong></p>
 <a class="button" href="https://my.home-assistant.io/redirect/hacs_repository/?owner=johanschnor&amp;repository=energimoduler&amp;category=integration"><span lang="da">Åbn i HACS</span><span lang="en">Open in HACS</span></a> <a class="button" href="https://github.com/johanschnor/energimoduler/archive/refs/heads/main.zip"><span lang="da">Download ZIP</span><span lang="en">Download ZIP</span></a> <a class="button" href="https://github.com/johanschnor/energimoduler"><span lang="da">Kildekode</span><span lang="en">Source code</span></a>
@@ -123,7 +124,7 @@ document.documentElement.lang = new URLSearchParams(location.search).get("lang")
 </section>
 </div>
 <h2 id="bil"><span lang="da">Din elbil</span><span lang="en">Your electric car</span></h2>
-<p lang="da">To kort viser, hvad bilen har ladet. De bruger de sensorer, du allerede har i Home Assistant fra bilen eller ladeboksen. Tallene her er opdigtede.</p><p lang="en">Two cards show what the car has charged. They use the sensors you already have in Home Assistant from the car or the charger. The figures here are made up.</p>
+<p lang="da">Tre kort viser, hvad bilen har ladet, og hvad den koster. De bruger de sensorer, du allerede har i Home Assistant fra bilen eller ladeboksen. Tallene her er opdigtede.</p><p lang="en">Three cards show what the car has charged and what it costs. They use the sensors you already have in Home Assistant from the car or the charger. The figures here are made up.</p>
 <div class="moduler" style="margin-top:1rem">
 <section class="modul">
 <div class="om"><h3><span lang="da">Mine ladninger</span><span lang="en">My charges</span></h3>
@@ -137,17 +138,61 @@ document.documentElement.lang = new URLSearchParams(location.search).get("lang")
 <button type="button" class="kopi" data-bil data-yaml="type: custom:energimoduler-hjemme-ude"><span lang="da">Kopiér YAML</span><span lang="en">Copy YAML</span></button></div>
 <energimoduler-hjemme-ude></energimoduler-hjemme-ude>
 </section>
+<section class="modul">
+<div class="om"><h3><span lang="da">Bilens økonomi</span><span lang="en">Car costs</span></h3>
+<p lang="da">Hvad bilen koster om måneden, om året og pr. km. Du skriver dine egne tal, og prisen på strøm kan komme fra ladeloggen. Tomme felter tæller ikke med.</p><p lang="en">What the car costs per month, per year and per km. You enter your own figures, and the cost of electricity can come from the charging log. Empty fields are not counted.</p>
+<button type="button" class="kopi" data-bil data-yaml="type: custom:energimoduler-oekonomi"><span lang="da">Kopiér YAML</span><span lang="en">Copy YAML</span></button></div>
+<energimoduler-oekonomi></energimoduler-oekonomi>
+</section>
 </div>
 <div class="content">
 <p lang="da" style="margin-top:1rem">Vælg <strong>Tilføj bil</strong> under <strong>Indstillinger → Enheder og tjenester → Energimoduler</strong>, og peg på sensoren med ladet energi. Loggen begynder den dag og gemmes kun i din Home Assistant.</p><p lang="en" style="margin-top:1rem">Choose <strong>Add car</strong> under <strong>Settings → Devices &amp; services → Energimoduler</strong> and pick the sensor for energy charged. The log starts that day and is stored only in your Home Assistant.</p>
 <p lang="da"><strong>Ladeboks fra Clever?</strong> Har du sat den uofficielle <a href="https://github.com/ham-der-udvikleren/clever-home-assistant">Clever-integration</a> op, er dens sensorer valgt på forhånd. Den er lavet af andre og er ikke en del af Energimoduler.</p><p lang="en"><strong>A charger from Clever?</strong> If you have set up the unofficial <a href="https://github.com/ham-der-udvikleren/clever-home-assistant">Clever integration</a>, its sensors are already selected. It is made by others and is not part of Energimoduler.</p>
 </div>
 
+<h2 id="hus"><span lang="da">Husstanden</span><span lang="en">Your home</span></h2>
+<p lang="da">To kort lægger elmåleren og bilen sammen. De bruger den sensor, du allerede har i Home Assistant for husets elforbrug. Tallene her er opdigtede.</p><p lang="en">Two cards combine the electricity meter and the car. They use the sensor you already have in Home Assistant for the home’s electricity. The figures here are made up.</p>
+<div class="moduler" style="margin-top:1rem">
+<section class="modul">
+<div class="om"><h3><span lang="da">Husstandens elforbrug</span><span lang="en">Household electricity</span></h3>
+<p lang="da">Forbruget måned for måned med pris og CO₂, og hvor meget af det der gik til bilen.</p><p lang="en">Use month by month with cost and CO₂, and how much of it went to the car.</p>
+<button type="button" class="kopi" data-bil data-yaml="type: custom:energimoduler-husstand"><span lang="da">Kopiér YAML</span><span lang="en">Copy YAML</span></button></div>
+<energimoduler-husstand></energimoduler-husstand>
+</section>
+<section class="modul">
+<div class="om"><h3><span lang="da">Bil og husstand</span><span lang="en">Car and home</span></h3>
+<p lang="da">CO₂ fra bilen og husstanden, og de måneder, der fylder mest. Virker også, hvis du kun har det ene.</p><p lang="en">CO₂ from the car and the home, and the months with the most. Also works if you only have one of the two.</p>
+<button type="button" class="kopi" data-bil data-yaml="type: custom:energimoduler-aftryk"><span lang="da">Kopiér YAML</span><span lang="en">Copy YAML</span></button></div>
+<energimoduler-aftryk></energimoduler-aftryk>
+</section>
+</div>
+<div class="content">
+<p lang="da" style="margin-top:1rem">Vælg <strong>Tilføj elmåler</strong> samme sted, som du tilføjer bilen. Har Home Assistant fulgt måleren længe, vises de sidste 12 måneders forbrug med det samme. Pris og CO₂ tælles fra den dag, du tilføjer den.</p><p lang="en" style="margin-top:1rem">Choose <strong>Add electricity meter</strong> in the same place as you add the car. If Home Assistant has followed the meter for a while, the last 12 months of use are shown right away. Cost and CO₂ are counted from the day you add it.</p>
+</div>
+
+<h2 id="danmark"><span lang="da">Din kommune og Danmark</span><span lang="en">Your municipality and Denmark</span></h2>
+<p lang="da">To kort, der ikke kræver andet end integrationen. Tallene er rigtige og fra de dage, der står på kortet. Energinet opgør dem 9-15 dage efter.</p><p lang="en">Two cards that need nothing but the integration. The figures are real and from the days shown on the card. Energinet settles them 9-15 days later.</p>
+<div class="moduler" style="margin-top:1rem">
+<section class="modul">
+<div class="om"><h3><span lang="da">Hvor grøn er min kommune?</span><span lang="en">How green is my municipality?</span></h3>
+<p lang="da">Hvor meget af strømmen i kommunen der kom fra dens egen vedvarende energi de seneste 30 dage.</p><p lang="en">How much of the power used in the municipality came from its own renewables over the latest 30 days.</p>
+<label class="vaelg"><span lang="da">Kommune</span><span lang="en">Municipality</span> <select id="kommune"></select></label>
+<button type="button" class="kopi" data-kom data-yaml="type: custom:energimoduler-kommune"><span lang="da">Kopiér YAML</span><span lang="en">Copy YAML</span></button></div>
+<energimoduler-kommune></energimoduler-kommune>
+</section>
+<section class="modul">
+<div class="om"><h3><span lang="da">Danmarks elforbrug</span><span lang="en">Denmark’s power use</span></h3>
+<p lang="da">Hvem der bruger strømmen, i den seneste uge, der er opgjort. Med regioner og boligtyper, når du beder om det.</p><p lang="en">Who uses the power, in the latest settled week. With regions and types of home when you ask for it.</p>
+<button type="button" class="kopi" data-bil data-yaml="type: custom:energimoduler-danmark"><span lang="da">Kopiér YAML</span><span lang="en">Copy YAML</span></button></div>
+<energimoduler-danmark></energimoduler-danmark>
+</section>
+</div>
+
 <noscript><p>Modulerne kræver JavaScript. / The modules need JavaScript.</p></noscript>
 
 <div class="content">
 <h2 id="installation"><span lang="da">Installation i Home Assistant</span><span lang="en">Installation in Home Assistant</span></h2>
-<p lang="da">Kræver Home Assistant 2026.1 eller nyere og <a href="https://hacs.xyz/">HACS</a>. Alle fem kort følger med, og du vælger selv, hvilke du vil bruge.</p><p lang="en">Requires Home Assistant 2026.1 or later and <a href="https://hacs.xyz/">HACS</a>. All five cards are included, and you choose which to use.</p>
+<p lang="da">Kræver Home Assistant 2026.1 eller nyere og <a href="https://hacs.xyz/">HACS</a>. Alle ti kort følger med, og du vælger selv, hvilke du vil bruge.</p><p lang="en">Requires Home Assistant 2026.1 or later and <a href="https://hacs.xyz/">HACS</a>. All ten cards are included, and you choose which to use.</p>
 <ol lang="da"><li>Åbn <a href="https://my.home-assistant.io/redirect/hacs_repository/?owner=johanschnor&amp;repository=energimoduler&amp;category=integration">Energimoduler i HACS</a>, og vælg <strong>Download</strong>. Virker linket ikke, så tilføj <code>https://github.com/johanschnor/energimoduler</code> under <strong>Brugerdefinerede repositories</strong> i HACS med typen <strong>Integration</strong>.</li><li>Genstart Home Assistant.</li><li>Gå til <strong>Indstillinger → Enheder og tjenester → Tilføj integration</strong>, og vælg <strong>Energimoduler</strong>. Vælg derefter dit område: DK1 er vest for Storebælt, DK2 er øst for.</li><li>Åbn dit dashboard, vælg <strong>Rediger → Tilføj kort</strong>, og søg efter <strong>Energimoduler</strong>.</li></ol><ol lang="en"><li>Open <a href="https://my.home-assistant.io/redirect/hacs_repository/?owner=johanschnor&amp;repository=energimoduler&amp;category=integration">Energimoduler in HACS</a> and choose <strong>Download</strong>. If the link does not work, add <code>https://github.com/johanschnor/energimoduler</code> under <strong>Custom repositories</strong> in HACS with the type <strong>Integration</strong>.</li><li>Restart Home Assistant.</li><li>Go to <strong>Settings → Devices &amp; services → Add integration</strong> and choose <strong>Energimoduler</strong>. Then choose your area: DK1 is west of the Great Belt, DK2 is east of it.</li><li>Open your dashboard, choose <strong>Edit → Add card</strong> and search for <strong>Energimoduler</strong>.</li></ol>
 <p lang="da"><strong>Uden HACS:</strong> download ZIP-filen, kopiér mappen <code>custom_components/energimoduler</code> til <code>config/custom_components/</code>, og fortsæt fra trin 2.</p><p lang="en"><strong>Without HACS:</strong> download the ZIP file, copy the folder <code>custom_components/energimoduler</code> to <code>config/custom_components/</code>, and continue from step 2.</p>
 

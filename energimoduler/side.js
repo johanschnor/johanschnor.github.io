@@ -12,14 +12,19 @@ customElements.define("ha-card", class extends HTMLElement {
   }
 });
 await import("./energimoduler.js");
-const { dansk, datoFor } = await import("./visning.js");
+const { dansk, datoFor, KOMMUNER } = await import("./visning.js");
 
 const kort = [...document.querySelectorAll(".moduler .modul > :last-child")];
 let data = null;
+const KILDE = { navn: "Energinet, Energi Data Service", url: "https://www.energidataservice.dk", licens: "CC BY 4.0" };
+const land = await fetch("land.json").then((r) => (r.ok ? r.json() : null)).catch(() => null);
+let kommune = "751";
+$("kommune").innerHTML = KOMMUNER.map(([nr, navn]) => `<option value="${nr}"${nr === kommune ? " selected" : ""}>${navn}</option>`).join("");
 const lyttere = new Map();
 const connection = {
-  subscribeMessage(cb, { type, omraade }) {
-    if (type === "energimoduler/abonner_bil") { cb(bilen()); return Promise.resolve(() => {}); }
+  subscribeMessage(cb, { type, omraade, kommune }) {
+    const fast = { "energimoduler/abonner_bil": bilen, "energimoduler/abonner_husstand": husstanden, "energimoduler/abonner_oekonomi": oekonomien, "energimoduler/abonner_kommune": () => kommunen(kommune), "energimoduler/abonner_danmark": () => (land ? { ...land.danmark, kilde: KILDE } : { fejl: "ingen_data" }) }[type];
+    if (fast) { cb(fast()); return Promise.resolve(() => {}); }
     lyttere.set(cb, omraade);
     if (data) cb(data[omraade]);
     return Promise.resolve(() => lyttere.delete(cb));
@@ -35,8 +40,43 @@ function bilen() {
   return {
     format: 1, navn: "Eksempel", stedKendt: true, fastpris: null, pris: { moms: true, tillaeg: 0 }, siden: `${aar - 1}-03-02T10:00:00Z`,
     maaned: { maaned: datoFor(Date.now(), 0).slice(0, 7), antal: 8, kwh: 176, kr: { sum: 114, kwh: 142 }, co2Kg: { sum: 15.8, kwh: 176 } },
-    aar: { aar, hjemme: { antal: 83, kwh: 1612 }, ude: { antal: 12, kwh: 418 }, ukendt: { antal: 0, kwh: 0 } }, ladninger, kilde: raa?.DK1?.kilde,
+    aar: { aar, hjemme: { antal: 83, kwh: 1612 }, ude: { antal: 12, kwh: 418 }, ukendt: { antal: 0, kwh: 0 } }, ladninger, kilde: KILDE,
   };
+}
+
+/** En opdigtet husstand med bilen ovenfor, et år tilbage fra denne måned. */
+function husstanden() {
+  const [aar, md] = datoFor(Date.now(), 0).split("-").map(Number);
+  const HUS = [318, 284, 262, 221, 196, 178, 171, 184, 203, 241, 282, 324], BIL = [168, 151, 146, 122, 118, 109, 96, 112, 124, 139, 157, 174], G = [118, 109, 92, 74, 61, 58, 55, 66, 81, 97, 121, 128];
+  const maaneder = Array.from({ length: 12 }, (_, i) => {
+    const d = new Date(Date.UTC(aar, md - 12 + i, 1));
+    const m = d.getUTCMonth(), del = i === 11 ? 0.7 : 1;
+    const [hus, bil] = [Math.round(HUS[m] * del), Math.round(BIL[m] * del)];
+    const kwh = hus + bil;
+    return { maaned: d.toISOString().slice(0, 7), kwh, bilKwh: bil, kr: { sum: kwh * (0.55 + G[m] / 180), kwh }, co2Kg: { sum: (kwh * G[m]) / 1000, kwh }, aftryk: { husKg: (hus * G[m]) / 1000, bilKg: (bil * 1.2 * G[m]) / 1000, helt: true } };
+  });
+  const siden = `${aar - 2}-03-02T10:00:00Z`;
+  return { format: 1, harMaaler: true, siden, bilSiden: siden, fastpris: null, pris: { moms: true, tillaeg: 0 }, maaneder, kilde: KILDE };
+}
+
+/** Opdigtede udgifter til den samme bil. */
+function oekonomien() {
+  const g = (gruppe, poster) => ({ gruppe, kr: poster.reduce((a, [, kr]) => a + kr, 0), poster: poster.map(([post, kr]) => ({ post, kr })) });
+  const grupper = [
+    g("anskaffelse", [["vaerditab", 2800], ["finansiering_kr", 540], ["ejerafgift", 75]]),
+    g("drift", [["stroem", 165], ["ladegebyrer", 140], ["broafgift", 110], ["parkering", 80]]),
+    g("vedligehold", [["service", 150], ["daek", 190], ["bilpleje", 60]]),
+    g("forsikring", [["forsikring", 560], ["vejhjaelp", 45]]),
+  ];
+  const prMaaned = grupper.reduce((a, x) => a + x.kr, 0);
+  return { format: 1, navn: "Eksempel", harBil: true, udfyldt: true, leasing: false, prMaaned, prAar: prMaaned * 12, kmAar: 18000, prKm: (prMaaned * 12) / 18000, maaltStroem: null, grupper };
+}
+
+/** Rigtige tal for de 30 dage, der står på kortet. */
+function kommunen(nr) {
+  const k = land?.kommuner[nr];
+  if (!k) return { fejl: "ingen_data" };
+  return { format: 1, kommune: nr, andel: k[0], kwhPrDag: k[1], dage: land.dage.map((dato, i) => ({ dato, andel: k[2][i] })), kilde: KILDE };
 }
 
 /** Eksemplet er fra en bestemt dag. Det flyttes til i dag, og siden skriver, hvilken dag det er fra. */
@@ -79,21 +119,23 @@ let sprog = document.documentElement.lang === "da" ? "da" : "en";
 let omraade = "DK1";
 const vaelg = (id, v) => $(id).querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.v === v));
 const saetSprog = (v) => { sprog = v; document.documentElement.lang = v; vaelg("sprog", v); kort.forEach((k) => { k.hass = { language: v, connection }; }); status(); };
-const saetOmraade = (v) => { omraade = v; vaelg("omraade", v); kort.forEach((k) => k.setConfig({ omraade: v })); status(); };
+const saetKort = () => kort.forEach((k) => k.setConfig({ omraade, kommune }));
+const saetOmraade = (v) => { omraade = v; vaelg("omraade", v); saetKort(); status(); };
 const saetTema = (v) => { vaelg("tema", v); document.querySelectorAll(".moduler").forEach((m) => m.classList.toggle("moerk", v === "moerk")); };
 
 const klik = (id, f) => $(id).addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) f(b.dataset.v); });
 klik("sprog", (v) => { saetSprog(v); history.replaceState(null, "", `?lang=${v}${location.hash}`); });
 klik("omraade", saetOmraade);
 klik("tema", saetTema);
+$("kommune").addEventListener("change", (e) => { kommune = e.target.value; saetKort(); });
 // Scripts hentes på forhånd: Safari tillader kun at kopiere lige i det øjeblik, man trykker.
 const scripts = {};
 document.querySelectorAll(".script").forEach(async (b) => {
   try { const r = await fetch(b.dataset.fil); if (r.ok) scripts[b.dataset.fil] = await r.text(); } catch { /* så åbnes filen i stedet */ }
 });
 document.querySelectorAll(".kopi").forEach((b) => b.addEventListener("click", async () => {
-  const { fil, yaml, bil } = b.dataset;
-  const tekst = fil ? scripts[fil] : bil !== undefined ? `${yaml}\n` : `${yaml}\nomraade: ${omraade}\n`;
+  const { fil, yaml, bil, kom } = b.dataset;
+  const tekst = fil ? scripts[fil] : kom !== undefined ? `${yaml}\nkommune: "${kommune}"\n` : bil !== undefined ? `${yaml}\n` : `${yaml}\nomraade: ${omraade}\n`;
   if (b.disabled) return;
   const foer = b.innerHTML;
   try {
