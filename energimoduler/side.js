@@ -14,16 +14,30 @@ customElements.define("ha-card", class extends HTMLElement {
 await import("./energimoduler.js");
 const { dansk, datoFor } = await import("./visning.js");
 
-const kort = [...document.querySelectorAll("#kort .modul > :last-child")];
+const kort = [...document.querySelectorAll(".moduler .modul > :last-child")];
 let data = null;
 const lyttere = new Map();
 const connection = {
-  subscribeMessage(cb, { omraade }) {
+  subscribeMessage(cb, { type, omraade }) {
+    if (type === "energimoduler/abonner_bil") { cb(bilen()); return Promise.resolve(() => {}); }
     lyttere.set(cb, omraade);
     if (data) cb(data[omraade]);
     return Promise.resolve(() => lyttere.delete(cb));
   },
 };
+
+/** En opdigtet bil. Dagene regnes baglæns fra i dag, så kortet altid ser ud som i brug. */
+function bilen() {
+  const dag = (n, t) => new Date(Date.parse(`${datoFor(Date.now(), 0)}T00:00:00Z`) - n * 24 * TIME + t * TIME).toISOString();
+  const ladninger = [[1, 20.4, 2.1, 22.3, 18.9, 1.9], [4, 21.2, 1.6, 16.8, 12.6, 1.2], [6, 10.5, 0.4, 34.1, null, 3.4], [9, 20.8, 2.6, 27.4, 25.2, 3.1], [12, 21.6, 1.8, 19.2, 13.1, 1.4]]
+    .map(([n, t, varer, kwh, kr, co2Kg]) => ({ start: dag(n, t), slut: dag(n, t + varer), kwh, sted: kr == null ? "ude" : "hjemme", kr, co2Kg }));
+  const aar = Number(datoFor(Date.now(), 0).slice(0, 4));
+  return {
+    format: 1, navn: "Eksempel", stedKendt: true, fastpris: null, pris: { moms: true, tillaeg: 0 }, siden: `${aar - 1}-03-02T10:00:00Z`,
+    maaned: { maaned: datoFor(Date.now(), 0).slice(0, 7), antal: 8, kwh: 176, kr: { sum: 114, kwh: 142 }, co2Kg: { sum: 15.8, kwh: 176 } },
+    aar: { aar, hjemme: { antal: 83, kwh: 1612 }, ude: { antal: 12, kwh: 418 }, ukendt: { antal: 0, kwh: 0 } }, ladninger, kilde: raa?.DK1?.kilde,
+  };
+}
 
 /** Eksemplet er fra en bestemt dag. Det flyttes til i dag, og siden skriver, hvilken dag det er fra. */
 function flyt(d) {
@@ -66,7 +80,7 @@ let omraade = "DK1";
 const vaelg = (id, v) => $(id).querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.v === v));
 const saetSprog = (v) => { sprog = v; document.documentElement.lang = v; vaelg("sprog", v); kort.forEach((k) => { k.hass = { language: v, connection }; }); status(); };
 const saetOmraade = (v) => { omraade = v; vaelg("omraade", v); kort.forEach((k) => k.setConfig({ omraade: v })); status(); };
-const saetTema = (v) => { vaelg("tema", v); $("kort").classList.toggle("moerk", v === "moerk"); };
+const saetTema = (v) => { vaelg("tema", v); document.querySelectorAll(".moduler").forEach((m) => m.classList.toggle("moerk", v === "moerk")); };
 
 const klik = (id, f) => $(id).addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) f(b.dataset.v); });
 klik("sprog", (v) => { saetSprog(v); history.replaceState(null, "", `?lang=${v}${location.hash}`); });
@@ -78,8 +92,8 @@ document.querySelectorAll(".script").forEach(async (b) => {
   try { const r = await fetch(b.dataset.fil); if (r.ok) scripts[b.dataset.fil] = await r.text(); } catch { /* så åbnes filen i stedet */ }
 });
 document.querySelectorAll(".kopi").forEach((b) => b.addEventListener("click", async () => {
-  const { fil, yaml } = b.dataset;
-  const tekst = fil ? scripts[fil] : `${yaml}\nomraade: ${omraade}\n`;
+  const { fil, yaml, bil } = b.dataset;
+  const tekst = fil ? scripts[fil] : bil !== undefined ? `${yaml}\n` : `${yaml}\nomraade: ${omraade}\n`;
   if (b.disabled) return;
   const foer = b.innerHTML;
   try {
