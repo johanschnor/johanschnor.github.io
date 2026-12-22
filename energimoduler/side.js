@@ -1,8 +1,8 @@
 // Viser de rigtige kort uden Home Assistant. energimoduler.js og visning.js er
 // uændrede kopier fra https://github.com/johanschnor/energimoduler; her er kun
-// det, Home Assistant ellers leverer: tallene, sproget og rammen om kortet.
+// det, Home Assistant ellers leverer: tallene (et fast eksempel), sproget og
+// rammen om kortet.
 
-const TAL = "https://raw.githubusercontent.com/johanschnor/energimoduler/refs/heads/tal/tal.json";
 const TIME = 3600000;
 const $ = (id) => document.getElementById(id);
 
@@ -16,7 +16,6 @@ const { dansk, datoFor } = await import("./visning.js");
 
 const kort = [...document.querySelectorAll("#kort .modul > :last-child")];
 let data = null;
-let eksempel = false;
 const lyttere = new Map();
 const connection = {
   subscribeMessage(cb, { omraade }) {
@@ -37,32 +36,17 @@ function flyt(d) {
   };
   const skub = midnat(datoFor(Date.now(), 0)) - Date.parse(d.timer[0].tid);
   const ny = (tid) => new Date(Date.parse(tid) + skub).toISOString();
-  return { ...d, fra: d.timer[0].tid, hentet: null, co2Nu: null, timer: d.timer.map((t) => ({ ...t, tid: ny(t.tid) })), mix: d.mix && { ...d.mix, tid: ny(d.mix.tid) } };
+  // Mixet er altid et par timer bagud. Afstanden til "nu" bevares.
+  const mixTid = d.mix && new Date(Math.floor(Date.now() / TIME) * TIME - (Math.floor(Date.parse(d.hentet) / TIME) * TIME - Date.parse(d.mix.tid))).toISOString();
+  return { ...d, fra: d.timer[0].tid, hentet: null, co2Nu: null, timer: d.timer.map((t) => ({ ...t, tid: ny(t.tid) })), mix: d.mix && { ...d.mix, tid: mixTid } };
 }
 
-const hentJson = async (url) => {
-  const r = await fetch(url, { signal: AbortSignal.timeout(8000) });
-  if (!r.ok) throw new Error(r.status);
-  return r.json();
-};
-const gaelder = (d) => d?.timer?.some((t) => dansk(t.tid).dato === datoFor(Date.now(), 0) && t.pris != null);
-
-async function hent() {
-  let ny = null;
-  try { ny = await hentJson(TAL); } catch { /* så bruges eksemplet */ }
-  eksempel = !(gaelder(ny?.DK1) && gaelder(ny?.DK2));
-  if (eksempel) {
-    try { ny = Object.fromEntries(Object.entries(await hentJson("eksempel.json")).map(([k, v]) => [k, flyt(v)])); }
-    catch { ny = { DK1: { fejl: "ingen_data" }, DK2: { fejl: "ingen_data" } }; }
-  } else {
-    // Tallene hentes en gang i timen, så "lige nu" er timens tal, når målingen er for gammel.
-    for (const d of Object.values(ny)) {
-      d.sidst = d.hentet;
-      if (Date.now() - Date.parse(d.hentet) > TIME) d.co2Nu = null;
-      d.hentet = null;
-    }
-  }
-  data = ny;
+let raa = null;
+async function vis() {
+  try {
+    raa ??= await fetch("eksempel.json").then((r) => (r.ok ? r.json() : Promise.reject(new Error(r.status))));
+    data = Object.fromEntries(Object.entries(raa).map(([k, v]) => [k, flyt(v)]));
+  } catch { data = { DK1: { fejl: "ingen_data" }, DK2: { fejl: "ingen_data" } }; }
   for (const [cb, omraade] of lyttere) cb(data[omraade]);
   status();
 }
@@ -71,10 +55,10 @@ function status() {
   if (!data) return;
   const da = sprog === "da";
   const d = data[omraade];
-  const vis = (tid, o) => new Intl.DateTimeFormat(da ? "da-DK" : "en-GB", { timeZone: "Europe/Copenhagen", ...o }).format(new Date(tid));
-  $("status").textContent = d.fejl ? "" : eksempel
-    ? (da ? "Et eksempel med tal fra " : "An example with figures from ") + vis(d.fra, { day: "numeric", month: "long", year: "numeric" }) + "."
-    : (da ? "Tal fra Energinet, hentet kl. " : "Figures from Energinet, fetched at ") + vis(d.sidst, { hour: "2-digit", minute: "2-digit" }) + (da ? "." : " Danish time.");
+  const dato = d.fra && new Intl.DateTimeFormat(da ? "da-DK" : "en-GB", { timeZone: "Europe/Copenhagen", day: "numeric", month: "long", year: "numeric" }).format(new Date(d.fra));
+  $("status").textContent = !dato ? "" : da
+    ? `Et eksempel med tal fra ${dato}, vist som i dag. I Home Assistant får du dagens egne tal.`
+    : `An example with figures from ${dato}, shown as today. In Home Assistant you get the day’s own figures.`;
 }
 
 let sprog = document.documentElement.lang === "da" ? "da" : "en";
@@ -99,5 +83,5 @@ document.querySelectorAll(".kopi").forEach((b) => b.addEventListener("click", as
 saetOmraade(omraade);
 saetSprog(sprog);
 saetTema("lys");
-await hent();
-setInterval(hent, 15 * 60000);
+await vis();
+setInterval(vis, 15 * 60000); // så eksemplet følger med over midnat
