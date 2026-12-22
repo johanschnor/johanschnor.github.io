@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Energimoduler til Home Assistant: elpris og CO₂</title>
+<meta name="description" content="Gratis kort til Home Assistant med dagens elpris, CO₂ og produktionsmix i Danmark. Direkte fra Energinet, uden konto. Prøv dem her på siden.">
+<meta property="og:title" content="Energimoduler til Home Assistant">
+<meta property="og:description" content="Gratis kort med dagens elpris, CO₂ og produktionsmix i Danmark. Direkte fra Energinet, uden konto.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://johanschnor.github.io/energimoduler/">
+<link rel="canonical" href="https://johanschnor.github.io/energimoduler/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>/* Same design as johanschnor.github.io: white, black text, grey body, bold uppercase headings, thin lines. */
+:root{--background:#fff;--foreground:#0a0a0a;--muted-foreground:#737373;--border:#e5e5e5;--soft:#f5f5f5}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--background);color:var(--foreground);font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:56rem;min-height:100vh;margin:0 auto;padding:4rem 1.5rem}
+@media (min-width:640px){main{padding:6rem 3rem}}
+.content{max-width:44rem}
+a{color:inherit;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--border)}
+a:hover,a:focus-visible{text-decoration-color:currentColor}
+.back{display:inline-block;font-size:.875rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;text-decoration:none;margin-bottom:3rem}
+.back:hover{text-decoration:underline}
+.mark{display:flex;align-items:center;gap:.75rem;margin-bottom:1rem}
+.mark img{width:36px;height:36px;border-radius:8px}
+.logo{display:block;width:110px;height:auto;margin-bottom:1.5rem}
+h1{font-size:1.875rem;line-height:2.25rem;font-weight:700;text-transform:uppercase;letter-spacing:-.01em}
+h1 a{text-decoration:none}
+.content>h1{margin-bottom:.75rem}
+h2{font-size:1rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;margin:3rem 0 .75rem}
+h3{font-size:1rem;font-weight:700;margin:2rem 0 .5rem}
+p,li,td{color:var(--muted-foreground)}
+strong,b,th{color:var(--foreground)}
+p+p{margin-top:.75rem}
+ul,ol{padding-left:1.25rem;margin:.75rem 0}
+li{margin:.35rem 0}
+nav.sub{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;font-size:.875rem;margin:1rem 0 2.5rem;padding-bottom:1.25rem;border-bottom:1px solid var(--border)}
+.button{display:inline-block;margin:1.25rem 0 .5rem;padding:.7rem 1.25rem;background:var(--foreground);color:var(--background);font-size:.875rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;text-decoration:none}
+.button:hover{opacity:.85;text-decoration:none}
+code{font-family:ui-monospace,Menlo,monospace;font-size:.875em;background:var(--soft);padding:.1em .35em;overflow-wrap:anywhere;color:var(--foreground)}
+pre{background:var(--soft);border:1px solid var(--border);padding:.75rem 1rem;overflow-x:auto;margin:.75rem 0}
+pre code{background:none;padding:0}
+img:not(.logo):not(.mark img){max-width:100%;height:auto;border:1px solid var(--border);display:block;margin:1.5rem 0}
+hr{border:0;border-top:1px solid var(--border);margin:3rem 0}
+.table-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.9rem;margin:.75rem 0}
+th,td{text-align:left;padding:.5rem .75rem .5rem 0;border-bottom:1px solid var(--border);vertical-align:top}
+.small,.legal{font-size:.875rem;color:var(--muted-foreground)}
+.legal{margin-top:3rem}
+footer{margin-top:7rem;padding-top:1.25rem;border-top:1px solid var(--border)}
+footer p{color:var(--foreground)}
+.hand{font-weight:600}
+.hand.big{font-size:1.5rem;line-height:2rem}
+.hand.small{font-size:1rem;line-height:1.5rem;font-weight:400;color:var(--muted-foreground)}
+footer nav{margin-top:1rem;display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;font-size:.875rem}
+footer nav a{text-decoration:none}
+footer nav a:hover{text-decoration:underline}
+/* Sproget: kun det valgte vises. */
+html[lang=da] [lang=en],html[lang=en] [lang=da]{display:none}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:1rem}
+.valg{display:inline-flex;border:1px solid var(--foreground)}
+.valg button{font:inherit;font-size:.8125rem;font-weight:700;padding:.35rem .75rem;border:0;background:none;color:inherit;cursor:pointer}
+.valg button[aria-pressed=true]{background:var(--foreground);color:var(--background)}
+button:focus-visible{outline:2px solid #16a34a;outline-offset:2px}
+.styring{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem;margin:1rem 0}
+.styring p{flex-basis:100%;margin:0}
+.moduler{display:grid;gap:1.5rem;padding:1.5rem;border:1px solid var(--border);background:#fafafa;--primary-text-color:#141414;--secondary-text-color:#5e5e5e;--disabled-text-color:#bdbdbd;--divider-color:#e0e0e0;--card-background-color:#fff}
+.moduler.moerk{background:#111;--primary-text-color:#e1e1e1;--secondary-text-color:#9b9b9b;--disabled-text-color:#6f6f6f;--divider-color:#3a3a3a;--card-background-color:#1c1c1c;--foreground:#e1e1e1;--muted-foreground:#9b9b9b;--background:#111}
+.modul{display:grid;gap:1rem;align-items:start}
+.modul+.modul{border-top:1px solid var(--divider-color);padding-top:1.5rem}
+.om h3{margin:0 0 .35rem;color:var(--foreground)}
+.om p{font-size:.9375rem}
+.kopi{margin-top:.75rem;font:inherit;font-size:.8125rem;font-weight:700;padding:.35rem .75rem;border:1px solid var(--foreground);background:none;color:var(--foreground);cursor:pointer}
+@media (min-width:700px){.modul{grid-template-columns:1fr 22rem;gap:2rem}}
+@media (max-width:480px){.moduler{padding:1rem}}
+</style>
+<script>
+// Dansk til danske browsere, engelsk til alle andre. ?lang=en eller ?lang=da vælger selv.
+document.documentElement.lang = new URLSearchParams(location.search).get("lang") || ((navigator.language || "").startsWith("da") ? "da" : "en");
+</script>
+</head>
+<body>
+<main>
+<div class="top"><a class="back" href="../">← <span lang="da">Projekter</span><span lang="en">Projects</span></a>
+<div class="valg" id="sprog" role="group" aria-label="Sprog / Language"><button type="button" data-v="da">Dansk</button><button type="button" data-v="en">English</button></div></div>
+<div class="content">
+<h1>Energimoduler</h1>
+<nav class="sub"><a href="#moduler"><span lang="da">Prøv modulerne</span><span lang="en">Try the modules</span></a><a href="#installation"><span lang="da">Installation</span><span lang="en">Installation</span></a><a href="#pris"><span lang="da">Hvad er med i prisen?</span><span lang="en">What the price covers</span></a><a href="#sensorer"><span lang="da">Sensorer</span><span lang="en">Sensors</span></a></nav>
+<p lang="da"><strong>Dagens elpris og CO₂ på dit eget dashboard.</strong> Tre små kort til Home Assistant, der viser, hvornår strømmen i Danmark er billig og grøn, og hvor den kommer fra.</p><p lang="en"><strong>Today’s power price and CO₂ on your own dashboard.</strong> Three small cards for Home Assistant that show when power in Denmark is cheap and green, and where it comes from.</p>
+<p lang="da">Tallene hentes direkte fra Energinet til din egen Home Assistant. Du skal ikke bruge en konto eller en nøgle.</p><p lang="en">The figures go straight from Energinet to your own Home Assistant. You do not need an account or a key.</p>
+<p lang="da"><strong>Gratis og åben kildekode (MIT).</strong></p><p lang="en"><strong>Free and open source (MIT).</strong></p>
+<a class="button" href="https://my.home-assistant.io/redirect/hacs_repository/?owner=johanschnor&amp;repository=energimoduler&amp;category=integration"><span lang="da">Åbn i HACS</span><span lang="en">Open in HACS</span></a> <a class="button" href="https://github.com/johanschnor/energimoduler/archive/refs/heads/main.zip"><span lang="da">Download ZIP</span><span lang="en">Download ZIP</span></a> <a class="button" href="https://github.com/johanschnor/energimoduler"><span lang="da">Kildekode</span><span lang="en">Source code</span></a>
+</div>
+
+<h2 id="moduler"><span lang="da">Prøv modulerne</span><span lang="en">Try the modules</span></h2>
+<p lang="da">Det her er de rigtige kort. I Home Assistant følger farverne dit eget tema.</p><p lang="en">These are the real cards. In Home Assistant the colours follow your own theme.</p>
+<div class="styring">
+<div class="valg" id="omraade" role="group" aria-label="Område / Area"><button type="button" data-v="DK1"><span lang="da">Vestdanmark</span><span lang="en">West Denmark</span></button><button type="button" data-v="DK2"><span lang="da">Østdanmark</span><span lang="en">East Denmark</span></button></div>
+<div class="valg" id="tema" role="group" aria-label="Tema / Theme"><button type="button" data-v="lys"><span lang="da">Lyst</span><span lang="en">Light</span></button><button type="button" data-v="moerk"><span lang="da">Mørkt</span><span lang="en">Dark</span></button></div>
+<p class="small" id="status" aria-live="polite"></p>
+</div>
+<div class="moduler" id="kort">
+<section class="modul">
+<div class="om"><h3><span lang="da">Elpris</span><span lang="en">Power price</span></h3>
+<p lang="da">Prisen time for time i dag og i morgen. Tryk på en søjle for at se prisen, eller på Forklaring for de billigste 3 timer i træk.</p><p lang="en">The price hour by hour, today and tomorrow. Tap a bar to see the price, or Details for the cheapest 3 hours in a row.</p>
+<button type="button" class="kopi" data-yaml="type: custom:energimoduler-elpris"><span lang="da">Kopiér YAML</span><span lang="en">Copy YAML</span></button></div>
+<energimoduler-elpris></energimoduler-elpris>
+</section>
+<section class="modul">
+<div class="om"><h3><span lang="da">CO₂</span><span lang="en">CO₂</span></h3>
+<p lang="da">Hvor meget CO₂ strømmen udleder, time for time. Målt for de timer, der er gået, og en prognose for resten.</p><p lang="en">How much CO₂ the power emits, hour by hour. Measured for the hours that have passed, and a forecast for the rest.</p>
+<button type="button" class="kopi" data-yaml="type: custom:energimoduler-co2"><span lang="da">Kopiér YAML</span><span lang="en">Copy YAML</span></button></div>
+<energimoduler-co2></energimoduler-co2>
+</section>
+<section class="modul">
+<div class="om"><h3><span lang="da">Elnettet lige nu</span><span lang="en">The grid right now</span></h3>
+<p lang="da">Hvor strømmen kommer fra, og fire nøgletal. Du kan også nøjes med det ene.</p><p lang="en">Where the power comes from, and four key figures. You can also show just one of the two.</p>
+<button type="button" class="kopi" data-yaml="type: custom:energimoduler-mix"><span lang="da">Kopiér YAML</span><span lang="en">Copy YAML</span></button></div>
+<energimoduler-mix></energimoduler-mix>
+</section>
+</div>
+<noscript><p>Modulerne kræver JavaScript. / The modules need JavaScript.</p></noscript>
+
+<div class="content">
+<h2 id="installation">Installation</h2>
+<p lang="da">Kræver Home Assistant 2026.1 eller nyere og <a href="https://hacs.xyz/">HACS</a>. Alle tre kort følger med, og du vælger selv, hvilke du vil bruge.</p><p lang="en">Requires Home Assistant 2026.1 or later and <a href="https://hacs.xyz/">HACS</a>. All three cards are included, and you choose which to use.</p>
+<ol lang="da"><li>Åbn <a href="https://my.home-assistant.io/redirect/hacs_repository/?owner=johanschnor&amp;repository=energimoduler&amp;category=integration">Energimoduler i HACS</a>, og vælg <strong>Download</strong>. Virker linket ikke, så tilføj <code>https://github.com/johanschnor/energimoduler</code> under <strong>Brugerdefinerede repositories</strong> i HACS med typen <strong>Integration</strong>.</li><li>Genstart Home Assistant.</li><li>Gå til <strong>Indstillinger → Enheder og tjenester → Tilføj integration</strong>, og vælg <strong>Energimoduler</strong>. Vælg derefter dit område: DK1 er vest for Storebælt, DK2 er øst for.</li><li>Åbn dit dashboard, vælg <strong>Rediger → Tilføj kort</strong>, og søg efter <strong>Energimoduler</strong>.</li></ol><ol lang="en"><li>Open <a href="https://my.home-assistant.io/redirect/hacs_repository/?owner=johanschnor&amp;repository=energimoduler&amp;category=integration">Energimoduler in HACS</a> and choose <strong>Download</strong>. If the link does not work, add <code>https://github.com/johanschnor/energimoduler</code> under <strong>Custom repositories</strong> in HACS with the type <strong>Integration</strong>.</li><li>Restart Home Assistant.</li><li>Go to <strong>Settings → Devices &amp; services → Add integration</strong> and choose <strong>Energimoduler</strong>. Then choose your area: DK1 is west of the Great Belt, DK2 is east of it.</li><li>Open your dashboard, choose <strong>Edit → Add card</strong> and search for <strong>Energimoduler</strong>.</li></ol>
+<p lang="da"><strong>Uden HACS:</strong> download ZIP-filen, kopiér mappen <code>custom_components/energimoduler</code> til <code>config/custom_components/</code>, og fortsæt fra trin 2.</p><p lang="en"><strong>Without HACS:</strong> download the ZIP file, copy the folder <code>custom_components/energimoduler</code> to <code>config/custom_components/</code>, and continue from step 2.</p>
+
+<h2 id="pris"><span lang="da">Hvad er med i prisen?</span><span lang="en">What the price covers</span></h2>
+<p lang="da">Kortene viser spotprisen med moms, uden transport og elafgift. I Home Assistant kan du slå momsen fra eller lægge et fast beløb til pr. kWh. Transporttariffer, der skifter i løbet af dagen, er ikke med endnu. Den billigste time kan derfor være en anden, når transporten regnes med.</p><p lang="en">The cards show the spot price including VAT, without transport and electricity tax. In Home Assistant you can turn VAT off or add a fixed amount per kWh. Transport tariffs that change during the day are not included yet, so the cheapest hour may be a different one once transport is counted.</p>
+
+<h2 id="sensorer"><span lang="da">Sensorer til automatiseringer</span><span lang="en">Sensors for automations</span></h2>
+<p lang="da">Du får også fem sensorer: elpris, CO₂, vedvarende andel, billigste time og grønneste time. Med dem kan du for eksempel starte opvaskemaskinen, når strømmen er billigst.</p><p lang="en">You also get five sensors: power price, CO₂, renewable share, cheapest hour and greenest hour. Use them to start the dishwasher when power is cheapest, for example.</p>
+
+<h2><span lang="da">Om tallene</span><span lang="en">About the figures</span></h2>
+<p lang="da">Kilde: <a href="https://www.energidataservice.dk">Energinet, Energi Data Service</a> (CC BY 4.0). Affald tæller ikke som vedvarende, fordi en del af det er plast og andet fossilt. Projektet er ikke lavet af eller for Energinet.</p><p lang="en">Source: <a href="https://www.energidataservice.dk">Energinet, Energi Data Service</a> (CC BY 4.0). Waste does not count as renewable, because some of it is plastic and other fossil material. This project is not affiliated with Energinet.</p>
+<p class="legal"><span lang="da">Fejl eller ønsker</span><span lang="en">Bugs or requests</span>: <a href="https://github.com/johanschnor/energimoduler/issues">GitHub</a> · <a href="mailto:contact.offlist@gmail.com">contact.offlist@gmail.com</a></p>
+</div>
+  <footer>
+    <p class="hand big">Johan Schnor</p>
+    <p class="hand small">Building to understand global business systems.</p>
+    <nav>
+      <a href="mailto:contact.offlist@gmail.com">Mail</a>
+      <a href="https://www.linkedin.com/in/johanschnor/" target="_blank" rel="noreferrer">LinkedIn</a>
+      <a href="https://github.com/johanschnor" target="_blank" rel="noreferrer">GitHub</a>
+      <a href="https://mcprush.com/johanschnor" target="_blank" rel="noreferrer">MCP</a>
+    </nav>
+  </footer>
+</main>
+<script type="module" src="side.js"></script>
+</body>
+</html>
