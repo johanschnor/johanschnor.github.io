@@ -57,6 +57,13 @@
   .status { display:flex; justify-content:space-between; gap:1rem; padding:.6rem 1rem; border-top:1px solid var(--border); background:#fafafa; font-size:.75rem; line-height:1.1rem; color:var(--muted-foreground); }
   .status b { font-weight:400; white-space:nowrap; }
 
+  /* Contact: plain links with the name underneath */
+  .contact { margin-top:3.5rem; text-align:center; }
+  .contact nav { display:flex; flex-wrap:wrap; justify-content:center; gap:.25rem 1.25rem; font-size:.875rem; }
+  .contact nav a { color:var(--muted-foreground); }
+  .contact nav a:hover, .contact nav a:focus-visible { color:var(--foreground); text-decoration:underline; text-underline-offset:4px; outline:none; }
+  .contact p { margin-top:.5rem; font-size:.875rem; font-weight:600; }
+
   @media (min-width:640px) { main { padding:4rem 3rem; } .item svg { width:96px; } }
   @media (max-width:480px) { .status { flex-direction:column; gap:.25rem; } }
   @media (prefers-reduced-motion:reduce) { * { transition:none !important; } }
@@ -90,6 +97,15 @@
 <main>
   <h1 class="sr">Johan Schnor, projects</h1>
   <ul class="grid" id="grid"></ul>
+  <footer class="contact">
+    <nav aria-label="Contact">
+      <a href="mailto:contact.offlist@gmail.com">Mail</a>
+      <a href="https://www.linkedin.com/in/johanschnor/" target="_blank" rel="noreferrer">LinkedIn</a>
+      <a href="https://github.com/johanschnor" target="_blank" rel="noreferrer">GitHub</a>
+      <a href="https://mcprush.com/johanschnor" target="_blank" rel="noreferrer">MCP</a>
+    </nav>
+    <p>Johan Schnor</p>
+  </footer>
 </main>
 
 <div class="backdrop" id="backdrop">
@@ -138,9 +154,6 @@ const PROJECTS = [
   { id:"eops", name:"EOPS", meta:"Odoo · Business Central · Monitor ERP · 2026",
     desc:"Energy-Optimized Production Scheduling. Reschedules production orders to the lowest-cost, lowest-carbon hours while enforcing every lead time and due date, with hourly day-ahead price and CO₂ for every EU price zone. For Odoo, Business Central and Monitor ERP. Free to use, runs on your own server.",
     files:[["Info","eops/","PAGE"],["Download on PyPI","https://pypi.org/project/eops-server/","WEB"],["Source ZIP","https://github.com/johanschnor/eops-server/archive/refs/heads/main.zip","ZIP"],["Source on GitHub","https://github.com/johanschnor/eops-server","GIT"]] },
-  { id:"contact", name:"Johan Schnor", meta:"Contact",
-    desc:"Building to understand global business systems.",
-    files:[["Mail","mailto:contact.offlist@gmail.com","MAIL"],["LinkedIn","https://www.linkedin.com/in/johanschnor/","WEB"],["GitHub","https://github.com/johanschnor","GIT"],["MCP","https://mcprush.com/johanschnor","MCP"]] },
 ];
 
 const BADGE = { BUY:"#0a0a0a", PAGE:"#0a0a0a", WEB:"#0a0a0a", GIT:"#0a0a0a", NPM:"#0a0a0a", MCP:"#0a0a0a", MAIL:"#0a0a0a", ZIP:"#0a0a0a" };
