@@ -59,22 +59,28 @@ footer nav a:hover{text-decoration:underline}</style>
 <a class="back" href="https://johanschnor.github.io/">← Projects</a>
 <div class="content">
 <div class="mark"><img src="icon.png" alt="" width="36" height="36"><h1>Cashfloow for Xero</h1></div>
-<nav class="sub"><a href="#get-started">Get started</a><a href="#what-you-can-ask">Questions</a><a href="#how-it-works">How it works</a><a href="https://github.com/johanschnor/cashfloow-xero">Source on GitHub</a></nav>
+<nav class="sub"><a href="#get-started">Get started</a><a href="#what-you-can-ask">Questions</a><a href="#how-it-works">How it works</a><a href="#links">GitHub, npm and MCP</a></nav>
 
-<p><strong>Ask Claude about your company's money, straight from your books in Xero.</strong> Cashfloow for Xero is an extension for Claude Desktop. It gives Claude finished analyses instead of raw bookkeeping: when cash is lowest over the next 13 weeks, which customers tie up cash, and what looks wrong.</p>
+<p><strong>Ask Claude about your company's money, straight from your books in Xero.</strong> Cashfloow for Xero is an extension for Claude Desktop and an npm package for other MCP clients. It gives Claude finished analyses instead of raw bookkeeping: when cash is lowest over the next 13 weeks, which customers tie up cash, and what looks wrong.</p>
 <p>It works together with Xero's own connector in Claude, needs no keys and never writes anything anywhere.</p>
 
 <p><strong>Free and open source (MIT).</strong></p>
 <a class="button" href="https://github.com/johanschnor/cashfloow-xero/releases/latest/download/cashfloow-xero.mcpb">Download for Claude Desktop</a>
 
 <h2 id="get-started">Get started</h2>
-<p>You need Claude Desktop on Mac or Windows and an organisation in Xero.</p>
+<p>For the extension you need Claude Desktop on Mac or Windows and an organisation in Xero.</p>
 <ol>
 <li><strong>Connect Xero.</strong> In Claude, go to <strong>Settings → Connectors</strong> and connect <strong>Xero</strong>. You log in to Xero and choose the organisation there.</li>
 <li><strong>Install.</strong> <a href="https://github.com/johanschnor/cashfloow-xero/releases/latest/download/cashfloow-xero.mcpb">Download</a> the file <code>cashfloow-xero.mcpb</code> and double-click it. Claude Desktop opens the extension. If it does not, go to <strong>Settings → Extensions → Advanced settings → Install extension</strong>.</li>
 <li><strong>Ask.</strong> Start a new chat with both Xero and Cashfloow for Xero turned on, and write e.g. <em>"Give me a 13-week cash forecast for my Xero organisation."</em></li>
 </ol>
 <p>Claude reads invoices, bills and the aged reports page by page, so the first answer takes a minute. Without Xero you can try everything on a made-up sample company.</p>
+<h3>Claude Code and other MCP clients</h3>
+<p>With Node.js 18 or newer, add it to Claude Code:</p>
+<pre><code>claude mcp add cashfloow-xero -- npx -y cashfloow-xero</code></pre>
+<p>In other MCP clients, the command is:</p>
+<pre><code>npx -y cashfloow-xero</code></pre>
+<p>The client also needs access to Xero's own connector to read your books.</p>
 
 <h2 id="what-you-can-ask">What you can ask</h2>
 <div class="table-wrap"><table>
@@ -109,7 +115,14 @@ footer nav a:hover{text-decoration:underline}</style>
 <ul>
 <li>Cashfloow runs on your computer. Data only goes between Xero, Claude and your computer. Nothing is sent to me.</li>
 <li>The extension only reads what Claude passes to it. It cannot create, change or delete anything in Xero.</li>
-<li>To stop, remove the extension in Claude Desktop, or disconnect Xero under Settings → Connectors.</li>
+<li>To stop, remove the extension in Claude Desktop (or the server in your MCP client), or disconnect Xero under Settings → Connectors.</li>
+</ul>
+
+<h2 id="links">GitHub, npm and MCP</h2>
+<ul>
+<li><strong>Source code and releases:</strong> <a href="https://github.com/johanschnor/cashfloow-xero">github.com/johanschnor/cashfloow-xero</a></li>
+<li><strong>npm package:</strong> <a href="https://www.npmjs.com/package/cashfloow-xero">npmjs.com/package/cashfloow-xero</a></li>
+<li><strong>MCP listing:</strong> in the official MCP Registry as <code>io.github.johanschnor/cashfloow-xero</code></li>
 </ul>
 
 <p class="legal">Cashfloow for Xero builds on <a href="https://github.com/johanschnor/cashfloow">Cashfloow</a>, which is open source. Not affiliated with, endorsed by or developed by Xero. Questions: <a href="mailto:contact.offlist@gmail.com">contact.offlist@gmail.com</a></p>
