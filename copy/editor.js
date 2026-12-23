@@ -282,29 +282,79 @@ function zip(files) {
   return new Blob([...out, ...dir, end], { type:"application/zip" });
 }
 
+/* ---------- Payment ---------- */
+// The Stripe Payment Link (https://buy.stripe.com/...). Empty means downloads are free.
+const BUY = "https://buy.stripe.com/eVq9AS3OG9Jz6sP1clgjC0a";
+const CHECK = "https://offlist.onrender.com/api/landingpage/tjek?session_id=";
+const PAID = KEY + "-purchase";
+const SESSION = /^cs_(test|live)_[A-Za-z0-9]{10,200}$/;
+const store = {
+  get: () => { try { return localStorage.getItem(PAID); } catch { return null; } },
+  set: id => { try { id ? localStorage.setItem(PAID, id) : localStorage.removeItem(PAID); } catch {} },
+};
+// buy: not paid. checking: asking Stripe. paid. retry: could not get an answer. waiting: payment not through yet.
+let pay = BUY ? "buy" : "free", purchase = null, notFound = false;
+
+async function checkPayment() {
+  pay = "checking"; notFound = false; renderPay();
+  try {
+    const r = await fetch(CHECK + encodeURIComponent(purchase), { signal:AbortSignal.timeout(90000) });
+    const answer = await r.json();
+    if (answer.betalt === true) { pay = "paid"; store.set(purchase); }
+    else if (r.status === 402) pay = "waiting";
+    else if ([400, 403, 404].includes(r.status)) { pay = "buy"; notFound = true; if (store.get() === purchase) store.set(null); purchase = null; }
+    else pay = "retry";
+  } catch { pay = "retry"; }
+  renderPay();
+}
+
 /* ---------- Done ---------- */
 const FAVICON = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect x="4" y="4" width="24" height="24" fill="#fff" stroke="#e5e5e5" stroke-width="1"/></svg>\n';
+let downloaded = false;
 function download() {
-  const { html, skipped } = build();
-  const url = URL.createObjectURL(zip([["index.html", html], ["favicon.svg", FAVICON], ["README.md", README]]));
+  const url = URL.createObjectURL(zip([["index.html", build().html], ["favicon.svg", FAVICON], ["README.md", README]]));
   const a = Object.assign(document.createElement("a"), { href:url, download:"landingpage.zip" });
   document.body.append(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 60000);
-  return skipped;
+  downloaded = true; renderPay();
+}
+function renderPay() {
+  const open = pay === "free" || pay === "paid";
+  $("pay-text").textContent = {
+    buy: (notFound ? "We could not find that purchase. If you have paid, write to contact.offlist@gmail.com. " : "") + "Pay once with Stripe. Your page is saved here while you pay, and you can change it and download it again afterwards.",
+    checking: "Checking your payment… This can take up to a minute.",
+    waiting: "Your payment has not gone through yet. Try again in a moment.",
+    retry: "We could not check your payment right now. Try again in a moment.",
+    paid: downloaded ? "landingpage.zip has been downloaded. Open index.html to see your page." : "Thank you. Your page is ready to download.",
+    free: "landingpage.zip has been downloaded. Open index.html to see your page.",
+  }[pay];
+  $("get").textContent = { buy:"Download for $1", checking:"Checking…" }[pay] || (open ? (downloaded ? "Download again" : "Download") : "Try again");
+  $("get").disabled = pay === "checking";
+  $("publish").hidden = !(open && downloaded);
+  $("price").hidden = open;
+}
+$("get").addEventListener("click", () => {
+  if (pay === "buy") { save(); location.href = BUY; }
+  else if (pay === "waiting" || pay === "retry") checkPayment();
+  else download();
+});
+let previewUrl;
+function showDone() {
+  const { html, skipped } = build();
+  $("skipped").hidden = !skipped.length;
+  $("skipped").textContent = `Left out because the link is missing or not valid: ${skipped.join(", ")}.`;
+  if (previewUrl) URL.revokeObjectURL(previewUrl);
+  previewUrl = URL.createObjectURL(new Blob([html], { type:"text/html" }));
+  $("preview").contentWindow.location.replace(previewUrl);
+  renderPay();
+  if (!$("done-dialog").open) $("done-dialog").showModal();
 }
 $("done").addEventListener("click", () => {
   menu(false);
   if (!state.name.trim()) { $("name").focus(); return toast("Write your name first"); }
-  const skipped = download();
-  $("skipped").hidden = !skipped.length;
-  $("skipped").textContent = `Left out because the link is missing or not valid: ${skipped.join(", ")}.`;
-  $("done-dialog").showModal();
-});
-$("again").addEventListener("click", download);
-$("preview").addEventListener("click", () => {
-  const url = URL.createObjectURL(new Blob([build().html], { type:"text/html" }));
-  window.open(url, "_blank");
-  setTimeout(() => URL.revokeObjectURL(url), 60000);
+  downloaded = false;
+  if (pay === "free" || pay === "paid") download();
+  showDone();
 });
 
 /* ---------- Toast ---------- */
@@ -334,5 +384,16 @@ function toast(text, undo) {
   $("editor-style").before(doc.querySelector("style"));
   document.body.prepend(doc.querySelector("body > svg"));
   $("name").value = state.name;
-  renderGrid(); renderLinks();
+  renderGrid(); renderLinks(); renderPay();
+
+  // Back from Stripe, or opened from the link in the receipt mail.
+  const id = new URLSearchParams(location.search).get("session_id");
+  if (id) history.replaceState(null, "", location.pathname);
+  if (!BUY) return;
+  const back = SESSION.test(id || "");
+  purchase = back ? id : store.get();
+  if (!purchase) return;
+  if (back) { store.set(id); if (state.name.trim()) showDone(); }
+  await checkPayment();
+  if (back && pay === "paid" && !$("done-dialog").open) toast("Thank you. Press Done to download your page.");
 })();

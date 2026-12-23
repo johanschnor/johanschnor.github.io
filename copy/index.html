@@ -58,6 +58,9 @@
   .rows li { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) 5.25rem 1.75rem; gap:.4rem; align-items:center; }
   .foot { flex:none; display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; padding:.75rem 1rem; border-top:1px solid var(--border); background:#fafafa; }
   .foot .gap { flex:1; }
+  #preview { width:100%; height:19rem; border:1px solid var(--border); border-radius:8px; }
+  #publish { display:grid; gap:.5rem; }
+  .price { margin-top:.75rem !important; font-size:.75rem !important; font-weight:400 !important; color:var(--muted-foreground); }
   .find { display:flex; gap:.5rem; }
   .repos { list-style:none; display:grid; }
   .repos label { display:flex; gap:.65rem; align-items:flex-start; padding:.5rem .25rem; border-top:1px solid var(--border); font-size:.875rem; cursor:pointer; }
@@ -97,6 +100,7 @@
     <ul class="links" id="links"></ul>
     <button class="link" id="add-link" type="button" style="margin-top:.75rem">+ Add link</button>
     <input id="name" aria-label="Your name" placeholder="Your name" autocomplete="name">
+    <p class="price" id="price" hidden>Free to build. $1 to download.</p>
   </footer>
 </main>
 
@@ -144,20 +148,22 @@
     <div class="title"><span id="dtitle">Your page is ready</span></div>
   </div>
   <div class="body">
-    <p><b>landingpage.zip</b> has been downloaded. Open index.html to see your page.</p>
+    <iframe id="preview" title="Preview of your page"></iframe>
     <p id="skipped" hidden></p>
-    <h2>Put it online for free with GitHub Pages</h2>
-    <ol>
-      <li>Create a public repository on <a href="https://github.com/new" target="_blank" rel="noreferrer">GitHub</a> named <b>your-username.github.io</b></li>
-      <li>Unzip the file and upload what is inside to the repository</li>
-      <li>Wait a minute and open https://your-username.github.io</li>
-    </ol>
+    <p id="pay-text" role="status"></p>
+    <div id="publish" hidden>
+      <h2>Put it online for free with GitHub Pages</h2>
+      <ol>
+        <li>Create a public repository on <a href="https://github.com/new" target="_blank" rel="noreferrer">GitHub</a> named <b>your-username.github.io</b></li>
+        <li>Unzip the file and upload what is inside to the repository</li>
+        <li>Wait a minute and open https://your-username.github.io</li>
+      </ol>
+    </div>
   </div>
   <div class="foot">
-    <button class="btn" id="preview" type="button">Preview</button>
-    <button class="btn" id="again" type="button">Download again</button>
+    <button class="btn" type="button" data-close>Keep editing</button>
     <span class="gap"></span>
-    <button class="btn dark" type="button" data-close>Keep editing</button>
+    <button class="btn dark" id="get" type="button"></button>
   </div>
 </dialog>
 
