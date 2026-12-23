@@ -410,6 +410,9 @@ const store = {
 // buy: not paid. checking: asking Stripe. paid. retry: could not get an answer. waiting: payment not through yet.
 let pay = BUY ? "buy" : "free", purchase = null, notFound = false;
 
+// The server sleeps when nobody uses it. Waking it now means it is ready when the buyer comes back from Stripe.
+const wake = () => { fetch(new URL("/", CHECK), { mode:"no-cors", cache:"no-store" }).catch(() => {}); };
+
 async function checkPayment() {
   pay = "checking"; notFound = false; renderPay();
   try {
@@ -469,6 +472,7 @@ $("done").addEventListener("click", () => {
   if (!state.name.trim()) { $("name").focus(); return toast("Write your name first"); }
   downloaded = false;
   if (pay === "free" || pay === "paid") download();
+  if (pay === "buy") wake();
   showDone();
 });
 
