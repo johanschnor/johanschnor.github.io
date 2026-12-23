@@ -63,6 +63,8 @@
   .contact nav a { color:var(--muted-foreground); }
   .contact nav a:hover, .contact nav a:focus-visible { color:var(--foreground); text-decoration:underline; text-underline-offset:4px; outline:none; }
   .contact p { margin-top:.5rem; font-size:.875rem; font-weight:600; }
+  .copy { display:inline-block; margin-top:1rem; padding:.35rem .8rem; border:1px solid var(--border); border-radius:8px; font-size:.8125rem; color:var(--muted-foreground); }
+  .copy:hover, .copy:focus-visible { color:var(--foreground); border-color:#a3a3a3; outline:none; }
 
   @media (min-width:640px) { main { padding:4rem 3rem; } .item svg { width:96px; } }
   @media (max-width:480px) { .status { flex-direction:column; gap:.25rem; } }
@@ -105,6 +107,7 @@
       <a href="https://mcprush.com/johanschnor" target="_blank" rel="noreferrer">MCP</a>
     </nav>
     <p>Johan Schnor</p>
+    <a class="copy" href="copy/">Copy my landingpage</a>
   </footer>
 </main>
 

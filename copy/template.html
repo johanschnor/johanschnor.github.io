@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__NAME__</title>
+<meta name="description" content="__DESCRIPTION__">
+<meta property="og:title" content="__NAME__">
+<meta property="og:description" content="__DESCRIPTION__">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+  :root { --background:#fff; --foreground:#0a0a0a; --muted-foreground:#737373; --border:#e5e5e5; --soft:#f5f5f5;  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { -webkit-text-size-adjust:100%; }
+  body { background:var(--background); color:var(--foreground); font:16px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing:antialiased; min-height:100vh; }
+  a { color:inherit; text-decoration:none; }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+
+  /* The desktop: folders only */
+  main { max-width:64rem; min-height:100vh; min-height:100dvh; margin:0 auto; padding:3rem 1rem; display:flex; flex-direction:column; justify-content:center; }
+  .grid { list-style:none; display:flex; flex-wrap:wrap; justify-content:center; gap:2rem .25rem; }
+  .grid li { width:6.5rem; }
+  @media (min-width:640px) { .grid { gap:2rem .5rem; } .grid li { width:7.5rem; } }
+  .item { display:flex; flex-direction:column; align-items:center; gap:.4rem; width:100%; padding:.5rem .25rem; background:none; border:0; border-radius:10px; font:inherit; color:inherit; cursor:pointer; text-align:center; }
+  .item svg { width:84px; height:auto; display:block; transition:transform .15s ease; }
+  .item:hover svg { transform:translateY(-2px); }
+  .item span { font-size:.8125rem; line-height:1.15rem; padding:.05rem .4rem; border-radius:4px; max-width:100%; overflow-wrap:anywhere; }
+  .item:focus-visible { outline:none; }
+  .item:focus-visible span, .item[aria-expanded="true"] span { background:#0a0a0a; color:#fff; }
+  .item:focus-visible svg, .item[aria-expanded="true"] svg { filter:brightness(.92); }
+
+  /* The folder window */
+  .backdrop { position:fixed; inset:0; background:rgba(255,255,255,.55); backdrop-filter:blur(2px); -webkit-backdrop-filter:blur(2px); display:flex; align-items:center; justify-content:center; padding:1rem; opacity:0; pointer-events:none; transition:opacity .18s ease; }
+  .backdrop.open { opacity:1; pointer-events:auto; }
+  .window { width:100%; max-width:40rem; background:#fff; border:1px solid #d4d4d4; border-radius:12px; box-shadow:0 24px 60px rgba(0,0,0,.18), 0 2px 8px rgba(0,0,0,.08); overflow:hidden; transform:scale(.94); transform-origin:var(--ox,50%) var(--oy,50%); transition:transform .2s cubic-bezier(.2,.8,.2,1); }
+  .backdrop.open .window { transform:scale(1); }
+  .bar { position:relative; display:flex; align-items:center; height:2.5rem; padding:0 .875rem; background:linear-gradient(#f7f7f7,#ececec); border-bottom:1px solid #d9d9d9; }
+  .lights { display:flex; gap:.5rem; }
+  .lights i, .lights button { width:12px; height:12px; border-radius:50%; border:0; padding:0; display:block; }
+  .lights button { background:#0a0a0a; cursor:pointer; position:relative; }
+  .lights button::after { content:"×"; position:absolute; inset:0; font:700 10px/12px system-ui; color:#fff; opacity:0; text-align:center; }
+  .lights button:hover::after, .lights button:focus-visible::after { opacity:1; }
+  .lights i:nth-child(2) { background:#a3a3a3; }
+  .lights i:nth-child(3) { background:#d4d4d4; }
+  .title { position:absolute; left:50%; transform:translateX(-50%); display:flex; align-items:center; gap:.4rem; font-size:.8125rem; font-weight:600; color:#3f3f3f; white-space:nowrap; }
+  .title svg { width:16px; height:auto; }
+  .title { max-width:calc(100% - 9rem); }
+  .title span { overflow:hidden; text-overflow:ellipsis; }
+  .title svg { flex:none; }
+  .files { list-style:none; display:grid; grid-template-columns:repeat(auto-fill, minmax(6.5rem, 1fr)); gap:1.25rem .5rem; padding:1.5rem 1rem 1.75rem; min-height:10rem; }
+  .files a { display:flex; flex-direction:column; align-items:center; gap:.35rem; padding:.4rem .25rem; border-radius:8px; text-align:center; }
+  .files a svg { width:52px; height:auto; transition:transform .15s ease; }
+  .files a:hover svg { transform:translateY(-2px); }
+  .files a span { font-size:.8125rem; line-height:1.15rem; padding:.05rem .35rem; border-radius:4px; }
+  .files a:hover span, .files a:focus-visible span { background:#0a0a0a; color:#fff; }
+  .files a:focus-visible { outline:none; }
+  .status { display:flex; justify-content:space-between; gap:1rem; padding:.6rem 1rem; border-top:1px solid var(--border); background:#fafafa; font-size:.75rem; line-height:1.1rem; color:var(--muted-foreground); }
+  .status b { font-weight:400; white-space:nowrap; }
+
+  /* Contact: plain links with the name underneath */
+  .contact { margin-top:3.5rem; text-align:center; }
+  .contact nav { display:flex; flex-wrap:wrap; justify-content:center; gap:.25rem 1.25rem; font-size:.875rem; }
+  .contact nav a { color:var(--muted-foreground); }
+  .contact nav a:hover, .contact nav a:focus-visible { color:var(--foreground); text-decoration:underline; text-underline-offset:4px; outline:none; }
+  .contact p { margin-top:.5rem; font-size:.875rem; font-weight:600; }
+
+  @media (min-width:640px) { main { padding:4rem 3rem; } .item svg { width:96px; } }
+  @media (max-width:480px) { .status { flex-direction:column; gap:.25rem; } }
+  @media (prefers-reduced-motion:reduce) { * { transition:none !important; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="fb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ebebeb"/><stop offset="1" stop-color="#cccccc"/></linearGradient>
+    <linearGradient id="ft" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a6a6a6"/><stop offset="1" stop-color="#8f8f8f"/></linearGradient>
+  </defs>
+  <symbol id="folder" viewBox="0 0 96 76">
+    <path d="M6 10a6 6 0 0 1 6-6h22a6 6 0 0 1 4.6 2.2L43 12h41a6 6 0 0 1 6 6v6H6z" fill="url(#ft)"/>
+    <rect x="6" y="18" width="84" height="54" rx="6" fill="url(#fb)" stroke="#b8b8b8" stroke-width="1"/>
+    <rect x="6" y="18" width="84" height="2" fill="#fff" opacity=".45"/>
+  </symbol>
+  <symbol id="file" viewBox="0 0 52 64">
+    <path d="M6 2h28l14 14v42a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V6a4 4 0 0 1 4-4z" fill="#fff" stroke="#cfcfcf" stroke-width="1.5"/>
+    <path d="M34 2v10a4 4 0 0 0 4 4h10" fill="#f1f1f1" stroke="#cfcfcf" stroke-width="1.5"/>
+    <path d="M11 26h26M11 32h30M11 38h22" stroke="#e3e3e3" stroke-width="2" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="zip" viewBox="0 0 52 64">
+    <path d="M6 2h28l14 14v42a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V6a4 4 0 0 1 4-4z" fill="#fff" stroke="#cfcfcf" stroke-width="1.5"/>
+    <path d="M34 2v10a4 4 0 0 0 4 4h10" fill="#f1f1f1" stroke="#cfcfcf" stroke-width="1.5"/>
+    <rect x="22" y="3" width="4" height="2" fill="#8f8f8f"/><rect x="26" y="6" width="4" height="2" fill="#8f8f8f"/><rect x="22" y="9" width="4" height="2" fill="#8f8f8f"/><rect x="26" y="12" width="4" height="2" fill="#8f8f8f"/><rect x="22" y="15" width="4" height="2" fill="#8f8f8f"/><rect x="26" y="18" width="4" height="2" fill="#8f8f8f"/><rect x="22" y="21" width="4" height="2" fill="#8f8f8f"/><rect x="26" y="24" width="4" height="2" fill="#8f8f8f"/><rect x="22" y="27" width="4" height="2" fill="#8f8f8f"/><rect x="26" y="30" width="4" height="2" fill="#8f8f8f"/><rect x="22" y="33" width="4" height="2" fill="#8f8f8f"/>
+    <rect x="21" y="36" width="10" height="8" rx="1.5" fill="#fff" stroke="#8f8f8f" stroke-width="1.5"/>
+    <path d="M26 38.5v3" stroke="#8f8f8f" stroke-width="1.5" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+<main>
+  <h1 class="sr">__NAME__, projects</h1>
+  <ul class="grid" id="grid"></ul>
+  <footer class="contact">
+    <nav aria-label="Contact">
+__LINKS__
+    </nav>
+    <p>__NAME__</p>
+  </footer>
+</main>
+
+<div class="backdrop" id="backdrop">
+  <div class="window" role="dialog" aria-modal="true" aria-labelledby="wtitle">
+    <div class="bar">
+      <div class="lights"><button type="button" id="close" aria-label="Close"></button><i></i><i></i></div>
+      <div class="title"><svg aria-hidden="true"><use href="#folder"/></svg><span id="wtitle"></span></div>
+    </div>
+    <ul class="files" id="files"></ul>
+    <div class="status"><span id="wdesc"></span><b id="wmeta"></b></div>
+  </div>
+</div>
+
+<noscript>
+  <main>
+    <p>__NOSCRIPT__</p>
+  </main>
+</noscript>
+
+<script>
+// Your folders. Each file is [label, link, badge]. Edit here to change the page.
+const PROJECTS = __PROJECTS__;
+
+const BADGE = { BUY:"#0a0a0a", PAGE:"#0a0a0a", WEB:"#0a0a0a", GIT:"#0a0a0a", NPM:"#0a0a0a", MCP:"#0a0a0a", MAIL:"#0a0a0a", ZIP:"#0a0a0a" };
+const esc = s => s.replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
+const grid = document.getElementById("grid"), backdrop = document.getElementById("backdrop");
+const win = backdrop.querySelector(".window");
+let opener = null;
+// Folders inside a folder: find any folder by id, and the top-level folder it sits in.
+const ALL = PROJECTS.flatMap(p => [[p, p], ...(p.folders || []).map(f => [f, p])]);
+
+grid.innerHTML = PROJECTS.map(p =>
+  `<li><button class="item" type="button" data-id="${p.id}" aria-haspopup="dialog" aria-expanded="false">
+     <svg viewBox="0 0 96 76" aria-hidden="true"><use href="#folder"/></svg><span>${esc(p.name)}</span></button></li>`).join("");
+
+function fileIcon(type) {
+  return `<svg viewBox="0 0 52 64" aria-hidden="true"><use href="${type === "ZIP" ? "#zip" : "#file"}"/>
+    <rect x="6" y="46" width="${type.length * 6 + 8}" height="11" rx="2" fill="${BADGE[type]}"/>
+    <text x="10" y="54.5" font-size="8" font-weight="700" fill="#fff" font-family="ui-sans-serif,system-ui,sans-serif">${type}</text></svg>`;
+}
+
+function open(id, fromClick) {
+  const hit = ALL.find(([x]) => x.id === id);
+  if (!hit) return close(false);
+  const [p, root] = hit;
+  opener = grid.querySelector(`[data-id="${root.id}"]`);
+  grid.querySelectorAll(".item").forEach(b => b.setAttribute("aria-expanded", b === opener ? "true" : "false"));
+  // Let the window grow out of the folder that was clicked.
+  const r = opener.getBoundingClientRect(), w = Math.min(window.innerWidth - 32, 640);
+  const left = (window.innerWidth - w) / 2, top = window.innerHeight / 2 - 160;
+  win.style.setProperty("--ox", `${r.left + r.width / 2 - left}px`);
+  win.style.setProperty("--oy", `${r.top + r.height / 2 - top}px`);
+  document.getElementById("wtitle").textContent = p.name;
+  document.getElementById("wdesc").textContent = p.desc;
+  document.getElementById("wmeta").textContent = p.meta;
+  document.getElementById("files").innerHTML = (p.folders || []).map(f =>
+    `<li><a href="#${f.id}" data-folder="${f.id}"><svg viewBox="0 0 96 76" aria-hidden="true"><use href="#folder"/></svg><span>${esc(f.name)}</span></a></li>`).join("") + p.files.map(([label, href, type]) => {
+    const ext = /^https?:/.test(href) && !href.startsWith(location.origin);
+    return `<li><a href="${esc(href)}"${ext ? ' target="_blank" rel="noreferrer"' : ""}>${fileIcon(type)}<span>${esc(label)}</span></a></li>`;
+  }).join("");
+  backdrop.classList.add("open");
+  if (fromClick && location.hash !== "#" + id) history.pushState(null, "", "#" + id);
+  document.getElementById("close").focus();
+}
+
+function close(pushHistory) {
+  if (!backdrop.classList.contains("open")) return;
+  backdrop.classList.remove("open");
+  grid.querySelectorAll(".item").forEach(b => b.setAttribute("aria-expanded", "false"));
+  if (pushHistory && location.hash) history.pushState(null, "", location.href.split("#")[0]);
+  if (opener) opener.focus();
+}
+
+document.getElementById("files").addEventListener("click", e => { const a = e.target.closest("[data-folder]"); if (a) { e.preventDefault(); open(a.dataset.folder, true); } });
+grid.addEventListener("click", e => { const b = e.target.closest(".item"); if (b) open(b.dataset.id, true); });
+document.getElementById("close").addEventListener("click", () => close(true));
+backdrop.addEventListener("click", e => { if (e.target === backdrop) close(true); });
+document.addEventListener("keydown", e => {
+  if (!backdrop.classList.contains("open")) return;
+  if (e.key === "Escape") close(true);
+  if (e.key === "Tab") { // keep focus inside the window
+    const f = [...win.querySelectorAll("button, a")], first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+});
+window.addEventListener("popstate", () => { const id = location.hash.slice(1); id ? open(id, false) : close(false); });
+if (location.hash) open(location.hash.slice(1), false);
+</script>
+</body>
+</html>
