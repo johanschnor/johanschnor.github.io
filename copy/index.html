@@ -22,7 +22,7 @@
   .btn:focus-visible, .link:focus-visible, .x:focus-visible { outline:2px solid #0a0a0a; outline-offset:2px; }
   .back { position:fixed; top:1rem; left:1rem; z-index:2; height:2.25rem; display:flex; align-items:center; font-size:.875rem; color:var(--muted-foreground); }
   .back:hover { color:var(--foreground); }
-  .menu { position:absolute; top:2.75rem; right:0; width:13rem; padding:.25rem; background:#fff; border:1px solid #d4d4d4; border-radius:10px; box-shadow:0 12px 30px rgba(0,0,0,.12); }
+  .menu { position:absolute; top:2.75rem; right:0; width:17rem; padding:.25rem; background:#fff; border:1px solid #d4d4d4; border-radius:10px; box-shadow:0 12px 30px rgba(0,0,0,.12); }
   .menu button { display:block; width:100%; padding:.5rem .65rem; border:0; border-radius:6px; background:none; text-align:left; font-size:.875rem; }
   .menu button:hover, .menu button:focus-visible { background:var(--soft); outline:none; }
   .empty { text-align:center; color:var(--muted-foreground); font-size:.875rem; }
@@ -62,6 +62,13 @@
   #publish { display:grid; gap:.5rem; }
   .price { margin-top:.75rem !important; font-size:.75rem !important; font-weight:400 !important; color:var(--muted-foreground); }
   .find { display:flex; gap:.5rem; }
+  .start { display:block; margin:0 auto; text-decoration:underline; text-underline-offset:4px; }
+  .find label { flex:1; min-width:0; }
+  .find .btn { align-self:end; }
+  .body .check { display:flex; gap:.65rem; align-items:flex-start; padding:.25rem; font-size:.875rem; cursor:pointer; }
+  .check input { width:auto; margin-top:.25rem; accent-color:#0a0a0a; }
+  .check small { display:block; font-size:.75rem; color:var(--muted-foreground); }
+  .repos em { font-style:normal; font-size:.75rem; color:var(--muted-foreground); }
   .repos { list-style:none; display:grid; }
   .repos label { display:flex; gap:.65rem; align-items:flex-start; padding:.5rem .25rem; border-top:1px solid var(--border); font-size:.875rem; cursor:pointer; }
   .repos li:first-child label { border-top:0; }
@@ -74,6 +81,8 @@
 
   main { padding-top:5rem !important; }
   @media (max-width:640px) {
+    .find { flex-wrap:wrap; }
+    .find label { flex-basis:100%; }
     input, textarea, select { font-size:1rem; }
     .links li { width:calc(50% - .5rem); }
     .rows li { grid-template-columns:minmax(0,1fr) 5.75rem 1.75rem; padding-bottom:.6rem; border-bottom:1px solid var(--border); }
@@ -88,7 +97,7 @@
   <button class="btn dark" id="done" type="button">Done</button>
   <div class="menu" id="menu" hidden>
     <button type="button" id="new-folder">New folder</button>
-    <button type="button" id="from-github">Choose from GitHub</button>
+    <button type="button" id="import">Fill in from GitHub, npm and MCP</button>
   </div>
 </div>
 
@@ -96,6 +105,7 @@
   <h1 class="sr">Make your own landing page</h1>
   <p class="empty" id="empty" hidden>No folders yet. Press + to add one.</p>
   <ul class="grid" id="grid"></ul>
+  <button class="link start" id="import-start" type="button" hidden>Fill in from GitHub, npm and MCP</button>
   <footer class="contact">
     <ul class="links" id="links"></ul>
     <button class="link" id="add-link" type="button" style="margin-top:.75rem">+ Add link</button>
@@ -126,20 +136,22 @@
   </div>
 </dialog>
 
-<dialog class="window" id="github-dialog" aria-labelledby="gtitle">
+<dialog class="window" id="import-dialog" aria-labelledby="gtitle">
   <div class="bar">
     <div class="lights"><button type="button" data-close aria-label="Close"></button><i></i><i></i></div>
-    <div class="title"><span id="gtitle">Choose from GitHub</span></div>
+    <div class="title"><span id="gtitle">Fill in your page</span></div>
   </div>
   <div class="body">
     <form class="find" id="find">
-      <input id="gh-user" aria-label="GitHub username" placeholder="GitHub username" autocapitalize="off" autocomplete="off" spellcheck="false" required>
+      <label>GitHub username<input id="gh-user" autocapitalize="off" autocomplete="off" spellcheck="false" required></label>
+      <label>npm username, if different<input id="npm-user" autocapitalize="off" autocomplete="off" spellcheck="false"></label>
       <button class="btn" id="gh-find" type="submit">Find</button>
     </form>
-    <p id="gh-status" role="status">Shows your public projects. The ones you choose become folders.</p>
-    <ul class="repos" id="repos"></ul>
+    <p id="find-status" role="status">Finds your public projects, npm packages and MCP servers. No login.</p>
+    <label class="check" id="profile-row" hidden><input type="checkbox" id="use-profile"><span>Name and links<small id="profile-text"></small></span></label>
+    <ul class="repos" id="found"></ul>
   </div>
-  <div class="foot"><span class="gap"></span><button class="btn dark" id="gh-add" type="button" disabled>Add folders</button></div>
+  <div class="foot"><span class="gap"></span><button class="btn dark" id="fill" type="button" disabled>Add folders</button></div>
 </dialog>
 
 <dialog class="window" id="done-dialog" aria-labelledby="dtitle">

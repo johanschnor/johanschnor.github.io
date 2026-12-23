@@ -45,6 +45,7 @@ function guessType(raw) {
 /* ---------- The page ---------- */
 function renderGrid() {
   $("empty").hidden = state.folders.length > 0;
+  $("import-start").hidden = !state.folders.every(untouched);
   $("grid").innerHTML = state.folders.map((f, i) =>
     `<li><button class="item" type="button" data-i="${i}" aria-haspopup="dialog">
        <svg viewBox="0 0 96 76" aria-hidden="true"><use href="#folder"/></svg><span>${esc(f.name || "New folder")}</span></button></li>`).join("");
@@ -144,64 +145,178 @@ $("del").addEventListener("click", () => {
   toast(`${gone.name || "New folder"} deleted`, () => { state.folders.splice(i, 0, gone); save(); renderGrid(); });
 });
 
-/* ---------- Projects from GitHub ---------- */
-let repos = [], search = 0;
-$("from-github").addEventListener("click", () => { menu(false); renderRepos(); $("github-dialog").showModal(); $("gh-user").focus(); });
+/* ---------- Fill in from GitHub, npm and the MCP registry ---------- */
+// All three are public and answer the browser directly, so there is nothing to log in to.
+const MCP_REGISTRY = "https://registry.modelcontextprotocol.io";
+const SOCIAL = { twitter:"X", linkedin:"LinkedIn", mastodon:"Mastodon", bluesky:"Bluesky", instagram:"Instagram", youtube:"YouTube", facebook:"Facebook", reddit:"Reddit", twitch:"Twitch", npm:"npm" };
+const PRESELECT = 6;
+let found = [], profile = null, search = 0;
+
+function openImport() {
+  menu(false); renderFound();
+  $("import-dialog").showModal(); $("gh-user").focus();
+}
+$("import").addEventListener("click", openImport);
+$("import-start").addEventListener("click", openImport);
+
+const userFrom = raw => raw.trim().replace(/^(https?:\/\/)?(www\.)?(github\.com|npmjs\.com)\//i, "").replace(/^[@~]/, "").split(/[/?#]/)[0];
+// git+https://github.com/me/thing.git, git@github.com:me/thing and .../tree/main/js are all the same project.
+function repoKey(url) {
+  const m = /github\.com[/:]([^/\s]+)\/([^/\s#?]+)/i.exec(url || "");
+  return m ? `${m[1]}/${m[2].replace(/\.git$/i, "")}`.toLowerCase() : "";
+}
+const onGitHub = url => /^(https?:\/\/)?(www\.)?github\.com\//i.test(url || "");
+
+class Told extends Error {} // an error whose text is written for the person
+async function getJson(url) {
+  const r = await fetch(url, { signal:AbortSignal.timeout(20000) });
+  if (!r.ok) throw Object.assign(new Error("HTTP " + r.status), { status:r.status });
+  return r.json();
+}
+async function fromGitHub(user) {
+  const base = `https://api.github.com/users/${encodeURIComponent(user)}`;
+  try {
+    const [me, repos, social] = await Promise.all([
+      getJson(base), getJson(`${base}/repos?per_page=100&sort=pushed`),
+      getJson(`${base}/social_accounts`).catch(() => []), // nice to have
+    ]);
+    return { me, repos, social };
+  } catch (e) {
+    throw new Told(e.status === 404 ? `GitHub has no user named ${user}.`
+      : e.status === 403 || e.status === 429 ? "GitHub allows only a limited number of searches per hour. Try again later."
+      : e.status ? "GitHub did not answer. Try again."
+      : "Could not reach GitHub. Check your connection and try again.");
+  }
+}
+const fromNpm = async user => (await getJson(`https://registry.npmjs.org/-/v1/search?text=${encodeURIComponent("maintainer:" + user)}&size=250`)).objects.map(o => o.package);
+async function fromMcp(user) {
+  const space = `io.github.${user}/`.toLowerCase();
+  const { servers } = await getJson(`${MCP_REGISTRY}/v0.1/servers?search=${encodeURIComponent(space)}&version=latest&limit=100`);
+  return (servers || []).filter(s => s.server.name.toLowerCase().startsWith(space)
+    && s._meta?.["io.modelcontextprotocol.registry/official"]?.status !== "deleted").map(s => s.server);
+}
+
+// One entry per project, however many of the three places it is found in.
+function combine({ me, repos }, packages, servers, npmGiven) {
+  const all = new Map(), owner = me.login.toLowerCase();
+  const entry = (key, fresh) => { if (!all.has(key)) all.set(key, { npm:[], mcp:[], ...fresh() }); return all.get(key); };
+  for (const r of repos) entry(repoKey(r.html_url), () => ({
+    name:r.name, desc:r.description || "", repo:r.html_url, site:r.homepage || "", language:r.language, year:(r.pushed_at || "").slice(0, 4),
+    stars:r.stargazers_count, fork:r.fork, sure:!r.fork && !r.archived && !new Set([owner, `${owner}.github.io`]).has(r.name.toLowerCase()),
+  }));
+  for (const p of packages) {
+    const key = repoKey(p.links?.repository), mine = key.startsWith(owner + "/");
+    const x = entry(key || "npm:" + p.name, () => ({
+      // The same username on npm can be another person, so only a matching repository or a username they typed counts as theirs.
+      name:p.name, desc:p.description || "", repo:key ? `https://github.com/${key}` : "", site:"", year:(p.date || "").slice(0, 4), stars:0, sure:mine || npmGiven,
+    }));
+    x.npm.push(p); x.desc ||= p.description || "";
+    if (!x.site && p.links?.homepage && !onGitHub(p.links.homepage) && !/npmjs\.com/i.test(p.links.homepage)) x.site = p.links.homepage;
+  }
+  for (const s of servers) {
+    const key = repoKey(s.repository?.url);
+    const x = entry(key || "mcp:" + s.name, () => ({ name:s.title || s.name.split("/")[1], desc:s.description || "", repo:s.repository?.url || "", site:"", year:"", stars:0, sure:true }));
+    x.mcp.push(s); x.desc ||= s.description || "";
+    if (!x.site && s.websiteUrl && !onGitHub(s.websiteUrl)) x.site = s.websiteUrl;
+  }
+  const places = x => !!x.npm.length + !!x.mcp.length;
+  return [...all.values()].sort((a, b) => !!b.sure - !!a.sure || places(b) - places(a) || b.stars - a.stars);
+}
+function filesFor(x) {
+  const files = [], add = (label, url, type) => { if (toLink(url) && !files.some(f => f.url === url)) files.push({ label, url, type }); };
+  add("Website", x.site, "WEB");
+  for (const s of x.mcp) {
+    const bundle = (s.packages || []).find(p => p.registryType === "mcpb" && /^https:/i.test(p.identifier));
+    if (bundle) add("Download", bundle.identifier, "ZIP");
+    add(x.mcp.length > 1 ? s.title || s.name.split("/")[1] : "MCP server", `${MCP_REGISTRY}/?q=${encodeURIComponent(s.name)}`, "MCP");
+  }
+  for (const p of x.npm.slice(0, 5)) add(x.npm.length > 1 ? p.name : "npm", `https://www.npmjs.com/package/${p.name}`, "NPM");
+  add("GitHub", x.repo, "GIT");
+  return files;
+}
+function linksFor({ me, social }, npmUser, hasNpm, hasMcp) {
+  const links = [];
+  if (me.email) links.push(["Mail", me.email]);
+  if (me.blog) links.push(["Website", me.blog]);
+  for (const s of social) {
+    let host = ""; try { host = new URL(s.url).hostname.replace(/^www\./, ""); } catch { continue; }
+    links.push([SOCIAL[s.provider] || (links.some(l => l[0] === "Website") ? host : "Website"), s.url]);
+  }
+  if (me.twitter_username && !links.some(l => l[0] === "X")) links.push(["X", "https://x.com/" + me.twitter_username]);
+  links.push(["GitHub", me.html_url]);
+  if (hasNpm && !links.some(l => l[0] === "npm")) links.push(["npm", `https://www.npmjs.com/~${npmUser}`]);
+  if (hasMcp) links.push(["MCP", `${MCP_REGISTRY}/?q=${encodeURIComponent(`io.github.${me.login}/`)}`]);
+  return links.filter(l => toLink(l[1]));
+}
+
 $("find").addEventListener("submit", async e => {
   e.preventDefault();
-  const user = $("gh-user").value.trim().replace(/^(https?:\/\/)?(www\.)?github\.com\//i, "").replace(/^@/, "").split("/")[0];
+  const user = userFrom($("gh-user").value), npmTyped = userFrom($("npm-user").value), npmUser = npmTyped || user;
   if (!user) return;
   const mine = ++search;
-  repos = []; renderRepos();
-  $("gh-status").textContent = "Looking…"; $("gh-find").disabled = true;
+  found = []; profile = null; renderFound();
+  $("find-status").textContent = "Looking…"; $("gh-find").disabled = true;
   let message;
   try {
-    const r = await fetch(`https://api.github.com/users/${encodeURIComponent(user)}/repos?per_page=100&sort=pushed`);
-    if (r.status === 404) message = `GitHub has no user named ${user}.`;
-    else if (r.status === 403 || r.status === 429) message = "GitHub allows only a limited number of searches per hour. Try again later.";
-    else if (!r.ok) message = "GitHub did not answer. Try again.";
-    else {
-      const found = await r.json();
-      if (mine !== search) return;
-      repos = found.sort((a, b) => a.fork - b.fork); // own projects first
-      message = !found.length ? `${user} has no public projects.`
-        : found.length === 100 ? "The 100 most recently updated projects. Choose the ones you want."
-        : "Choose the ones you want.";
-    }
-  } catch { message = "Could not reach GitHub. Check your connection and try again."; }
+    const [gh, npm, mcp] = await Promise.allSettled([fromGitHub(user), fromNpm(npmUser), fromMcp(user)]);
+    if (mine !== search) return;
+    if (gh.status === "rejected") throw gh.reason;
+    const packages = npm.value || [], servers = mcp.value || [];
+    found = combine(gh.value, packages, servers, !!npmTyped);
+    const npmIsTheirs = found.some(x => x.sure && x.npm.length);
+    profile = { name:gh.value.me.name || gh.value.me.login, links:linksFor(gh.value, npmUser, npmIsTheirs, servers.length > 0) };
+    const missing = [npm.status === "rejected" && "npm", mcp.status === "rejected" && "the MCP registry"].filter(Boolean);
+    const count = (n, one) => `${n} ${one}${n === 1 ? "" : "s"}`;
+    message = `Found ${count(gh.value.repos.length, "GitHub project")}, ${count(packages.length, "npm package")} and ${count(servers.length, "MCP server")}. Choose what you want on your page.`
+      + (missing.length ? ` ${missing.join(" and ")} did not answer, so something may be missing.`.replace(/^ t/, " T") : "");
+  } catch (e) { message = e instanceof Told ? e.message : "Something went wrong. Try again."; }
   if (mine !== search) return;
   $("gh-find").disabled = false;
-  $("gh-status").textContent = message;
-  renderRepos();
+  $("find-status").textContent = message;
+  renderFound();
 });
-function renderRepos() {
+function renderFound() {
   const have = new Set(state.folders.flatMap(f => f.files.map(x => toLink(x.url).toLowerCase())));
-  $("repos").innerHTML = repos.map((r, i) => {
-    const used = have.has(r.html_url.toLowerCase());
-    return `<li><label><input type="checkbox" value="${i}"${used ? " disabled" : ""}><span>${esc(r.name)}${used ? " (already added)" : r.fork ? " (fork)" : ""}<small>${esc(r.description || "")}</small></span></label></li>`;
+  let left = state.folders.every(untouched) ? PRESELECT : 0; // the first time only
+  $("found").innerHTML = found.map((x, i) => {
+    const used = filesFor(x).some(f => f.type !== "WEB" && have.has(toLink(f.url).toLowerCase()));
+    const on = !used && x.sure && (x.desc || x.site || x.npm.length || x.mcp.length) && left > 0 && left--;
+    const tags = [x.repo && "GitHub", x.npm.length && "npm", x.mcp.length && "MCP"].filter(Boolean).join(" · ");
+    return `<li><label><input type="checkbox" value="${i}"${used ? " disabled" : on ? " checked" : ""}><span>${esc(x.name)}${used ? " (already added)" : x.fork ? " (fork)" : ""} <em>${tags}</em><small>${esc(x.desc)}</small></span></label></li>`;
   }).join("");
-  countRepos();
+  $("profile-row").hidden = !profile;
+  $("use-profile").checked = !!profile;
+  $("profile-text").textContent = profile ? [profile.name, ...profile.links.map(l => l[0])].join(", ") : "";
+  countFound();
 }
-const chosen = () => [...$("repos").querySelectorAll("input:checked")].map(x => repos[x.value]);
-function countRepos() {
-  const n = chosen().length;
-  $("gh-add").disabled = !n;
-  $("gh-add").textContent = n ? `Add ${n} folder${n > 1 ? "s" : ""}` : "Add folders";
+const chosen = () => [...$("found").querySelectorAll("input:checked")].map(x => found[x.value]);
+function countFound() {
+  const n = chosen().length, links = profile && $("use-profile").checked;
+  $("fill").disabled = !n && !links;
+  $("fill").textContent = n ? `Add ${n} folder${n > 1 ? "s" : ""}` : links ? "Add name and links" : "Add folders";
 }
-$("repos").addEventListener("change", countRepos);
-$("gh-add").addEventListener("click", () => {
-  const picked = chosen();
+$("found").addEventListener("change", countFound);
+$("use-profile").addEventListener("change", countFound);
+const untouched = f => /^Project [123]$/.test(f.name) && !f.desc && !f.meta && !f.files.length;
+$("fill").addEventListener("click", () => {
+  const picked = chosen(), before = JSON.stringify(state);
   // The three untouched example folders have done their job once real projects arrive.
-  state.folders = state.folders.filter(f => !(/^Project [123]$/.test(f.name) && !f.desc && !f.meta && !f.files.length));
-  for (const r of picked) {
-    const files = [];
-    if (r.homepage && toLink(r.homepage)) files.push({ label:"Website", url:r.homepage, type:"WEB" });
-    files.push({ label:"GitHub", url:r.html_url, type:"GIT" });
-    state.folders.push({ name:r.name, desc:r.description || "", meta:[r.language, r.pushed_at && r.pushed_at.slice(0, 4)].filter(Boolean).join(" · "), files });
+  if (picked.length) state.folders = state.folders.filter(f => !untouched(f));
+  for (const x of picked) state.folders.push({
+    name:x.name, desc:x.desc, files:filesFor(x),
+    meta:[x.mcp.length ? "MCP server" : x.language || (x.npm.length ? "npm package" : ""), x.year].filter(Boolean).join(" · "),
+  });
+  if (profile && $("use-profile").checked) {
+    // Only empty fields are filled in. What the person has written stays.
+    if (!state.name.trim()) $("name").value = state.name = profile.name;
+    for (const [label, url] of profile.links) {
+      const l = state.links.find(l => l.label.trim().toLowerCase() === label.toLowerCase());
+      if (l) { if (!l.url.trim()) l.url = url; }
+      else if (!state.links.some(l => toLink(l.url) === toLink(url))) state.links.push({ label, url });
+    }
   }
-  const gh = state.links.find(l => l.label.trim().toLowerCase() === "github" && !l.url.trim());
-  if (gh) gh.url = picked[0].owner.html_url;
-  save(); renderGrid(); renderLinks(); $("github-dialog").close();
+  save(); renderGrid(); renderLinks(); $("import-dialog").close();
+  toast("Your page is filled in", () => { state = JSON.parse(before); $("name").value = state.name; save(); renderGrid(); renderLinks(); });
 });
 
 /* ---------- Build the page ---------- */
