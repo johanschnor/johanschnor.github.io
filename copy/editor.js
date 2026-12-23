@@ -284,7 +284,7 @@ function zip(files) {
 
 /* ---------- Payment ---------- */
 // The Stripe Payment Link (https://buy.stripe.com/...). Empty means downloads are free.
-const BUY = "https://buy.stripe.com/eVq9AS3OG9Jz6sP1clgjC0a";
+const BUY = "https://buy.stripe.com/7sYaEW1Gy08Z5oL6wFgjC0b";
 const CHECK = "https://offlist.onrender.com/api/landingpage/tjek?session_id=";
 const PAID = KEY + "-purchase";
 const SESSION = /^cs_(test|live)_[A-Za-z0-9]{10,200}$/;
@@ -321,7 +321,7 @@ function download() {
 function renderPay() {
   const open = pay === "free" || pay === "paid";
   $("pay-text").textContent = {
-    buy: (notFound ? "We could not find that purchase. If you have paid, write to contact.offlist@gmail.com. " : "") + "Pay once with Stripe. Your page is saved here while you pay, and you can change it and download it again afterwards.",
+    buy: (notFound ? "We could not find that purchase. If you have paid, write to contact.offlist@gmail.com. " : "") + "Pay once with Stripe: $1, or $1.25 including VAT in the EU. Your page is saved here while you pay, and you can change it and download it again afterwards.",
     checking: "Checking your payment… This can take up to a minute.",
     waiting: "Your payment has not gone through yet. Try again in a moment.",
     retry: "We could not check your payment right now. Try again in a moment.",
