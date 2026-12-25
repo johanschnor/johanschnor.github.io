@@ -59,7 +59,7 @@ footer nav a:hover{text-decoration:underline}</style>
 <a class="back" href="https://johanschnor.github.io/">← Projects</a>
 <div class="content">
 <div class="mark"><img src="icon.png" alt="" width="36" height="36"><h1>Cashfloow for Billy</h1></div>
-<nav class="sub"><a href="#get-started">Get started</a><a href="#what-you-can-ask">Questions</a><a href="#your-data">Privacy</a><a href="#troubleshooting">Troubleshooting</a><a href="https://github.com/johanschnor/cashfloow-billy-public">GitHub</a></nav>
+<nav class="sub"><a href="#get-started">Get started</a><a href="#what-you-can-ask">Questions</a><a href="#your-data">Privacy</a><a href="#troubleshooting">Troubleshooting</a><a href="#links">GitHub, npm and MCP</a></nav>
 
 <p><strong>Ask Claude about your company's money, straight from your accounts in Billy.</strong> Cashfloow for Billy is an extension for Claude Desktop. It gives Claude finished analyses instead of raw bookkeeping: when cash is lowest over the next 13 weeks, which customers tie up cash, and what looks wrong.</p>
 <p>It runs on your own computer, only reads, and never writes anything to Billy.</p>
@@ -75,6 +75,9 @@ footer nav a:hover{text-decoration:underline}</style>
 <li><strong>Paste the token</strong> in the field <strong>Billy access token</strong>, never into the chat. Tick <strong>English</strong> for answers in English. Click <strong>Install</strong>.</li>
 <li><strong>Ask.</strong> Start a new chat and write e.g. <em>"Will we run out of money before summer? Use Billy."</em></li>
 </ol>
+<h3>Any MCP client (Node.js 18+)</h3>
+<pre><code>npx -y cashfloow-billy</code></pre>
+<p>The settings are in the <a href="https://github.com/johanschnor/cashfloow-billy-public#readme">README on GitHub</a>.</p>
 <p>Without a token you can try everything on a made-up sample company: just ask without mentioning Billy.</p>
 
 <h2 id="what-you-can-ask">What you can ask</h2>
@@ -114,6 +117,13 @@ footer nav a:hover{text-decoration:underline}</style>
 <tr><td>Billy rejected the access token</td><td>The token was deleted or copied wrongly. Create a new one in Billy and paste it again.</td></tr>
 <tr><td>Claude uses sample data</td><td>Write "use Billy" in the question.</td></tr>
 </table></div>
+
+<h2 id="links">GitHub, npm and MCP</h2>
+<ul>
+<li><strong>Source code and releases:</strong> <a href="https://github.com/johanschnor/cashfloow-billy-public">github.com/johanschnor/cashfloow-billy-public</a></li>
+<li><strong>npm package:</strong> <a href="https://www.npmjs.com/package/cashfloow-billy">npmjs.com/package/cashfloow-billy</a></li>
+<li><strong>MCP listing:</strong> in the official MCP Registry as <code>io.github.johanschnor/cashfloow-billy</code></li>
+</ul>
 
 <p class="legal">Cashfloow for Billy builds on <a href="https://github.com/johanschnor/cashfloow">Cashfloow</a>, which is open source. Not affiliated with, endorsed by or developed by Billy or Shine. Questions: <a href="mailto:contact.offlist@gmail.com">contact.offlist@gmail.com</a></p>
 </div>
