@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Copy my landingpage</title>
+<meta name="description" content="Make your own version of this landing page: folders, projects and links. Download it as a zip.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<!-- The look of the page itself comes from template.html. Only the editor's own parts are styled here. -->
+<style id="editor-style">
+  button, input, textarea, select { font:inherit; color:inherit; }
+  button { cursor:pointer; }
+  [hidden] { display:none !important; }
+
+  .top { position:fixed; top:1rem; right:1rem; z-index:2; display:flex; gap:.5rem; }
+  .btn { height:2.25rem; padding:0 .9rem; border:1px solid #d4d4d4; border-radius:8px; background:#fff; font-size:.875rem; }
+  .btn:hover { border-color:#a3a3a3; }
+  .btn.dark { background:#0a0a0a; border-color:#0a0a0a; color:#fff; }
+  .btn.dark:hover { background:#333; }
+  .btn:disabled { opacity:.4; cursor:default; }
+  .btn.plus { width:2.25rem; padding:0; font-size:1.25rem; line-height:1; }
+  .btn:focus-visible, .link:focus-visible, .x:focus-visible { outline:2px solid #0a0a0a; outline-offset:2px; }
+  .back { position:fixed; top:1rem; left:1rem; z-index:2; height:2.25rem; display:flex; align-items:center; font-size:.875rem; color:var(--muted-foreground); }
+  .back:hover { color:var(--foreground); }
+  .menu { position:absolute; top:2.75rem; right:0; width:17rem; padding:.25rem; background:#fff; border:1px solid #d4d4d4; border-radius:10px; box-shadow:0 12px 30px rgba(0,0,0,.12); }
+  .menu button { display:block; width:100%; padding:.5rem .65rem; border:0; border-radius:6px; background:none; text-align:left; font-size:.875rem; }
+  .menu button:hover, .menu button:focus-visible { background:var(--soft); outline:none; }
+  .empty { text-align:center; color:var(--muted-foreground); font-size:.875rem; }
+
+  input, textarea, select { width:100%; padding:.4rem .55rem; border:1px solid var(--border); border-radius:6px; background:#fff; font-size:.875rem; }
+  input:focus, textarea:focus, select:focus { outline:none; border-color:#0a0a0a; }
+  ::placeholder { color:#8a8a8a; }
+  .links { list-style:none; display:flex; flex-wrap:wrap; justify-content:center; gap:1rem; }
+  .links li { position:relative; width:10.5rem; }
+  .links input { text-align:center; }
+  .links input:first-child { border-color:transparent; color:var(--muted-foreground); }
+  .links input:first-child:hover { border-color:var(--border); }
+  .links input:first-child:focus { border-color:#0a0a0a; }
+  .links .x { position:absolute; top:.2rem; right:0; }
+  .x { width:1.75rem; height:1.75rem; border:0; border-radius:6px; background:none; color:#8a8a8a; font-size:1rem; line-height:1; }
+  .x:hover { background:var(--soft); color:#0a0a0a; }
+  .link { padding:.25rem; border:0; border-radius:4px; background:none; color:var(--muted-foreground); font-size:.8125rem; }
+  .link:hover { color:var(--foreground); text-decoration:underline; text-underline-offset:4px; }
+  #name { display:block; width:14rem; max-width:100%; margin:.75rem auto 0; text-align:center; font-weight:600; }
+
+  dialog.window { margin:auto; padding:0; max-height:calc(100dvh - 2rem); width:calc(100% - 2rem); max-width:40rem; color:inherit; transform:none; }
+  dialog.window[open] { display:flex; flex-direction:column; }
+  dialog::backdrop { background:rgba(255,255,255,.55); backdrop-filter:blur(2px); -webkit-backdrop-filter:blur(2px); }
+  .bar { flex:none; }
+  .body { padding:1.25rem 1rem; overflow-y:auto; display:grid; gap:.9rem; font-size:.875rem; }
+  .body label { display:grid; gap:.25rem; font-size:.75rem; color:var(--muted-foreground); }
+  .body label > * { color:var(--foreground); }
+  .body h2 { font-size:.875rem; font-weight:600; }
+  .body ol { padding-left:1.25rem; display:grid; gap:.35rem; }
+  .body p a, .body ol a { text-decoration:underline; text-underline-offset:3px; }
+  textarea { resize:vertical; min-height:4.5rem; }
+  .rows { list-style:none; display:grid; gap:.5rem; }
+  .rows li { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) 5.25rem 1.75rem; gap:.4rem; align-items:center; }
+  .foot { flex:none; display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; padding:.75rem 1rem; border-top:1px solid var(--border); background:#fafafa; }
+  .foot .gap { flex:1; }
+  #preview { width:100%; height:19rem; border:1px solid var(--border); border-radius:8px; }
+  #publish { display:grid; gap:.5rem; }
+  .price { margin-top:.75rem !important; font-size:.75rem !important; font-weight:400 !important; color:var(--muted-foreground); }
+  .find { display:flex; gap:.5rem; }
+  .start { display:block; margin:0 auto; text-decoration:underline; text-underline-offset:4px; }
+  .find label { flex:1; min-width:0; }
+  .find .btn { align-self:end; }
+  .body .check { display:flex; gap:.65rem; align-items:flex-start; padding:.25rem; font-size:.875rem; cursor:pointer; }
+  .check input { width:auto; margin-top:.25rem; accent-color:#0a0a0a; }
+  .check small { display:block; font-size:.75rem; color:var(--muted-foreground); }
+  .repos em { font-style:normal; font-size:.75rem; color:var(--muted-foreground); }
+  .repos { list-style:none; display:grid; }
+  .repos label { display:flex; gap:.65rem; align-items:flex-start; padding:.5rem .25rem; border-top:1px solid var(--border); font-size:.875rem; cursor:pointer; }
+  .repos li:first-child label { border-top:0; }
+  .repos input { width:auto; margin-top:.25rem; accent-color:#0a0a0a; }
+  .repos span { min-width:0; overflow-wrap:anywhere; }
+  .repos small { display:block; font-size:.75rem; color:var(--muted-foreground); }
+
+  .toast { position:fixed; left:50%; bottom:1.25rem; transform:translateX(-50%); z-index:3; display:flex; gap:.75rem; align-items:center; padding:.6rem .9rem; border-radius:8px; background:#0a0a0a; color:#fff; font-size:.875rem; }
+  .toast button { border:0; background:none; color:#fff; text-decoration:underline; text-underline-offset:3px; }
+
+  main { padding-top:5rem !important; }
+  @media (max-width:640px) {
+    .find { flex-wrap:wrap; }
+    .find label { flex-basis:100%; }
+    input, textarea, select { font-size:1rem; }
+    .links li { width:calc(50% - .5rem); }
+    .rows li { grid-template-columns:minmax(0,1fr) 5.75rem 1.75rem; padding-bottom:.6rem; border-bottom:1px solid var(--border); }
+    .rows li [data-k="url"] { grid-column:1 / -1; grid-row:2; }
+  }
+</style>
+</head>
+<body>
+<a class="back" href="../">← Back</a>
+<div class="top">
+  <button class="btn plus" id="add" type="button" aria-label="Add folder" aria-expanded="false" aria-controls="menu">+</button>
+  <button class="btn dark" id="done" type="button">Done</button>
+  <div class="menu" id="menu" hidden>
+    <button type="button" id="new-folder">New folder</button>
+    <button type="button" id="import">Fill in from GitHub, npm and MCP</button>
+  </div>
+</div>
+
+<main>
+  <h1 class="sr">Make your own landing page</h1>
+  <p class="empty" id="empty" hidden>No folders yet. Press + to add one.</p>
+  <ul class="grid" id="grid"></ul>
+  <button class="link start" id="import-start" type="button" hidden>Fill in from GitHub, npm and MCP</button>
+  <footer class="contact">
+    <ul class="links" id="links"></ul>
+    <button class="link" id="add-link" type="button" style="margin-top:.75rem">+ Add link</button>
+    <input id="name" aria-label="Your name" placeholder="Your name" autocomplete="name">
+    <p class="price" id="price" hidden>Free to build. $1 to download ($1.25 incl. VAT in the EU).</p>
+  </footer>
+</main>
+
+<dialog class="window" id="folder-dialog" aria-labelledby="ftitle">
+  <div class="bar">
+    <div class="lights"><button type="button" data-close aria-label="Close"></button><i></i><i></i></div>
+    <div class="title"><svg viewBox="0 0 96 76" aria-hidden="true"><use href="#folder"/></svg><span id="ftitle"></span></div>
+  </div>
+  <div class="body">
+    <label>Folder name<input id="f-name" placeholder="New folder"></label>
+    <label>Description<textarea id="f-desc" placeholder="What is this project?"></textarea></label>
+    <label>Small text in the corner<input id="f-meta" placeholder="Open source · 2026"></label>
+    <h2>Files in the folder</h2>
+    <ul class="rows" id="files"></ul>
+    <div><button class="link" id="add-file" type="button">+ Add file</button></div>
+  </div>
+  <div class="foot">
+    <button class="btn" id="left" type="button" aria-label="Move folder left">←</button>
+    <button class="btn" id="right" type="button" aria-label="Move folder right">→</button>
+    <button class="btn" id="del" type="button">Delete folder</button>
+    <span class="gap"></span>
+    <button class="btn dark" type="button" data-close>OK</button>
+  </div>
+</dialog>
+
+<dialog class="window" id="import-dialog" aria-labelledby="gtitle">
+  <div class="bar">
+    <div class="lights"><button type="button" data-close aria-label="Close"></button><i></i><i></i></div>
+    <div class="title"><span id="gtitle">Fill in your page</span></div>
+  </div>
+  <div class="body">
+    <form class="find" id="find">
+      <label>GitHub username<input id="gh-user" autocapitalize="off" autocomplete="off" spellcheck="false" required></label>
+      <label>npm username, if different<input id="npm-user" autocapitalize="off" autocomplete="off" spellcheck="false"></label>
+      <button class="btn" id="gh-find" type="submit">Find</button>
+    </form>
+    <p id="find-status" role="status">Finds your public projects, npm packages and MCP servers. No login.</p>
+    <label class="check" id="profile-row" hidden><input type="checkbox" id="use-profile"><span>Name and links<small id="profile-text"></small></span></label>
+    <ul class="repos" id="found"></ul>
+  </div>
+  <div class="foot"><span class="gap"></span><button class="btn dark" id="fill" type="button" disabled>Add folders</button></div>
+</dialog>
+
+<dialog class="window" id="done-dialog" aria-labelledby="dtitle">
+  <div class="bar">
+    <div class="lights"><button type="button" data-close aria-label="Close"></button><i></i><i></i></div>
+    <div class="title"><span id="dtitle">Your page is ready</span></div>
+  </div>
+  <div class="body">
+    <iframe id="preview" title="Preview of your page"></iframe>
+    <p id="skipped" hidden></p>
+    <p id="pay-text" role="status"></p>
+    <div id="publish" hidden>
+      <h2>Put it online for free with GitHub Pages</h2>
+      <ol>
+        <li>Create a public repository on <a href="https://github.com/new" target="_blank" rel="noreferrer">GitHub</a> named <b>your-username.github.io</b></li>
+        <li>Unzip the file and upload what is inside to the repository</li>
+        <li>Wait a minute and open https://your-username.github.io</li>
+      </ol>
+    </div>
+  </div>
+  <div class="foot">
+    <button class="btn" type="button" data-close>Keep editing</button>
+    <span class="gap"></span>
+    <button class="btn dark" id="get" type="button"></button>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" hidden><span></span><button type="button" hidden>Undo</button></div>
+<noscript><p style="padding:5rem 1rem">The editor needs JavaScript.</p></noscript>
+<script src="editor.js"></script>
+</body>
+</html>
