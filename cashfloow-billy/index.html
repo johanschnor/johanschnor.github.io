@@ -6,7 +6,7 @@
 <title>Cashfloow for Billy</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
-<meta name="description" content="Cashfloow for Billy: ask Claude about cash, customers who tie up money and sales forecasts straight from Billy.">
+<meta name="description" content="Cashfloow for Billy: ask Claude about cash, customers who tie up money and sales forecasts straight from Billy. Free and open source.">
 <style>/* Same design as johanschnor.github.io: white, black text, grey body, bold uppercase headings, thin lines. */
 :root{--background:#fff;--foreground:#0a0a0a;--muted-foreground:#737373;--border:#e5e5e5;--soft:#f5f5f5}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -59,23 +59,23 @@ footer nav a:hover{text-decoration:underline}</style>
 <a class="back" href="https://johanschnor.github.io/">← Projects</a>
 <div class="content">
 <div class="mark"><img src="icon.png" alt="" width="36" height="36"><h1>Cashfloow for Billy</h1></div>
-<nav class="sub"><a href="#get-started">Get started</a><a href="#what-you-can-ask">Questions</a><a href="#troubleshooting">Troubleshooting</a><a href="https://github.com/johanschnor/cashfloow">Cashfloow on GitHub</a></nav>
+<nav class="sub"><a href="#get-started">Get started</a><a href="#what-you-can-ask">Questions</a><a href="#your-data">Privacy</a><a href="#troubleshooting">Troubleshooting</a><a href="https://github.com/johanschnor/cashfloow-billy-public">GitHub</a></nav>
 
 <p><strong>Ask Claude about your company's money, straight from your accounts in Billy.</strong> Cashfloow for Billy is an extension for Claude Desktop. It gives Claude finished analyses instead of raw bookkeeping: when cash is lowest over the next 13 weeks, which customers tie up cash, and what looks wrong.</p>
 <p>It runs on your own computer, only reads, and never writes anything to Billy.</p>
 
-<p><strong>No longer for sale.</strong> If you have already bought it, it keeps working, and the guide below still applies.</p>
+<p><strong>Free and open source (MIT).</strong> It is tested against a simulated Billy, so compare the first figures with your own, and <a href="mailto:contact.offlist@gmail.com?subject=cashfloow-billy">tell me</a> if something differs.</p>
+<a class="button" href="https://github.com/johanschnor/cashfloow-billy-public/releases/latest/download/cashfloow-billy.mcpb">Download for Claude Desktop</a>
 
 <h2 id="get-started">Get started</h2>
 <p>You need Claude Desktop on Mac or Windows and a company in Billy.</p>
 <ol>
-<li><strong>Find your purchase email.</strong> It has a link to the file <code>cashfloow-billy-….mcpb</code> and to your personal licence key (starts with <code>OFL1.</code>).</li>
 <li><strong>Create an access token in Billy.</strong> Log in to Billy and go to <strong>Settings → Access tokens → Create access token</strong> (in Danish: <em>Indstillinger → Adgangsnøgler → Opret adgangsnøgle</em>). Copy the token. It only applies to the company you are logged in to.</li>
-<li><strong>Install.</strong> Double-click the file. Claude Desktop opens the extension. If it does not, go to <strong>Settings → Extensions → Advanced settings → Install extension</strong>.</li>
-<li><strong>Paste the keys.</strong> The licence key in the field <strong>Licence key</strong> and the Billy token in <strong>Billy access token</strong>. Tick <strong>English</strong> for answers in English. Click <strong>Install</strong>.</li>
+<li><strong>Install.</strong> <a href="https://github.com/johanschnor/cashfloow-billy-public/releases/latest/download/cashfloow-billy.mcpb">Download</a> the file <code>cashfloow-billy.mcpb</code> and double-click it. If Claude Desktop does not open it, go to <strong>Settings → Extensions → Advanced settings → Install extension</strong>.</li>
+<li><strong>Paste the token</strong> in the field <strong>Billy access token</strong>, never into the chat. Tick <strong>English</strong> for answers in English. Click <strong>Install</strong>.</li>
 <li><strong>Ask.</strong> Start a new chat and write e.g. <em>"Will we run out of money before summer? Use Billy."</em></li>
 </ol>
-<p>Without keys you can try everything on a made-up sample company: just ask without mentioning Billy.</p>
+<p>Without a token you can try everything on a made-up sample company: just ask without mentioning Billy.</p>
 
 <h2 id="what-you-can-ask">What you can ask</h2>
 <div class="table-wrap"><table>
@@ -97,20 +97,20 @@ footer nav a:hover{text-decoration:underline}</style>
 <li><strong>Drafts</strong> do not count. Only approved invoices and bills are read.</li>
 </ul>
 
-<h2>Your data</h2>
+<h2 id="your-data">Your data</h2>
 <ul>
-<li>Cashfloow runs on your computer. Data only goes between Billy, your computer and Claude. Nothing is sent to OFFLIST.</li>
+<li><strong>Private persons are hidden from the start.</strong> A private customer reaches Claude as <code>[[PERSON_1]]</code> instead of the name, and you can ask on with the code. Companies keep their names. Billy's own mark for private persons is used. Without it, the CVR number and the name decide, which can be wrong.</li>
+<li>Cashfloow runs on your computer. Data only goes between Billy, your computer and Claude. Nothing is sent to me.</li>
 <li>The extension only reads. It never creates, changes or deletes anything in Billy.</li>
 <li>The access token from Billy does not expire. To stop, delete the token in Billy under Settings → Access tokens.</li>
-<li>The licence is personal and carries your email, which is shown in the answers ("Billy (licensed to …)"). The file must not be shared.</li>
+<li>A local log shows when each tool was called and how many values were hidden, never the values.</li>
 </ul>
 
 <h2 id="troubleshooting">Troubleshooting</h2>
 <div class="table-wrap"><table>
 <tr><th>Message</th><th>What to do</th></tr>
-<tr><td>There is no licence key</td><td>Paste the key from the purchase email under Settings → Extensions → Cashfloow for Billy.</td></tr>
-<tr><td>The licence key is for another product</td><td>You pasted the key for another OFFLIST extension. Use the key from the purchase of Cashfloow for Billy.</td></tr>
-<tr><td>There is no Billy access token</td><td>Create one in Billy (step 2) and paste it into the extension's settings.</td></tr>
+<tr><td>There is no licence key</td><td>You have the old version. <a href="https://github.com/johanschnor/cashfloow-billy-public/releases/latest/download/cashfloow-billy.mcpb">Download</a> the free one, which needs no key.</td></tr>
+<tr><td>There is no Billy access token</td><td>Create one in Billy (step 1) and paste it into the extension's settings.</td></tr>
 <tr><td>Billy rejected the access token</td><td>The token was deleted or copied wrongly. Create a new one in Billy and paste it again.</td></tr>
 <tr><td>Claude uses sample data</td><td>Write "use Billy" in the question.</td></tr>
 </table></div>
